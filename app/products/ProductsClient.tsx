@@ -10,7 +10,7 @@ import { STANDARD_COLORS, getClosestStandardColor } from "@/lib/products/colors"
 // ProductExpandPanel yolunu kendi projene göre ayarla:
 import { Search, X } from "lucide-react";
 import { SHOW_PRICES } from "@/lib/config";
-import { categoryGroups,categoryLabel,categoryMatches,selectedCategoryState,toggleCategoryGroup } from "@/lib/products/category-taxonomy";
+import { categoryGroups,categoryLabel,categoryMatches,selectedCategoryState,toggleCategoryGroup,catalogCategoryHeading } from "@/lib/products/category-taxonomy";
 import { catalogReturn } from "@/lib/products/navigation";
 
 type Product = any;
@@ -151,6 +151,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
     });
   }, [searchQuery, selectedCategories, selectedColors, sortOption, products]);
 
+  const singleCategory=selectedCategories.length===1?selectedCategories[0]:undefined;
+  const categoryHeading=singleCategory&&products.some(p=>categoryMatches(p,singleCategory))?catalogCategoryHeading(singleCategory,categories.find(c=>c.key===singleCategory)?.label):undefined;
   const pageCount = Math.max(1, Math.ceil(filteredAll.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const paged = filteredAll.slice(0, currentPage * PAGE_SIZE);
@@ -232,7 +234,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
       <div ref={controlsAnchor} aria-hidden className="h-0 lg:hidden"/>
       <div ref={controls} className="store-mobile-controls" data-pinned={controlsPinned} data-hidden={controlsHidden}>
       <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-2xl font-semibold tracking-[-.045em] text-[#242322] sm:text-3xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-[#625D58] lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-[#625D58] sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
+        <div><div className="flex items-baseline justify-between gap-2"><h1 className={(categoryHeading?"text-xl leading-tight ":"text-2xl ")+"min-w-0 font-semibold tracking-[-.045em] text-[#242322] sm:text-3xl"}>{categoryHeading||"Ürün Kataloğu"}</h1><p role="status" className="shrink-0 text-xs font-medium text-[#625D58] lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-[#625D58] sm:block sm:text-sm">{categoryHeading?"Ürünleri renk seçenekleri ve minimum sipariş miktarlarıyla inceleyin.":"Toptan ürünler · Minimum sipariş adetleri"}</p></div>
         <form className="relative flex w-full items-center sm:max-w-[440px]" role="search" onSubmit={e=>{e.preventDefault();handleSearchSubmit(searchQuery)}}>
           <Search size={18} aria-hidden className="absolute left-3 text-[#625D58]"/>
           <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-lg border border-[#DFDAD1] bg-white pl-10 pr-24 text-sm text-slate-900 focus:border-[#503A61] focus:outline-none focus:ring-2 focus:ring-purple-100"/>

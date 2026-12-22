@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { productPath, catalogReturn } from "@/lib/products/navigation";
 import type {Metadata} from "next";
+import { catalogCategoryHeading } from "@/lib/products/category-taxonomy";
 import { SHOW_PRICES } from "@/lib/config";
 import { Suspense } from "react";
 import CatalogHouseRail from "@/components/products/CatalogHouseRail";
@@ -24,7 +25,7 @@ export async function generateMetadata({searchParams}:{searchParams:Promise<Reco
  const isIndexable=!filtered&&!invalid&&requested===page;
  const params=new URLSearchParams(); if(category)params.set("cats",category.key);if(page>1)params.set("page",String(page));
  const canonical="https://toptan3dcim.com"+(category?"/products":"/")+(params.size?"?"+params.toString():"");
- const heading=category?category.label+" - Toptan 3D Baskı":"Toptan 3D Baskı Ürün Kataloğu";
+ const heading=category?catalogCategoryHeading(category.key,category.label)+" – 3D Baskı":"Toptan 3D Baskı Ürün Kataloğu";
  const title=heading+(page>1?" - Sayfa "+page:"")+" | Toptan3Dcim";
  const description=category?category.label+" ürünlerini renk ve minimum sipariş miktarına göre inceleyin. Toptan 3D baskı ürünleri için teklif isteyin.":"Toptan 3D baskı anahtarlık, oyuncak, dekorasyon ve aksesuarları kategori, renk ve minimum sipariş miktarına göre inceleyin.";
  return {title,description,alternates:{canonical},openGraph:{title,description,url:canonical,type:"website"},...(preview||!isIndexable?{robots:{index:false,follow:!preview}}:{})};

@@ -67,3 +67,31 @@ export function categoryMatches(product:{category:string;slug?:string},key:strin
 export function parentCategoryKey(category:string){
  return groups.find(group=>Object.hasOwn(group.leaves,category))?.key||category;
 }
+
+
+// Full, natural category headings for individual catalogue landing pages;
+// compact labels on product cards and filter controls are deliberately unchanged.
+const categoryHeadings:Record<string,string>={
+ "temali-anahtarliklar":"Toptan Temalı Anahtarlıklar",
+ "hayvan-anahtarlik":"Toptan Hayvan Figürlü Anahtarlıklar",
+ "arac-anahtarlik":"Toptan Araç Anahtarlıkları",
+ "logo-anahtarlik":"Toptan Logolu Anahtarlıklar",
+ "hareketli-anahtarliklar-fidgets":"Toptan Hareketli Anahtarlıklar",
+ "sevimli-tatlilar":"Toptan Tatlı Temalı Anahtarlıklar",
+ "gym-anahtarlik":"Toptan Spor Temalı Anahtarlıklar",
+ "dugun-and-nisan":"Toptan Düğün ve Nişan Hediyelikleri",
+ "turistik-hediyelikler":"Toptan Turistik Hediyelikler",
+ "bijuteri":"Toptan Saç Aksesuarları",
+ "viral-oyuncaklar":"Toptan Oyuncaklar",
+ "biblo-ev-dekorasyon":"Toptan Dekoratif Ürünler",
+ "standlar":"Toptan Standlar",
+ "islevsel":"Toptan İşlevsel Ürünler",
+ "evcil-hayvan-ueruenleri":"Toptan Evcil Hayvan Ürünleri",
+ "ui-spor":"Toptan Spor Temalı Anahtarlıklar",
+ "ui-tatli":"Toptan Tatlı Temalı Anahtarlıklar",
+ "ui-desserts":"Toptan Tatlı Temalı Anahtarlıklar",
+ "ui-donut":"Toptan Donut Anahtarlıklar",
+};
+export function catalogCategoryHeading(key:string,label?:string):string|undefined {
+ return categoryHeadings[key]||(label?"Toptan "+label:undefined);
+}
