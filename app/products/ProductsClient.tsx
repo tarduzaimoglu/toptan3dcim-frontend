@@ -5,16 +5,19 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import CatalogPagination from "@/components/products/CatalogPagination";
 import { CART_MIN_QTY } from "@/components/cart/CartContext";
-import ProductFilter from "@/components/products/ProductFilter";
+import ProductFilter from "@/components/products/CatalogFirstFilter";
 import { STANDARD_COLORS, getClosestStandardColor } from "@/lib/products/colors";
 
 // ProductExpandPanel yolunu kendi projene göre ayarla:
+import { Search, X } from "lucide-react";
+import { SHOW_PRICES } from "@/lib/config";
 import { catalogReturn } from "@/lib/products/navigation";
 
 type Product = any;
 type Category = { key: string; label: string };
 
 const PAGE_SIZE = 20;
+const searchText=(value:string)=>value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 
 export default function ProductsClient({ products, categories }: { products: Product[]; categories: Category[]; }) {
   const pathname = usePathname();
@@ -46,24 +49,25 @@ export default function ProductsClient({ products, categories }: { products: Pro
   }, [sp]);
 
   useEffect(() => {
-    const key = `catalog-scroll:${catalogReturn(`/products?${sp}`)}`;
+    const key = `catalog-scroll:${catalogReturn(`${pathname}?${sp}`)}`;
     let frame = 0;
     try {
       const y = Number(sessionStorage.getItem(key));
       if (y > 0) frame = requestAnimationFrame(() => window.scrollTo(0, y));
     } catch {}
     return () => cancelAnimationFrame(frame);
-  }, [sp]);
+  }, [sp,pathname]);
 
   const updateUrl = useCallback((updates: Record<string, string | null>) => {
     const next = new URLSearchParams(window.location.search);
+    if(!Object.prototype.hasOwnProperty.call(updates,"q")){if(searchQuery.trim()) next.set("q",searchQuery.trim());else next.delete("q");}
     Object.entries(updates).forEach(([key, value]) => {
       if (value === null) next.delete(key);
       else next.set(key, value);
     });
     const newUrl = next.toString() ? `${pathname}?${next.toString()}` : pathname;
     router.push(newUrl, { scroll: false });
-  }, [pathname, router]);
+  }, [pathname, router, searchQuery]);
 
   const availableColors = useMemo(() => {
     const usedStandardColorIds = new Set<string>();
@@ -81,10 +85,9 @@ export default function ProductsClient({ products, categories }: { products: Pro
   const filteredAll = useMemo(() => {
     let result = products || [];
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
+      const q = searchText(searchQuery).trim();
       result = result.filter(p =>
-        String(p.title || "").toLowerCase().includes(q) ||
-        String(p.description || "").toLowerCase().includes(q)
+        searchText([p.title,p.description,p.categoryTitle,p.specs,p.bullets].map(v=>String(v||"")).join(" ")).includes(q)
       );
     }
     if (selectedCategories.length > 0) {
@@ -110,8 +113,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
       const dateB = new Date(b.createdAtISO || 0).getTime();
 
       switch (sortOption) {
-        case "price_asc": return priceA - priceB;
-        case "price_desc": return priceB - priceA;
+        case "price_asc": return SHOW_PRICES ? priceA - priceB : dateB - dateA;
+        case "price_desc": return SHOW_PRICES ? priceB - priceA : dateB - dateA;
         case "minqty_asc": return minQtyA - minQtyB;
         case "minqty_desc": return minQtyB - minQtyA;
         default: return dateB - dateA;
@@ -132,7 +135,11 @@ export default function ProductsClient({ products, categories }: { products: Pro
   const handleSearchChange = useCallback((query: string) => {
     setSearchQuery(query);
     setPage(1);
-  }, []);
+    const next=new URLSearchParams(window.location.search);
+    if(query.trim())next.set("q",query);else next.delete("q");
+    next.delete("page");
+    window.history.replaceState(null,"",pathname+(next.size?"?"+next.toString():""));
+  }, [pathname]);
 
   const handleSearchSubmit = useCallback((query: string) => {
     updateUrl({ q: query || null, page: null });
@@ -174,8 +181,22 @@ export default function ProductsClient({ products, categories }: { products: Pro
   }
 
   return (
-    <div className="container mx-auto px-4 mt-4 max-w-[1400px]">
-      <div className="flex flex-col lg:flex-row relative gap-4 lg:gap-8">
+    <div className="w-full">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div><h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Ürün Kataloğu</h1><p className="mt-0.5 text-xs text-slate-500 sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
+        <form className="relative flex w-full items-center sm:max-w-[440px]" role="search" onSubmit={e=>{e.preventDefault();handleSearchSubmit(searchQuery)}}>
+          <Search size={18} aria-hidden className="absolute left-3 text-slate-500"/>
+          <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-24 text-sm text-slate-900 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-purple-100"/>
+          {searchQuery&&<button type="button" aria-label="Aramayı temizle" className="absolute right-14 grid h-10 w-10 place-items-center text-slate-500" onClick={()=>{handleSearchChange("");handleSearchSubmit("")}}><X size={16}/></button>}
+          <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#7C3AED] px-3 text-xs font-bold text-white">Ara</button>
+        </form>
+      </div>
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-2 lg:hidden" aria-label="Ürün kategorileri">
+        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${!selectedCategories.length?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-200 text-slate-700"}`}>Tümü</button>
+        {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${selectedCategories.includes(c.key)?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-200 text-slate-700"}`}>{c.label}</button>)}
+      </div>
+      <div className="border-b border-slate-100 my-3 lg:my-4"/>
+      <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:gap-6">
 
         <ProductFilter
           categories={categories}
@@ -184,18 +205,15 @@ export default function ProductsClient({ products, categories }: { products: Pro
           selectedColors={selectedColors}
           searchQuery={searchQuery}
           sortOption={sortOption}
-          allProducts={products}
           onCategoryToggle={handleCategoryToggle}
           onColorToggle={handleColorToggle}
-          onSearchChange={handleSearchChange}
-          onSearchSubmit={handleSearchSubmit}
           onSortChange={handleSortChange}
           onClearAll={clearAllFilters}
         />
 
-        <div className="w-full lg:w-3/4 lg:flex-1 flex flex-col min-h-[50vh] relative pt-2 lg:pt-0">
+        <div className="w-full min-w-0 flex-1 flex flex-col min-h-[50vh] relative">
 
-          <div className="lg:hidden mb-4 text-sm text-gray-500 font-medium px-1">
+          <div role="status" className="mb-3 text-sm font-medium text-slate-600">
             {filteredAll.length} ürün listeleniyor
           </div>
 
@@ -216,7 +234,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
             />
           )}
 
-          <div className="mt-12 mb-28 lg:mb-8 flex justify-center">
+          <div className="mt-8 mb-4 flex justify-center">
             <CatalogPagination page={currentPage} pageCount={pageCount} onChange={changePage} />
           </div>
         </div>

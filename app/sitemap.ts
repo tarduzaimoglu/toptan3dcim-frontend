@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Sabit sayfalarınız
-  const routes = ['', '/products', '/teklif-al', '/custom-products', '/contact'].map((route) => ({
+  const routes = ['', '/teklif-al', '/custom-products', '/contact'].map((route) => ({
     url: `https://toptan3dcim.com${route}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,

@@ -8,8 +8,7 @@ import { SHOW_PRICES } from "@/lib/config";
 import AccountAccess from "@/components/account/AccountAccess";
 
 const navItems = [
-  { label: "Anasayfa", href: "/" },
-  { label: "Ürün Kataloğu", href: "/products" },
+  { label: "Ürün Kataloğu", href: "/" },
   { label: "Teklif Al", href: "/teklif-al" },
   { label: "Kişiye Özel Figür", href: "/kisiye-ozel-figur" },
   { label: "Firmanıza Özel Ürünler", href: "/custom-products" },
@@ -119,7 +118,7 @@ export default function Header() {
 
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = pathname === item.href || (item.href === "/" && (pathname === "/products" || pathname.startsWith("/urunler/")));
               return (
                 <Link
                   key={item.label}
@@ -160,6 +159,7 @@ export default function Header() {
             <button
               type="button"
               className="lg:hidden flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-slate-50 border border-slate-200 text-slate-700 shrink-0"
+              aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
               <AnimatedBurger open={open} />

@@ -4,15 +4,15 @@ export function productPath(product: { slug?: string; id: string }) {
 
 // Only the catalog can be a return destination. Never accept arbitrary URLs.
 export function catalogReturn(value: unknown): string {
-  if (typeof value !== 'string' || /[\\\r\n]/.test(value)) return '/products';
+  if (typeof value !== 'string' || /[\\\r\n]/.test(value)) return '/';
   try {
     const url = new URL(value, 'https://toptan3dcim.com');
-    if (!value.startsWith('/products') || url.origin !== 'https://toptan3dcim.com' || url.pathname !== '/products') return '/products';
+    if (!value.startsWith('/') || value.startsWith('//') || url.origin !== 'https://toptan3dcim.com' || !['/','/products'].includes(url.pathname)) return '/';
     const query = new URLSearchParams();
     for (const key of ['q', 'cats', 'colors', 'sort', 'page']) {
       const v = url.searchParams.get(key);
       if (v) query.set(key, v);
     }
-    return `/products${query.size ? `?${query}` : ''}`;
-  } catch { return '/products'; }
+    return `${url.pathname}${query.size ? `?${query}` : ''}`;
+  } catch { return '/'; }
 }

@@ -114,7 +114,7 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
         isOpen ? "border-[#7C3AED] ring-2 ring-[#7C3AED]/20" : "border-slate-200",
       ].join(" ")}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-white border-b border-slate-100">
+      <div className="relative aspect-square w-full overflow-hidden bg-white border-b border-slate-100">
         {displayImageSrc && failedSrc !== displayImageSrc ? <Image
           src={displayImageSrc}
           onError={() => setFailedSrc(displayImageSrc)}
@@ -125,16 +125,16 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
         /> : <span className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">Görsel mevcut değil</span>}
 
         {tag ? (
-          <div className="absolute left-3 top-3 z-10">
-            <span className="inline-flex items-center rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm">
+          <div className="absolute left-2 top-2 z-10 max-w-[calc(100%-16px)]">
+            <span className="inline-flex items-center rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-slate-800 shadow-sm line-clamp-1">
               {tag}
             </span>
           </div>
         ) : null}
       </div>
 
-      <div className="p-4 flex flex-col flex-grow justify-between">
-        <div className="text-[14px] font-semibold leading-snug text-slate-900 line-clamp-2">
+      <div className="p-2.5 sm:p-3 flex flex-col flex-grow justify-between">
+        <div className="text-[13px] sm:text-sm font-semibold leading-snug text-slate-900 break-words">
           {product.title}
         </div>
 
@@ -144,22 +144,20 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
               <div className="text-[13px] font-semibold text-slate-900">{priceText}</div>
               <div className="text-[11px] text-slate-500">
                 {/* 🛠️ DÜZELTME: Değişken minQtyValue olarak güncellendi */}
-                Min. <span className="font-semibold text-slate-700">{minQtyValue}</span>
+                Min. <span className="font-bold text-slate-800">{minQtyValue} adet</span>
               </div>
             </div>
           ) : (
             <div className="mt-2 flex flex-col gap-1">
-              <div className="text-[11.5px] font-medium leading-snug text-slate-600">
-                {PRICE_HIDDEN_TEXT}
-              </div>
+              <div className="text-xs font-medium text-slate-600">Fiyat için teklif alın</div>
               <div className="text-[11px] text-slate-500">
-                Min. <span className="font-semibold text-slate-700">{minQtyValue}</span>
+                Min. <span className="font-bold text-slate-800">{minQtyValue} adet</span>
               </div>
             </div>
           )}
 
-          <div className="mt-3 text-[12px] font-medium text-[#ff7a00] opacity-90 transition-all group-hover:opacity-100 group-hover:text-[#e66e00]">
-            Detayları görüntüle →
+          <div className="mt-3 text-xs font-semibold text-[#7C3AED] group-hover:underline">
+            Ürünü incele →
           </div>
         </div>
       </div>

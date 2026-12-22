@@ -18,12 +18,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const preview=process.env.VERCEL_ENV==="preview" || process.env.TOPTAN_PREVIEW==="1";
   return (
     <html lang="tr">
       <body className={inter.className}>
         <CartProvider>
           <div className="flex flex-col min-h-screen">
             {/* Navigasyon menüsü her sayfada en üstte */}
+            {preview&&<p role="status" className="bg-[#7C3AED] px-3 py-1.5 text-center text-xs font-semibold text-white">ÖNİZLEME · Gerçek hesap, ödeme ve form işlemleri kapalıdır.</p>}
             <Header />
             
             {/* İçerik az olsa bile footer'ın en altta kalmasını sağlayan yapı */}
@@ -35,7 +37,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </CartProvider>
-        <Analytics />
+        {!preview&&<Analytics />}
       </body>
     </html>
   );

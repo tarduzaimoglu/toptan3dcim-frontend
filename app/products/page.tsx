@@ -1,10 +1,12 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { productPath, catalogReturn } from "@/lib/products/navigation";
+import type {Metadata} from "next";
 import { Suspense } from "react";
 import ProductsClient from "./ProductsClient";
 import { getCatalogProducts, getCatalogCategories, getProductByLegacyId } from "@/lib/strapi";
 
 export const revalidate = 3600;
+export const metadata:Metadata={title:"Toptan 3D Baskı Ürün Kataloğu | TOPTAN3DCİM",description:"Toptan 3D baskı ürünleri, kategoriler ve minimum sipariş adetleri.",alternates:{canonical:"https://toptan3dcim.com/"}};
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
@@ -21,8 +23,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   ]);
 
   return (
-    <main className="min-h-screen bg-white">
-      <div className="mx-auto w-full max-w-7xl px-4 md:px-6 pt-4 pb-12">
+    <section aria-label="Ürün kataloğu" className="min-h-screen bg-white">
+      <div className="mx-auto w-full max-w-7xl px-3 sm:px-5 md:px-6 pt-3 sm:pt-5 pb-12">
         {/* Suspense, useSearchParams içeren bileşeni statik build sırasında "beklemeye" alır */}
         <Suspense fallback={<div className="py-20 text-center">Yükleniyor...</div>}>
           <ProductsClient
@@ -31,6 +33,6 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           />
         </Suspense>
       </div>
-    </main>
+    </section>
   );
 }
