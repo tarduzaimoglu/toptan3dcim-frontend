@@ -44,7 +44,10 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   const first=description.find(p=>p.length>=35);
   const intro=first&&first.length<=420?first:first?.match(/^.{30,420}?[.!?](?:\s|$)/)?.[0].trim();
   const remainingDescription=description.filter(p=>p!==intro);
-  const technical=[...new Set([...(product.specs||[]),...(product.bullets||[]),...embeddedTechnical].map(p=>p.trim()).filter(Boolean))];
+  const detailLines=[...new Set([...(product.specs||[]),...(product.bullets||[]),...embeddedTechnical].map(p=>p.trim()).filter(Boolean))];
+  const technical=detailLines.filter(line=>/^[^:]{2,45}:\s*\S/.test(line));
+  const features=detailLines.filter(line=>!technical.includes(line)&&!description.includes(line));
+  const hasDescription=remainingDescription.length>0||features.length>0;
   const base = product.wholesalePrice;
   const priced = typeof base === 'number' && Number.isFinite(base) && base >= 0;
   const unitPrice = priced ? effectiveUnitPriceTRY(base, quantity) : undefined;
@@ -94,11 +97,14 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
         <p role="status" className="mt-3 min-h-5 text-sm text-[#625D58]">{warnings.length?warnings.join(' '):added?<span className="inline-flex items-center gap-1.5 text-emerald-700"><Check size={16} aria-hidden/>Sepetiniz güncellendi.</span>:''}</p>{preview&&<p className="mt-1 text-xs text-[#625D58]">Önizlemede sepet yalnızca bu tarayıcıda saklanır.</p>}
       </section>
     </div>
-    {(remainingDescription.length>0||technical.length>0)&&<div className="mt-6 grid gap-6 rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-5 sm:p-6 lg:grid-cols-[1.1fr_.9fr] lg:gap-8 lg:p-8">
-      {!!remainingDescription.length&&<section className="min-w-0"><h2 className="mb-4 text-xl font-semibold tracking-tight">Ürün açıklaması</h2><div className="space-y-4 break-words text-sm leading-7 text-[#625D58] sm:text-[15px]">{remainingDescription.map((p,i)=><p key={i}>{p}</p>)}</div></section>}
-      {!!technical.length&&<section className="min-w-0"><h2 className="mb-4 text-xl font-semibold tracking-tight">Teknik bilgiler</h2><div className="divide-y divide-[#DFDAD1] rounded-xl border border-[#DFDAD1] bg-white px-4 text-sm text-[#625D58]">{technical.map((line,i)=>{
+    {(hasDescription||technical.length>0)&&<div className={"mt-6 grid items-start gap-4 lg:gap-6 "+(hasDescription&&technical.length?"lg:grid-cols-[1.1fr_.9fr]":"grid-cols-1")}>
+      {hasDescription&&<section className="min-w-0 self-start rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-5 sm:p-6 lg:p-8">
+        {!!remainingDescription.length&&<><h2 className="mb-4 text-xl font-semibold tracking-tight">Ürün açıklaması</h2><div className="space-y-4 break-words text-sm leading-7 text-[#625D58] sm:text-[15px]">{remainingDescription.map((p,i)=><p key={i}>{p}</p>)}</div></>}
+        {!!features.length&&<div className={remainingDescription.length?"mt-6 border-t border-[#DFDAD1] pt-5":""}><h2 className="mb-3 text-lg font-semibold tracking-tight">Öne çıkan özellikler</h2><ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#625D58] sm:text-[15px]">{features.map((line,i)=><li className="break-words" key={i}>{line}</li>)}</ul></div>}
+      </section>}
+      {!!technical.length&&<section className="min-w-0 self-start rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-5 sm:p-6 lg:p-8"><h2 className="mb-4 text-xl font-semibold tracking-tight">Teknik bilgiler</h2><div className="divide-y divide-[#DFDAD1] rounded-xl border border-[#DFDAD1] bg-white px-4 text-sm text-[#625D58]">{technical.map((line,i)=>{
         const split=line.match(/^([^:]{2,45}):\s*(\S[\s\S]*)$/);
-        return split?<div key={i} className="grid min-w-0 gap-1 py-3 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] sm:gap-3"><span className="break-words font-semibold text-[#242322]">{split[1]}</span><span className="min-w-0 break-words leading-relaxed">{split[2]}</span></div>:<p key={i} className="break-words py-3 leading-relaxed">{line}</p>
+        return split&&<div key={i} className="grid min-w-0 gap-1 py-3 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] sm:gap-3"><span className="break-words font-semibold text-[#242322]">{split[1]}</span><span className="min-w-0 break-words leading-relaxed">{split[2]}</span></div>
       })}</div></section>}
     </div>}
     <dialog ref={dialog} onCancel={() => setZoom(false)} onClick={e => { if (e.target === e.currentTarget) setZoom(false); }} className="fixed inset-0 m-auto h-[90vh] w-[95vw] max-w-6xl rounded-2xl bg-white p-5 backdrop:bg-slate-950/80">
