@@ -25,7 +25,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   const images = [...new Set([...(product.imageUrls || []), ...(product.variants || []).map(v => v.VariantImage?.url)].filter((s): s is string => !!s))];
   const [active, setActive] = useState(variant?.VariantImage?.url || images[0]);
   const sources = new Map((product.galleryImages || []).map(i => [i.original, i]));
-  for (const v of product.variants || []) if (v.VariantImage?.url && !sources.has(v.VariantImage.url)) sources.set(v.VariantImage.url, { original: v.VariantImage.url, display: v.VariantImage.displayUrl || v.VariantImage.url, thumb: v.VariantImage.thumbUrl || v.VariantImage.url });
+  for (const v of product.variants || []) if (v.VariantImage?.url && !sources.has(v.VariantImage.url)) sources.set(v.VariantImage.url, { original: v.VariantImage.url, display: v.VariantImage.displayUrl ?? "", thumb: v.VariantImage.thumbUrl ?? "" });
   const [zoom, setZoom] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const zoomButton = useRef<HTMLButtonElement>(null);
@@ -59,7 +59,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   function add() {
     if ((SHOW_PRICES&&!priced) || !hydrated) return;
     setQtyText(String(quantity));
-    addItem({ id: product.id, title: product.title, price: base, image: variant?.VariantImage?.url || product.imageUrl, qty: quantity, minQty,
+    addItem({ id: product.id, title: product.title, price: base, image: variant?.VariantImage?.thumbUrl || product.imageThumbUrl, qty: quantity, minQty,
       variant: variant ? { colorName: variant.ColorName } : null });
     setAdded(true);
   }
@@ -68,11 +68,11 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
     <div className="grid items-start gap-4 lg:grid-cols-[1.05fr_.95fr] lg:gap-6">
       <section aria-label="Ürün görselleri" className="min-w-0 rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-3 sm:p-5 lg:p-6">
         <button ref={zoomButton} onClick={() => setZoom(true)} aria-label="Ürün görselini büyüt" disabled={!active} className="relative block aspect-[4/3] max-h-[540px] w-full overflow-hidden rounded-xl border border-[#DFDAD1] bg-white cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503A61]">
-          <ProductImage src={active ? sources.get(active)?.display || active : undefined} alt={product.title} priority padding="p-3 sm:p-5" sizes="(max-width: 1024px) 100vw, 50vw" />
+          <ProductImage src={active ? sources.get(active)?.display : undefined} alt={product.title} priority padding="p-3 sm:p-5" sizes="(max-width: 1024px) 100vw, 50vw" />
           {active && <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-[#DFDAD1] bg-white/95 px-3 py-2 text-xs font-semibold text-[#625D58]"><ZoomIn size={16} aria-hidden/> Büyüt</span>}
         </button>
         {images.length > 1 && <div className="no-scrollbar mt-3 flex gap-2.5 overflow-x-auto px-0.5 py-1">{images.map((src, i) => <button key={src} aria-label={`${i + 1}. görsel`} aria-pressed={active === src} onClick={() => { setActive(src); const i = product.variants?.findIndex(v => v.VariantImage?.url === src) ?? -1; if (i >= 0) { setVariantIndex(i); setAdded(false); } }} className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-white sm:h-20 sm:w-20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#503A61] ${active === src ? 'border-[#503A61] ring-1 ring-[#503A61]' : 'border-slate-200'}`}>
-          <ProductImage src={sources.get(src)?.thumb || src} alt={`${product.title}, görsel ${i + 1}`} sizes="80px" />
+          <ProductImage src={sources.get(src)?.thumb} alt={`${product.title}, görsel ${i + 1}`} sizes="80px" />
         </button>)}</div>}
       </section>
       <section className="min-w-0 rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-5 sm:p-6 lg:p-8">

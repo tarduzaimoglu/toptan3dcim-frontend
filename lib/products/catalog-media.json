@@ -1,0 +1,1343 @@
+{
+  "/backend/uploads/1_2_dc5fe2d5cc.png": {
+    "stamp": "2026-06-18T11:19:04.622Z",
+    "sourceSha256": "4700b4bce81ff8a576cfea490cca1fde5404a950decafe884fb8f877aea12b9d",
+    "sourceBytes": 739971,
+    "card": "/catalog-media/4700b4bce81ff8a576cf-500-39198ca1bf38.webp",
+    "cardBytes": 30904,
+    "preview": "/catalog-media/4700b4bce81ff8a576cf-1280-379f1f5e1a73.webp",
+    "previewBytes": 171674
+  },
+  "/backend/uploads/1319a0f0_2781_49dc_ad10_ce8fc79d12a6_014cea5f26.webp": {
+    "stamp": "2026-11-06T18:33:27.853Z",
+    "sourceSha256": "6fd55e6e7c7c781d3785f93d67ea2531b56d9c48b0eb43279112422ea6b60141",
+    "sourceBytes": 115636,
+    "card": "/catalog-media/6fd55e6e7c7c781d3785-500-92151c5a414c.webp",
+    "cardBytes": 24434,
+    "preview": "/catalog-media/6fd55e6e7c7c781d3785-1280-cee15fb39d7a.webp",
+    "previewBytes": 118914
+  },
+  "/backend/uploads/2_2_74c437dc5f.png": {
+    "stamp": "2026-06-18T11:19:44.015Z",
+    "sourceSha256": "860ef57d008d0aaee026043695e5dc9807849eae71e5ab4aef863cb9828ff14d",
+    "sourceBytes": 623364,
+    "card": "/catalog-media/860ef57d008d0aaee026-500-a997e68dba9b.webp",
+    "cardBytes": 20666,
+    "preview": "/catalog-media/860ef57d008d0aaee026-1280-7defd36bd125.webp",
+    "previewBytes": 110014
+  },
+  "/backend/uploads/3_2_7fd1c1aeae.png": {
+    "stamp": "2026-06-18T11:19:56.588Z",
+    "sourceSha256": "76953b6e1df5a03370f54109dc03e6639e487c0b05d36145a8aae29022777d52",
+    "sourceBytes": 747640,
+    "card": "/catalog-media/76953b6e1df5a03370f5-500-f407a6259667.webp",
+    "cardBytes": 31320,
+    "preview": "/catalog-media/76953b6e1df5a03370f5-1280-b322ec076ac2.webp",
+    "previewBytes": 157620
+  },
+  "/backend/uploads/3_D_Anahtarlik_Scream_Toptan_32d8268c4d.png": {
+    "stamp": "2026-06-25T09:20:03.632Z",
+    "sourceSha256": "a0a7e4da350129feedf8b5822f80509c7b877328ce21e258039d41003d94a5d0",
+    "sourceBytes": 714344,
+    "card": "/catalog-media/a0a7e4da350129feedf8-500-2b611f0609fc.webp",
+    "cardBytes": 28084,
+    "preview": "/catalog-media/a0a7e4da350129feedf8-1280-a001812f9f52.webp",
+    "previewBytes": 157308
+  },
+  "/backend/uploads/4_8e88e8a50c.png": {
+    "stamp": "2026-06-18T11:20:13.644Z",
+    "sourceSha256": "cc4d7bcda574967b15f7ee0131e5e024b806277ea7820443bb8bf8b6945bc376",
+    "sourceBytes": 844311,
+    "card": "/catalog-media/cc4d7bcda574967b15f7-500-1714d340336e.webp",
+    "cardBytes": 35464,
+    "preview": "/catalog-media/cc4d7bcda574967b15f7-1280-840bf3b9743b.webp",
+    "previewBytes": 216740
+  },
+  "/backend/uploads/5_2_87934e35aa.png": {
+    "stamp": "2026-06-18T11:20:04.368Z",
+    "sourceSha256": "6f507b24760003542027ebdc7e9d055bef0c1c35dc927c5e23882aa17d89bf2c",
+    "sourceBytes": 713473,
+    "card": "/catalog-media/6f507b24760003542027-500-135d54d06ebe.webp",
+    "cardBytes": 33580,
+    "preview": "/catalog-media/6f507b24760003542027-1280-c10c2bdfddae.webp",
+    "previewBytes": 157378
+  },
+  "/backend/uploads/6_4121859dc0.png": {
+    "stamp": "2026-06-18T11:19:27.698Z",
+    "sourceSha256": "da2fb319c6657685a027274469bc5662d004cef65a501e63f96ac0b0f6da89b1",
+    "sourceBytes": 531809,
+    "card": "/catalog-media/da2fb319c6657685a027-500-792a05009a04.webp",
+    "cardBytes": 24492,
+    "preview": "/catalog-media/da2fb319c6657685a027-1280-bf855418ff33.webp",
+    "previewBytes": 141064
+  },
+  "/backend/uploads/Acik_Mavi_c702a81275.png": {
+    "stamp": "2026-05-20T16:22:19.733Z",
+    "sourceSha256": "cfb53e991afdc8c39ea8f5841273e7819aac22545f0220ee83a082f9fbd81696",
+    "sourceBytes": 484400,
+    "card": "/catalog-media/cfb53e991afdc8c39ea8-500-e3259db0c105.webp",
+    "cardBytes": 12260,
+    "preview": "/catalog-media/cfb53e991afdc8c39ea8-1280-b4fc654c6469.webp",
+    "previewBytes": 81200
+  },
+  "/backend/uploads/Audi_Anahtarlik_29ca97a323.jpg": {
+    "stamp": "2026-05-20T11:15:39.416Z",
+    "sourceSha256": "97895ed760a0ee31f65911e5fa61f6300768a3992ec0ed20d2251cf4df7f404a",
+    "sourceBytes": 986907,
+    "card": "/catalog-media/97895ed760a0ee31f659-500-776fb9861e21.webp",
+    "cardBytes": 74598,
+    "preview": "/catalog-media/97895ed760a0ee31f659-1280-4d9c5ff3466c.webp",
+    "previewBytes": 420938
+  },
+  "/backend/uploads/Bardak_Cay_Anahtarlik_Toptan_Satis_Eminoenue_1ebe3ecedd.png": {
+    "stamp": "2026-06-25T20:03:31.336Z",
+    "sourceSha256": "2bc5b9477c3b8500b7219ebf1cbdad452eb5d6ded0c467e47a5c1ab4ff154864",
+    "sourceBytes": 620577,
+    "card": "/catalog-media/2bc5b9477c3b8500b721-500-c6f97d986cd8.webp",
+    "cardBytes": 20574,
+    "preview": "/catalog-media/2bc5b9477c3b8500b721-1280-5c8f6b121b1a.webp",
+    "previewBytes": 112436
+  },
+  "/backend/uploads/Benzin_Bidonu_Anahtarli_daa8403250.jpg": {
+    "stamp": "2026-05-20T11:15:36.435Z",
+    "sourceSha256": "a0c5402c0e1fbf5d460ba353461536067f13ff9f86f93d9f05d405d2cba77801",
+    "sourceBytes": 80291,
+    "card": "/catalog-media/a0c5402c0e1fbf5d460b-500-4352ac51a4df.webp",
+    "cardBytes": 15610,
+    "preview": "/catalog-media/a0c5402c0e1fbf5d460b-1280-ee2fce37ccc6.webp",
+    "previewBytes": 66964
+  },
+  "/backend/uploads/Beyin_Use_It_anahtarlik_istanbul_3d_baski_5a7878feba.png": {
+    "stamp": "2026-06-25T09:32:37.479Z",
+    "sourceSha256": "229601e54518fbd28b60f404f381f734306dd620a26f03d1325633b60d8b9633",
+    "sourceBytes": 315034,
+    "card": "/catalog-media/229601e54518fbd28b60-500-cfd85fd047e2.webp",
+    "cardBytes": 6904,
+    "preview": "/catalog-media/229601e54518fbd28b60-1280-184344362ef3.webp",
+    "previewBytes": 39506
+  },
+  "/backend/uploads/Biskuevi_3_D_Baski_Anahtarlik_Toptan_dd9c3943f3.png": {
+    "stamp": "2026-06-19T15:56:42.134Z",
+    "sourceSha256": "d105c0645a01a0047822c77278e9ae402ed15ee82890c54fa7a17ad4b47e099c",
+    "sourceBytes": 197313,
+    "card": "/catalog-media/d105c0645a01a0047822-500-62467b510169.webp",
+    "cardBytes": 8438,
+    "preview": "/catalog-media/d105c0645a01a0047822-1280-e5f77565e061.webp",
+    "previewBytes": 43432
+  },
+  "/backend/uploads/BMW_anahtarli_7a0829d0f0.jpg": {
+    "stamp": "2026-05-20T11:15:39.328Z",
+    "sourceSha256": "2b43036175d4628bb3f203ddf0b55f1a78f3c8ab4551ccffc4dc2193227262a8",
+    "sourceBytes": 480855,
+    "card": "/catalog-media/2b43036175d4628bb3f2-500-41c7349ae383.webp",
+    "cardBytes": 64386,
+    "preview": "/catalog-media/2b43036175d4628bb3f2-1280-fef39d478532.webp",
+    "previewBytes": 325834
+  },
+  "/backend/uploads/Boeguertlenli_Dondurma_Anahtarlik_Hediyelik_Esya_Toptan_225e55e2d6.png": {
+    "stamp": "2026-06-24T19:59:52.879Z",
+    "sourceSha256": "172322b5d0a9b279d9e82842592f405c0af1f472ffb937f6cdcd410c9c44095a",
+    "sourceBytes": 379588,
+    "card": "/catalog-media/172322b5d0a9b279d9e8-500-3067749c85b1.webp",
+    "cardBytes": 7312,
+    "preview": "/catalog-media/172322b5d0a9b279d9e8-1280-cc83a0c89024.webp",
+    "previewBytes": 60720
+  },
+  "/backend/uploads/Boeguertlenli_Dondurma_Istanbul_Istoc_Ucuz_29b451d146.png": {
+    "stamp": "2026-06-24T20:00:02.212Z",
+    "sourceSha256": "cc6c25888d0d4fee5ebae76e49190aef96ea8d00edece1a833f9b96309862076",
+    "sourceBytes": 650055,
+    "card": "/catalog-media/cc6c25888d0d4fee5eba-500-1927714e4af9.webp",
+    "cardBytes": 23172,
+    "preview": "/catalog-media/cc6c25888d0d4fee5eba-1280-0747c12d0a36.webp",
+    "previewBytes": 125276
+  },
+  "/backend/uploads/Boks_Eldiveni_Anahtarli_ebf007936b.png": {
+    "stamp": "2026-05-20T13:50:07.595Z",
+    "sourceSha256": "a84f5a9f1a531bb92091e30cbd858da87c1b7a8734425292297db207828f655a",
+    "sourceBytes": 529612,
+    "card": "/catalog-media/a84f5a9f1a531bb92091-500-7226c8278121.webp",
+    "cardBytes": 16846,
+    "preview": "/catalog-media/a84f5a9f1a531bb92091-1280-cc03371f52ab.webp",
+    "previewBytes": 109370
+  },
+  "/backend/uploads/Brain_USE_IT_Anahtarlik_Istoc_Uygun_Fiyat_ebc05059c2.png": {
+    "stamp": "2026-06-25T09:32:47.466Z",
+    "sourceSha256": "ddca05b02d3329e9f1c4ca3c3ab69e1550980f1dd488d32f5d1ac0969c1d29d8",
+    "sourceBytes": 642060,
+    "card": "/catalog-media/ddca05b02d3329e9f1c4-500-4511ac829063.webp",
+    "cardBytes": 30734,
+    "preview": "/catalog-media/ddca05b02d3329e9f1c4-1280-364892fa3ca9.webp",
+    "previewBytes": 176618
+  },
+  "/backend/uploads/Buji_Anahtarlik_f0859b04ff.png": {
+    "stamp": "2026-05-20T11:08:05.123Z",
+    "sourceSha256": "ab1d4ea31c5ccf3ed35221dc09983a2384817d488316da4de7ac743ca314ff38",
+    "sourceBytes": 281254,
+    "card": "/catalog-media/ab1d4ea31c5ccf3ed352-500-9daf53df6751.webp",
+    "cardBytes": 15772,
+    "preview": "/catalog-media/ab1d4ea31c5ccf3ed352-1280-93d5b352098a.webp",
+    "previewBytes": 83270
+  },
+  "/backend/uploads/Chat_GPT_Goerseli_27_Eyl_2026_07_37_02_2f12fd5102.webp": {
+    "stamp": "2026-09-27T04:39:04.756Z",
+    "sourceSha256": "12a652a7e011c34b4d2eecdc4fe317a7cd546c1c987a46803371504c4773fdc1",
+    "sourceBytes": 62792,
+    "card": "/catalog-media/12a652a7e011c34b4d2e-500-3b6b575ce7cd.webp",
+    "cardBytes": 14058,
+    "preview": "/catalog-media/12a652a7e011c34b4d2e-1280-a18976b4f6fe.webp",
+    "previewBytes": 73704
+  },
+  "/backend/uploads/Chat_GPT_Goerseli_27_Eyl_2026_07_43_28_ee11580d81.webp": {
+    "stamp": "2026-09-27T04:44:32.319Z",
+    "sourceSha256": "2a448bf339b68ad883cd22a78c333676d82a3d0aa724a58bc9d458120e35032b",
+    "sourceBytes": 73990,
+    "card": "/catalog-media/2a448bf339b68ad883cd-500-faab1593d5e5.webp",
+    "cardBytes": 12274,
+    "preview": "/catalog-media/2a448bf339b68ad883cd-1280-15e68f17dc53.webp",
+    "previewBytes": 85050
+  },
+  "/backend/uploads/Chat_GPT_Image_19_Haz_2026_20_57_56_c2af02614a.png": {
+    "stamp": "2026-06-19T18:00:03.663Z",
+    "sourceSha256": "753b8c1b45afdb1113376918b7bfb88fa29e2f229f61b4caaaa90594ee110227",
+    "sourceBytes": 685222,
+    "card": "/catalog-media/753b8c1b45afdb111337-500-fa0f8aa01837.webp",
+    "cardBytes": 31044,
+    "preview": "/catalog-media/753b8c1b45afdb111337-1280-04dd641d35cb.webp",
+    "previewBytes": 177028
+  },
+  "/backend/uploads/Chat_GPT_Image_19_Haz_2026_20_57_59_2726545a17.png": {
+    "stamp": "2026-06-19T17:59:52.133Z",
+    "sourceSha256": "94426a0ad02c892df57e18dd191b2d5f289abffcb78f51299552ad5dbde9d1e1",
+    "sourceBytes": 215044,
+    "card": "/catalog-media/94426a0ad02c892df57e-500-7e81df6e7ebe.webp",
+    "cardBytes": 6374,
+    "preview": "/catalog-media/94426a0ad02c892df57e-1280-70b625116f09.webp",
+    "previewBytes": 30616
+  },
+  "/backend/uploads/Cicek_Cubuklu_Toka_1_1_2e814e518e.png": {
+    "stamp": "2026-06-18T12:36:49.776Z",
+    "sourceSha256": "f446423b9c7d426894df4c43136eb99e849827acadd450c5ec9eccf411d5414a",
+    "sourceBytes": 719760,
+    "card": "/catalog-media/f446423b9c7d426894df-500-f7e5b3e5ab91.webp",
+    "cardBytes": 19308,
+    "preview": "/catalog-media/f446423b9c7d426894df-1280-9a52e4ebb159.webp",
+    "previewBytes": 134336
+  },
+  "/backend/uploads/Cicek_Cubuklu_Toka_1_2_9ab9f65980.png": {
+    "stamp": "2026-06-18T12:36:38.549Z",
+    "sourceSha256": "2c4dea9b471cf2e9d71be1e2589898ca6176c122574921f5753affd9fd446cad",
+    "sourceBytes": 821578,
+    "card": "/catalog-media/2c4dea9b471cf2e9d71b-500-0b465c12b832.webp",
+    "cardBytes": 30708,
+    "preview": "/catalog-media/2c4dea9b471cf2e9d71b-1280-f07868b22ce2.webp",
+    "previewBytes": 198942
+  },
+  "/backend/uploads/Cicek_Cubuklu_Toka_1_3_b2f35db051.png": {
+    "stamp": "2026-06-18T12:36:05.467Z",
+    "sourceSha256": "573b4f3b41bcae5bfbb6f87467f93357f17bd34fed422d4b8861c94d261b70d1",
+    "sourceBytes": 1010407,
+    "card": "/catalog-media/573b4f3b41bcae5bfbb6-500-1079132710e8.webp",
+    "cardBytes": 44282,
+    "preview": "/catalog-media/573b4f3b41bcae5bfbb6-1280-85e385565913.webp",
+    "previewBytes": 361030
+  },
+  "/backend/uploads/Cicek_Cubuklu_Toka_1_4_ab2c717418.png": {
+    "stamp": "2026-06-18T12:36:15.134Z",
+    "sourceSha256": "06b5996885f06bb37138ca2cc6663b94a40de3ab53f5383ab8f36b987a287635",
+    "sourceBytes": 765078,
+    "card": "/catalog-media/06b5996885f06bb37138-500-cf61dff07428.webp",
+    "cardBytes": 33874,
+    "preview": "/catalog-media/06b5996885f06bb37138-1280-96add2b77e23.webp",
+    "previewBytes": 180294
+  },
+  "/backend/uploads/Cicek_Cubuklu_Toka_1_5_d78dc64ed8.png": {
+    "stamp": "2026-06-18T12:36:24.903Z",
+    "sourceSha256": "7aa5dfb845b28ab068147cd359e22aa65983660760252e4d934407798c05d80e",
+    "sourceBytes": 688982,
+    "card": "/catalog-media/7aa5dfb845b28ab06814-500-7234af3705e4.webp",
+    "cardBytes": 25198,
+    "preview": "/catalog-media/7aa5dfb845b28ab06814-1280-f6fd8b3659c8.webp",
+    "previewBytes": 165294
+  },
+  "/backend/uploads/cicekli_anahtarlik_modelleri_114070d406.png": {
+    "stamp": "2026-06-25T10:03:49.011Z",
+    "sourceSha256": "85e5acf95a2becffbd216e02f3aeae44c923f510bb4521b99a4ea2cf09b831cb",
+    "sourceBytes": 503744,
+    "card": "/catalog-media/85e5acf95a2becffbd21-500-7b004780cb9f.webp",
+    "cardBytes": 7724,
+    "preview": "/catalog-media/85e5acf95a2becffbd21-1280-0af1ad407bb8.webp",
+    "previewBytes": 54254
+  },
+  "/backend/uploads/Cikolatali_Dondurma_Anahtarlik_e8e5b72556.png": {
+    "stamp": "2026-06-24T19:56:38.682Z",
+    "sourceSha256": "eff00939f117b4a3a4ff765f50a18571f2b0fddf58e251de3340f036ebe11058",
+    "sourceBytes": 368074,
+    "card": "/catalog-media/eff00939f117b4a3a4ff-500-ab200d587ed1.webp",
+    "cardBytes": 6960,
+    "preview": "/catalog-media/eff00939f117b4a3a4ff-1280-0db3008f9a89.webp",
+    "previewBytes": 61284
+  },
+  "/backend/uploads/Cikolatali_Dondurma_Anahtarlik_Toptan_Istanbul_3099c47920.png": {
+    "stamp": "2026-06-24T19:56:50.366Z",
+    "sourceSha256": "ee8c943e6dba430e944daadeb76c184f23b74f041632332bf11f3d9499a98b67",
+    "sourceBytes": 686457,
+    "card": "/catalog-media/ee8c943e6dba430e944d-500-55368f5dda75.webp",
+    "cardBytes": 25728,
+    "preview": "/catalog-media/ee8c943e6dba430e944d-1280-691c091e386d.webp",
+    "previewBytes": 130944
+  },
+  "/backend/uploads/Cilekli_Dondurma_Anahtarlik_Hediyelik_Esya_Toptan_c1b551c9d3.png": {
+    "stamp": "2026-06-24T20:03:55.280Z",
+    "sourceSha256": "fe764ea857ac325e647bdcf0d1df499c3c20bfe1e9c3ba5589972b9a94f3f2df",
+    "sourceBytes": 679229,
+    "card": "/catalog-media/fe764ea857ac325e647b-500-186f4e80d535.webp",
+    "cardBytes": 26456,
+    "preview": "/catalog-media/fe764ea857ac325e647b-1280-a51f2858c783.webp",
+    "previewBytes": 127346
+  },
+  "/backend/uploads/Cilekli_Dondurma_Istanbul_Istoc_Ucuz_ef84095d87.png": {
+    "stamp": "2026-06-24T20:03:45.672Z",
+    "sourceSha256": "04620cc8638f6f10e56c53db0e16e2b428213a7c4b5d0608c271323d379896fa",
+    "sourceBytes": 384663,
+    "card": "/catalog-media/04620cc8638f6f10e56c-500-79aa3ba0d3a0.webp",
+    "cardBytes": 7322,
+    "preview": "/catalog-media/04620cc8638f6f10e56c-1280-de2554dc5408.webp",
+    "previewBytes": 39662
+  },
+  "/backend/uploads/Donut_Anahtarlik_842df4ed77.png": {
+    "stamp": "2026-05-20T13:50:07.827Z",
+    "sourceSha256": "661eef44b435602d3f9b1237f7724220078194bc94cce913c57e04e0a4f3f5c5",
+    "sourceBytes": 539945,
+    "card": "/catalog-media/661eef44b435602d3f9b-500-966c9ad89bb5.webp",
+    "cardBytes": 19056,
+    "preview": "/catalog-media/661eef44b435602d3f9b-1280-fffa4089f7ee.webp",
+    "previewBytes": 121322
+  },
+  "/backend/uploads/Duba_Anahtarlik_aab6a43b4c.webp": {
+    "stamp": "2026-05-20T11:16:01.181Z",
+    "sourceSha256": "a0a09cdf71f99f36d6e43733caf25adefaddbb6a0c01bba9fc83a7c055907e48",
+    "sourceBytes": 43806,
+    "card": "/catalog-media/a0a09cdf71f99f36d6e4-500-a15affceb324.webp",
+    "cardBytes": 14658,
+    "preview": "/catalog-media/a0a09cdf71f99f36d6e4-1280-9b6645dad9ee.webp",
+    "previewBytes": 50984
+  },
+  "/backend/uploads/Dumbell_Anahtarlik_4945f5ec1c.png": {
+    "stamp": "2026-05-20T13:50:07.911Z",
+    "sourceSha256": "8f41dd7c4047ef1448f4a3c0aec8227852897dce0be8a36f3764fd1f7a42b882",
+    "sourceBytes": 536500,
+    "card": "/catalog-media/8f41dd7c4047ef1448f4-500-3259bfa7724d.webp",
+    "cardBytes": 17258,
+    "preview": "/catalog-media/8f41dd7c4047ef1448f4-1280-96673f60a765.webp",
+    "previewBytes": 110702
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_155905_6a288661c0.png": {
+    "stamp": "2026-06-18T13:03:33.295Z",
+    "sourceSha256": "1772f4a9b787a53a7468a95906106c46a2122cabdb6d047c9a418b255bf857dc",
+    "sourceBytes": 229717,
+    "card": "/catalog-media/1772f4a9b787a53a7468-500-44b4ddd58839.webp",
+    "cardBytes": 34918,
+    "preview": "/catalog-media/1772f4a9b787a53a7468-1280-e5950576ea10.webp",
+    "previewBytes": 100244
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_160000_d20df87f85.png": {
+    "stamp": "2026-06-18T13:03:48.435Z",
+    "sourceSha256": "8448f1faca1f57666f5b89a0da652a37b7d5985b8ea7f4958afbccee3e314b80",
+    "sourceBytes": 128617,
+    "card": "/catalog-media/8448f1faca1f57666f5b-500-5d8a16a1ecc7.webp",
+    "cardBytes": 5676,
+    "preview": "/catalog-media/8448f1faca1f57666f5b-1280-bc64257a088a.webp",
+    "previewBytes": 33212
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_161534_87ce8e42bb.png": {
+    "stamp": "2026-06-18T13:16:50.936Z",
+    "sourceSha256": "51ae22582d6ed3bd39251d9a16ddf74f1fcd74ad3e69acce9918291c2198c34d",
+    "sourceBytes": 144494,
+    "card": "/catalog-media/51ae22582d6ed3bd3925-500-6a0a56d64582.webp",
+    "cardBytes": 17390,
+    "preview": "/catalog-media/51ae22582d6ed3bd3925-1280-79da7b33de2f.webp",
+    "previewBytes": 44678
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_161552_c6aa59d127.png": {
+    "stamp": "2026-06-18T13:16:52.191Z",
+    "sourceSha256": "e30dae53c9022fd79f0c8287543e22895e10e83d2b5d7517634cf9c482565ca0",
+    "sourceBytes": 395712,
+    "card": "/catalog-media/e30dae53c9022fd79f0c-500-d7fa3bd817e9.webp",
+    "cardBytes": 34068,
+    "preview": "/catalog-media/e30dae53c9022fd79f0c-1280-a38b33751c2a.webp",
+    "previewBytes": 120060
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_162559_0fbab10521.png": {
+    "stamp": "2026-06-18T13:27:18.981Z",
+    "sourceSha256": "ca92a05867d58cb8c0c1e6cb6c84e3e7d7d259d5a2ad1cfee4d7482d5f79b78d",
+    "sourceBytes": 236960,
+    "card": "/catalog-media/ca92a05867d58cb8c0c1-500-e4ee1b2b9959.webp",
+    "cardBytes": 26162,
+    "preview": "/catalog-media/ca92a05867d58cb8c0c1-1280-a69a5beebd1a.webp",
+    "previewBytes": 60338
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_162616_237dd14deb.png": {
+    "stamp": "2026-06-18T13:27:19.310Z",
+    "sourceSha256": "90ec19efd85355eaace75fac8ef183ef3927b17ddc211ad98adecf960eb74147",
+    "sourceBytes": 194432,
+    "card": "/catalog-media/90ec19efd85355eaace7-500-771542343c2d.webp",
+    "cardBytes": 22264,
+    "preview": "/catalog-media/90ec19efd85355eaace7-1280-921945d3ac6b.webp",
+    "previewBytes": 50238
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_162631_27e842fc76.png": {
+    "stamp": "2026-06-18T13:27:18.883Z",
+    "sourceSha256": "4580e3df533b42c7351b13b60491446e39e878641a44859e01274cc7567e7f53",
+    "sourceBytes": 211422,
+    "card": "/catalog-media/4580e3df533b42c7351b-500-92f508ca68a4.webp",
+    "cardBytes": 27426,
+    "preview": "/catalog-media/4580e3df533b42c7351b-1280-efe09c318f5f.webp",
+    "previewBytes": 61352
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_162815_f85672c1a0.png": {
+    "stamp": "2026-06-18T13:29:16.670Z",
+    "sourceSha256": "284a46952ea635ccf1bf381fba65bd3c21a8888c761f258cdbe147a5f5b4f0c7",
+    "sourceBytes": 29387,
+    "card": "/catalog-media/284a46952ea635ccf1bf-500-91d8b26b7a39.webp",
+    "cardBytes": 4896,
+    "preview": "/catalog-media/284a46952ea635ccf1bf-1280-c0773d90509d.webp",
+    "previewBytes": 7960
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_162829_1494fd82e7.png": {
+    "stamp": "2026-06-18T13:29:17.239Z",
+    "sourceSha256": "60073229d2a83e846fe0de931873f50233cdd0f9b65293375f8ef0d30182f901",
+    "sourceBytes": 126729,
+    "card": "/catalog-media/60073229d2a83e846fe0-500-a046fee391a3.webp",
+    "cardBytes": 3232,
+    "preview": "/catalog-media/60073229d2a83e846fe0-1280-f39fc3778cf8.webp",
+    "previewBytes": 18134
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_163002_124066e0bb.png": {
+    "stamp": "2026-06-18T13:31:48.128Z",
+    "sourceSha256": "510f235eed808448892806e4474ece788e6833945b15ed39f19234a27483c8d4",
+    "sourceBytes": 412355,
+    "card": "/catalog-media/510f235eed8084488928-500-6e8c6ed20541.webp",
+    "cardBytes": 30310,
+    "preview": "/catalog-media/510f235eed8084488928-1280-2eb5db68f427.webp",
+    "previewBytes": 123682
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_163030_7e5c58f7dc.png": {
+    "stamp": "2026-06-18T13:33:02.546Z",
+    "sourceSha256": "051bb4da5bac6f297197b04ef04432f693404be9343501465da5318faeb099cd",
+    "sourceBytes": 111934,
+    "card": "/catalog-media/051bb4da5bac6f297197-500-bff2c709f731.webp",
+    "cardBytes": 6592,
+    "preview": "/catalog-media/051bb4da5bac6f297197-1280-54f6cbb2ff6e.webp",
+    "previewBytes": 36808
+  },
+  "/backend/uploads/Ekran_goeruentuesue_2026_06_18_163052_155bc4c37d.png": {
+    "stamp": "2026-06-18T13:33:58.411Z",
+    "sourceSha256": "511c1ae5d27b47703bc78d42940815aa414c55c8b31388d46d8ffc18a10c5201",
+    "sourceBytes": 90287,
+    "card": "/catalog-media/511c1ae5d27b47703bc7-500-8aac00fe8e42.webp",
+    "cardBytes": 21344,
+    "preview": "/catalog-media/511c1ae5d27b47703bc7-1280-c5abbc9e0bce.webp",
+    "previewBytes": 35204
+  },
+  "/backend/uploads/Ford_Anahtarlik_ee943dffc5.jpg": {
+    "stamp": "2026-05-20T11:15:39.819Z",
+    "sourceSha256": "54075efe10edab3bd4473423c9f2ff9ecd3e4e284454f779891159acb473cd42",
+    "sourceBytes": 1205677,
+    "card": "/catalog-media/54075efe10edab3bd447-500-d4ecefcdf46b.webp",
+    "cardBytes": 76906,
+    "preview": "/catalog-media/54075efe10edab3bd447-1280-c031d3e6e4c3.webp",
+    "previewBytes": 466444
+  },
+  "/backend/uploads/Fren_Diski_Anahtarlik_d3a744cce6.webp": {
+    "stamp": "2026-05-20T11:13:17.750Z",
+    "sourceSha256": "d92a19225fc127023f7ab349035afc7bae9cc2003341cbe121b946b27d39541e",
+    "sourceBytes": 44988,
+    "card": "/catalog-media/d92a19225fc127023f7a-500-95a347951e8a.webp",
+    "cardBytes": 14672,
+    "preview": "/catalog-media/d92a19225fc127023f7a-1280-6034d5554e7f.webp",
+    "previewBytes": 52376
+  },
+  "/backend/uploads/Ghostface_Anahtarlik_Ciglik_Hediyelik_Esya_7006b326a4.png": {
+    "stamp": "2026-06-25T09:20:14.235Z",
+    "sourceSha256": "6a8d414765f2d4bb5657d3191c26be4d7627419ed71ec44b363e5b6efb801634",
+    "sourceBytes": 320411,
+    "card": "/catalog-media/6a8d414765f2d4bb5657-500-d30896180263.webp",
+    "cardBytes": 8172,
+    "preview": "/catalog-media/6a8d414765f2d4bb5657-1280-b789e2867d31.webp",
+    "previewBytes": 60180
+  },
+  "/backend/uploads/Hap_Anahtarlik_667564d5cb.png": {
+    "stamp": "2026-05-20T13:50:07.349Z",
+    "sourceSha256": "081596c1f802bec40b9fafbb482a8cf8e89acd1f62bd14c809811c836c204aaf",
+    "sourceBytes": 568452,
+    "card": "/catalog-media/081596c1f802bec40b9f-500-558d57d4a3f5.webp",
+    "cardBytes": 16818,
+    "preview": "/catalog-media/081596c1f802bec40b9f-1280-89913c262c31.webp",
+    "previewBytes": 111432
+  },
+  "/backend/uploads/Hareketli_Axoloth_Anahtarlik_656ac29744.png": {
+    "stamp": "2026-05-20T14:23:06.960Z",
+    "sourceSha256": "fe38ab4c9a1513c4e21a50af99ad66b8dfcfef51d151d0222a89e09076823a8a",
+    "sourceBytes": 698646,
+    "card": "/catalog-media/fe38ab4c9a1513c4e21a-500-6a8e9fc13de1.webp",
+    "cardBytes": 26200,
+    "preview": "/catalog-media/fe38ab4c9a1513c4e21a-1280-37332a2cd07a.webp",
+    "previewBytes": 147422
+  },
+  "/backend/uploads/Hareketli_Ayi_Anahtarlik_e23f21c655.png": {
+    "stamp": "2026-05-20T14:23:07.193Z",
+    "sourceSha256": "ea98145ca4cbdf7bd9a10235dcb33c707da770c60accf3459b3f3a6c25cfc787",
+    "sourceBytes": 665800,
+    "card": "/catalog-media/ea98145ca4cbdf7bd9a1-500-8955e021d0c1.webp",
+    "cardBytes": 21400,
+    "preview": "/catalog-media/ea98145ca4cbdf7bd9a1-1280-992d32b33f3c.webp",
+    "previewBytes": 126716
+  },
+  "/backend/uploads/Hareketli_Gergedan_Anahtarlik_d09bc2e955.png": {
+    "stamp": "2026-05-20T14:23:06.873Z",
+    "sourceSha256": "67d65b89daaca03c02820a50c3fcfd1ef2af902994a6c690775a8dd5ab0b90ec",
+    "sourceBytes": 678316,
+    "card": "/catalog-media/67d65b89daaca03c0282-500-882561ba6d51.webp",
+    "cardBytes": 23136,
+    "preview": "/catalog-media/67d65b89daaca03c0282-1280-e20e20981ef4.webp",
+    "previewBytes": 136966
+  },
+  "/backend/uploads/Hareketli_Hippo_Anahtarlik_da80edad46.png": {
+    "stamp": "2026-05-20T14:23:06.911Z",
+    "sourceSha256": "b6bc301dc83abdd7452528540e9bb810563317705350a006625142a7932b0270",
+    "sourceBytes": 703682,
+    "card": "/catalog-media/b6bc301dc83abdd74525-500-b394338695a8.webp",
+    "cardBytes": 26016,
+    "preview": "/catalog-media/b6bc301dc83abdd74525-1280-42571b9d13a5.webp",
+    "previewBytes": 150226
+  },
+  "/backend/uploads/Hareketli_Kaz_Anahtarlik_694cd5f045.png": {
+    "stamp": "2026-05-20T14:23:07.189Z",
+    "sourceSha256": "13c3b9052a468d4810eec0a46449f8ee1b124dae200cfb61390b02d6c5c9c268",
+    "sourceBytes": 691265,
+    "card": "/catalog-media/13c3b9052a468d4810ee-500-7b5e60b53066.webp",
+    "cardBytes": 25466,
+    "preview": "/catalog-media/13c3b9052a468d4810ee-1280-c0c8c4bde942.webp",
+    "previewBytes": 149840
+  },
+  "/backend/uploads/Hareketli_Koepek_Anahtarlik_2e634bfca1.png": {
+    "stamp": "2026-05-20T14:23:07.444Z",
+    "sourceSha256": "d0d74e4448df1857f2d2906cf6f0982d7be25329396c0a92416c6fa6d6fd2545",
+    "sourceBytes": 720250,
+    "card": "/catalog-media/d0d74e4448df1857f2d2-500-e38bea31cc8f.webp",
+    "cardBytes": 26086,
+    "preview": "/catalog-media/d0d74e4448df1857f2d2-1280-375be145a6e0.webp",
+    "previewBytes": 151558
+  },
+  "/backend/uploads/Hareketli_Kuecuek_Domuz_Anahtarlik_2ed581872b.png": {
+    "stamp": "2026-05-20T14:23:07.024Z",
+    "sourceSha256": "3f2faa39034e46e69a096a6da1280b7a06a1f9fc855a3e7890d924ba596f5cdd",
+    "sourceBytes": 681276,
+    "card": "/catalog-media/3f2faa39034e46e69a09-500-6f092185f15b.webp",
+    "cardBytes": 22786,
+    "preview": "/catalog-media/3f2faa39034e46e69a09-1280-c873771a68c0.webp",
+    "previewBytes": 139848
+  },
+  "/backend/uploads/Hareketli_Palyaco_Baligi_Anahtarlik_b6a31766cf.png": {
+    "stamp": "2026-05-20T14:23:06.884Z",
+    "sourceSha256": "1dedf5dc9bd2143106dd8d97a6baa21669cc682ffb9f0af016c4c95259c59657",
+    "sourceBytes": 672280,
+    "card": "/catalog-media/1dedf5dc9bd2143106dd-500-d5a2c5d32853.webp",
+    "cardBytes": 23032,
+    "preview": "/catalog-media/1dedf5dc9bd2143106dd-1280-65263a200251.webp",
+    "previewBytes": 131706
+  },
+  "/backend/uploads/Hareketli_Tavsan_Anahtarlik_e2540cf1a0.png": {
+    "stamp": "2026-05-20T14:23:07.213Z",
+    "sourceSha256": "4bfc01ec4ffeba3a3cb25a42dc23ab5db6cb27bb95412eb292ea93aeb466011e",
+    "sourceBytes": 677482,
+    "card": "/catalog-media/4bfc01ec4ffeba3a3cb2-500-f97c52bb2194.webp",
+    "cardBytes": 23208,
+    "preview": "/catalog-media/4bfc01ec4ffeba3a3cb2-1280-92d47768cd55.webp",
+    "previewBytes": 142618
+  },
+  "/backend/uploads/Hareketli_Tilki_Anahtarlik_38833f38e1.png": {
+    "stamp": "2026-05-20T14:23:07.530Z",
+    "sourceSha256": "f6f1e0c38c08f5558f69d541fd7a2898d990328c4e1ba605c18f8aaa6a6ef3e0",
+    "sourceBytes": 678588,
+    "card": "/catalog-media/f6f1e0c38c08f5558f69-500-c5b06524c0ea.webp",
+    "cardBytes": 24218,
+    "preview": "/catalog-media/f6f1e0c38c08f5558f69-1280-f6013696412f.webp",
+    "previewBytes": 133534
+  },
+  "/backend/uploads/Hareketli_Timsah_Anahtarlik_0d65d18996.png": {
+    "stamp": "2026-05-20T14:23:07.405Z",
+    "sourceSha256": "45f7ec985ebda2b9f4a996ff97cd1237bf85c4936539b43ff9a1a24aa6c55494",
+    "sourceBytes": 692035,
+    "card": "/catalog-media/45f7ec985ebda2b9f4a9-500-727f377edbf7.webp",
+    "cardBytes": 26948,
+    "preview": "/catalog-media/45f7ec985ebda2b9f4a9-1280-4119be3c4dcd.webp",
+    "previewBytes": 160236
+  },
+  "/backend/uploads/Hareketli_Tirtil_Anahtarlik_8ee1fe089c.png": {
+    "stamp": "2026-05-20T14:23:07.008Z",
+    "sourceSha256": "06facc32289a801111e27a2d7066d5140ed595e6513891210e365d56f6b41870",
+    "sourceBytes": 692807,
+    "card": "/catalog-media/06facc32289a801111e2-500-993e27c050b6.webp",
+    "cardBytes": 25002,
+    "preview": "/catalog-media/06facc32289a801111e2-1280-bb9db87d69c2.webp",
+    "previewBytes": 141582
+  },
+  "/backend/uploads/Hareketli_Triceratops_Anahtarlik_1489c453b1.png": {
+    "stamp": "2026-05-20T14:23:07.319Z",
+    "sourceSha256": "38ea3d735e793c242dafd3d88298d6fcc8925b01b6f66f6edc022c44af6d482a",
+    "sourceBytes": 660999,
+    "card": "/catalog-media/38ea3d735e793c242daf-500-9fb560da7311.webp",
+    "cardBytes": 22512,
+    "preview": "/catalog-media/38ea3d735e793c242daf-1280-2dac63c29d99.webp",
+    "previewBytes": 134186
+  },
+  "/backend/uploads/Hareketli_Vites_Anahtarlik_399144b200.png": {
+    "stamp": "2026-06-24T18:41:00.869Z",
+    "sourceSha256": "b36dc8616ee7cf21c4055e1a10fb75ae3f67d9605db39df6fd7f21c5a76e743b",
+    "sourceBytes": 226456,
+    "card": "/catalog-media/b36dc8616ee7cf21c405-500-8619f7d30da9.webp",
+    "cardBytes": 9718,
+    "preview": "/catalog-media/b36dc8616ee7cf21c405-1280-9444f6ccece4.webp",
+    "previewBytes": 59914
+  },
+  "/backend/uploads/Hareketli_Yavru_Oerdek_Anahtarlik_215579e273.png": {
+    "stamp": "2026-05-20T14:23:07.227Z",
+    "sourceSha256": "68026ede8a8a37ea1b47db8c4131773773e93398f490575a19db2e24ae060c4e",
+    "sourceBytes": 688854,
+    "card": "/catalog-media/68026ede8a8a37ea1b47-500-279b805af730.webp",
+    "cardBytes": 21076,
+    "preview": "/catalog-media/68026ede8a8a37ea1b47-1280-08e1cce255f1.webp",
+    "previewBytes": 124206
+  },
+  "/backend/uploads/Hareketli_Zuerafa_Anahtarlik_ea2dc5ba03.png": {
+    "stamp": "2026-05-20T14:23:07.279Z",
+    "sourceSha256": "a5b615b5c259f4a64258940e69a68986d31ee64c1cce91604f778d6e5384fd0e",
+    "sourceBytes": 679953,
+    "card": "/catalog-media/a5b615b5c259f4a64258-500-63a28651ad3c.webp",
+    "cardBytes": 25910,
+    "preview": "/catalog-media/a5b615b5c259f4a64258-1280-837ab6aaa233.webp",
+    "previewBytes": 146670
+  },
+  "/backend/uploads/Hava_Filtresi_Anahtarlik_271a81238c.webp": {
+    "stamp": "2026-05-20T11:16:01.290Z",
+    "sourceSha256": "74a5ba73aa8f4d26d21594f27d25acba21b28660b90070175d43846693a8b4b0",
+    "sourceBytes": 60040,
+    "card": "/catalog-media/74a5ba73aa8f4d26d215-500-e864d7b0e214.webp",
+    "cardBytes": 16036,
+    "preview": "/catalog-media/74a5ba73aa8f4d26d215-1280-2accad3bfa48.webp",
+    "previewBytes": 69862
+  },
+  "/backend/uploads/Honda_Anahtarlik_c7a127efe3.jpg": {
+    "stamp": "2026-05-20T11:15:39.098Z",
+    "sourceSha256": "eb91e326d8fc95977c9c2721bd4f79240b6cd66b01e2c52701f63ccaf7bd8806",
+    "sourceBytes": 467668,
+    "card": "/catalog-media/eb91e326d8fc95977c9c-500-ba98f190bfad.webp",
+    "cardBytes": 62362,
+    "preview": "/catalog-media/eb91e326d8fc95977c9c-1280-02c718bd20a7.webp",
+    "previewBytes": 299994
+  },
+  "/backend/uploads/Hyundai_Anahtarlik_f6d28410a4.jpg": {
+    "stamp": "2026-05-20T11:15:39.668Z",
+    "sourceSha256": "872d247a0fbd76fa3e4cd4e77bfe072dcdcad885393853ceb8c3e0dc0f5264a3",
+    "sourceBytes": 748631,
+    "card": "/catalog-media/872d247a0fbd76fa3e4c-500-dc248a5c5a24.webp",
+    "cardBytes": 77238,
+    "preview": "/catalog-media/872d247a0fbd76fa3e4c-1280-37fff0adc447.webp",
+    "previewBytes": 402162
+  },
+  "/backend/uploads/Istanbul_Hediyelik_Esya_Turistik_Cay_Anahtarlik_6180a1b56c.png": {
+    "stamp": "2026-06-25T20:03:23.749Z",
+    "sourceSha256": "637174584027e412263fee541c1a96e5d5ad33f4ba3fb3819466654629d0bbe1",
+    "sourceBytes": 261844,
+    "card": "/catalog-media/637174584027e412263f-500-f86bf0490c8f.webp",
+    "cardBytes": 4476,
+    "preview": "/catalog-media/637174584027e412263f-1280-90e15c45caca.webp",
+    "previewBytes": 32438
+  },
+  "/backend/uploads/Jeep_Anahtarlik_e9f249649c.jpg": {
+    "stamp": "2026-05-20T11:15:39.623Z",
+    "sourceSha256": "07bc5c593ac5593647c4378175495e88548ae47d8d89a2438cfbbae25c7ff367",
+    "sourceBytes": 649893,
+    "card": "/catalog-media/07bc5c593ac5593647c4-500-ef4e1058bd23.webp",
+    "cardBytes": 75728,
+    "preview": "/catalog-media/07bc5c593ac5593647c4-1280-076e8eb1200d.webp",
+    "previewBytes": 395020
+  },
+  "/backend/uploads/Kirmizi_guel_anahtarlik_kina_hediyelik_esya_e0845fea32.png": {
+    "stamp": "2026-06-25T10:04:40.392Z",
+    "sourceSha256": "83403c241ad10a7e1c862101a74e5bead11577019301d3ac077e1fe9b72bcdd3",
+    "sourceBytes": 688264,
+    "card": "/catalog-media/83403c241ad10a7e1c86-500-d2f99d366557.webp",
+    "cardBytes": 27466,
+    "preview": "/catalog-media/83403c241ad10a7e1c86-1280-e54601dbd0bd.webp",
+    "previewBytes": 145634
+  },
+  "/backend/uploads/Kirmizi_Guel_Kina_Hediyelik_Anahtarlik_59ae6212ee.png": {
+    "stamp": "2026-06-25T10:05:34.790Z",
+    "sourceSha256": "ff546111000acd15e492e17b4c90f97179f693c23164f85350edd6c4374e5e41",
+    "sourceBytes": 1013689,
+    "card": "/catalog-media/ff546111000acd15e492-500-51f42c1b9a44.webp",
+    "cardBytes": 37030,
+    "preview": "/catalog-media/ff546111000acd15e492-1280-9d41688eb65b.webp",
+    "previewBytes": 293050
+  },
+  "/backend/uploads/Kirmizi_guel_nisan_hediyelik_istanbul_e3624b3347.png": {
+    "stamp": "2026-06-25T10:03:33.042Z",
+    "sourceSha256": "bd14bcbed9dce26aa32125e1203ffdb6eccca8756bd7ccc86cf0bff1bc8f6980",
+    "sourceBytes": 385917,
+    "card": "/catalog-media/bd14bcbed9dce26aa321-500-ebd208fbf162.webp",
+    "cardBytes": 7974,
+    "preview": "/catalog-media/bd14bcbed9dce26aa321-1280-56571633326a.webp",
+    "previewBytes": 51584
+  },
+  "/backend/uploads/Kurdele_Aanahtarlik_Kiz_Bebek_7e45435bae.png": {
+    "stamp": "2026-06-22T17:21:55.293Z",
+    "sourceSha256": "86f6bb0d162ab9287c332d8acacdb6d08a51a1719c7586902e3da3920a4133bc",
+    "sourceBytes": 362657,
+    "card": "/catalog-media/86f6bb0d162ab9287c33-500-17125a6bd2b4.webp",
+    "cardBytes": 9958,
+    "preview": "/catalog-media/86f6bb0d162ab9287c33-1280-cc5aa801efab.webp",
+    "previewBytes": 48448
+  },
+  "/backend/uploads/Kurdele_Anahtarlik_Erkek_Bebek_5b21487406.png": {
+    "stamp": "2026-06-22T19:32:04.811Z",
+    "sourceSha256": "70041443990befba474ba21d059dd1d82aa7f9ae768e69562d6305121f2035eb",
+    "sourceBytes": 351144,
+    "card": "/catalog-media/70041443990befba474b-500-a8c8b5418c0e.webp",
+    "cardBytes": 9870,
+    "preview": "/catalog-media/70041443990befba474b-1280-505ac59c2e52.webp",
+    "previewBytes": 46144
+  },
+  "/backend/uploads/Kurdele_Anahtarlik_Toptan_Istanbul_fa1905bb3c.png": {
+    "stamp": "2026-06-22T17:21:46.771Z",
+    "sourceSha256": "4bba4a080fa6a82f023843a78e9930a896f8eb9dc3e3d36d9b8fe12b25da05fe",
+    "sourceBytes": 652444,
+    "card": "/catalog-media/4bba4a080fa6a82f0238-500-940f8a8532c5.webp",
+    "cardBytes": 32342,
+    "preview": "/catalog-media/4bba4a080fa6a82f0238-1280-27edce4218eb.webp",
+    "previewBytes": 166918
+  },
+  "/backend/uploads/Kurdele_Anahtarlik_Toptan_Istanbul_Istoc_d495677f1e.png": {
+    "stamp": "2026-06-22T19:32:16.385Z",
+    "sourceSha256": "dcd070978cf747fef2f8e5800cdec652b35ed40b4993a8c522ac14eda5314bbf",
+    "sourceBytes": 790889,
+    "card": "/catalog-media/dcd070978cf747fef2f8-500-708914810131.webp",
+    "cardBytes": 29288,
+    "preview": "/catalog-media/dcd070978cf747fef2f8-1280-af0a969006ba.webp",
+    "previewBytes": 145058
+  },
+  "/backend/uploads/Limonlu_Dondurma_Anahtarlik_Hediyelik_Esya_Toptan_b162da3f2b.png": {
+    "stamp": "2026-06-24T20:01:47.681Z",
+    "sourceSha256": "58ce26c35a0461fb6e1dd24f19bbb55e3f5c62de1307beef9802a88cdfa52684",
+    "sourceBytes": 634313,
+    "card": "/catalog-media/58ce26c35a0461fb6e1d-500-273080c5a4bf.webp",
+    "cardBytes": 23294,
+    "preview": "/catalog-media/58ce26c35a0461fb6e1d-1280-4f9cc40770e1.webp",
+    "previewBytes": 116516
+  },
+  "/backend/uploads/Limonlu_Dondurma_Istanbul_Istoc_Ucuz_652bf0799f.png": {
+    "stamp": "2026-06-24T20:01:45.544Z",
+    "sourceSha256": "4855da3cf27e8c75a3e81562229e641232d9f4f7b4bcc68ee76d47ae87cbbfe3",
+    "sourceBytes": 374433,
+    "card": "/catalog-media/4855da3cf27e8c75a3e8-500-1b86658537cd.webp",
+    "cardBytes": 6700,
+    "preview": "/catalog-media/4855da3cf27e8c75a3e8-1280-a35301fcb018.webp",
+    "previewBytes": 39958
+  },
+  "/backend/uploads/Mevlid_Hediyelik_Ueruenler_ca0a021683.png": {
+    "stamp": "2026-06-22T17:21:23.057Z",
+    "sourceSha256": "5f234d1fd59a27bae1b7986d1c8e705d983f3bf06a1cf2006e87724e318267cd",
+    "sourceBytes": 788843,
+    "card": "/catalog-media/5f234d1fd59a27bae1b7-500-6c0c99f6eb68.webp",
+    "cardBytes": 33666,
+    "preview": "/catalog-media/5f234d1fd59a27bae1b7-1280-23960ac467e8.webp",
+    "previewBytes": 155858
+  },
+  "/backend/uploads/Mevlid_Hediyelikleri_Toptan_bbbe426038.png": {
+    "stamp": "2026-06-22T19:32:33.351Z",
+    "sourceSha256": "77b5e1cdb573568ba030d22d331c3f3258a3a113e994342118daab63ba91daf8",
+    "sourceBytes": 655533,
+    "card": "/catalog-media/77b5e1cdb573568ba030-500-74b0b68f14d2.webp",
+    "cardBytes": 31790,
+    "preview": "/catalog-media/77b5e1cdb573568ba030-1280-2e8c659f43cd.webp",
+    "previewBytes": 158660
+  },
+  "/backend/uploads/Minecraft_Balta_Anahtarlik_3_D_Baski_412867d311.png": {
+    "stamp": "2026-06-19T18:07:36.315Z",
+    "sourceSha256": "52e3c8e3819826345a2b07be848f83882bbeea2b9e1e1561e22738642c58e6f3",
+    "sourceBytes": 687082,
+    "card": "/catalog-media/52e3c8e3819826345a2b-500-547ceac83aba.webp",
+    "cardBytes": 29166,
+    "preview": "/catalog-media/52e3c8e3819826345a2b-1280-21e3f105804f.webp",
+    "previewBytes": 156008
+  },
+  "/backend/uploads/Minecraft_Kilic_3_D_Anahtarlik_Model_69c46fb172.png": {
+    "stamp": "2026-06-19T17:44:42.179Z",
+    "sourceSha256": "06c920a4f21ac858cac1b9cc237f701b232856d3df6c58ec9398f2d7df9627f7",
+    "sourceBytes": 670436,
+    "card": "/catalog-media/06c920a4f21ac858cac1-500-1dd2c1ac8d5f.webp",
+    "cardBytes": 31126,
+    "preview": "/catalog-media/06c920a4f21ac858cac1-1280-884bf86dce4a.webp",
+    "previewBytes": 160946
+  },
+  "/backend/uploads/Minecraft_Piksel_TNT_3_D_fcafe096eb.png": {
+    "stamp": "2026-06-19T15:44:41.153Z",
+    "sourceSha256": "85959f8d3d9c11ccec7a3bd1337b2f47794875e384e7aaac81cdccb852c2912c",
+    "sourceBytes": 642183,
+    "card": "/catalog-media/85959f8d3d9c11ccec7a-500-3d3c29858e96.webp",
+    "cardBytes": 22726,
+    "preview": "/catalog-media/85959f8d3d9c11ccec7a-1280-ebb52fa405d5.webp",
+    "previewBytes": 136402
+  },
+  "/backend/uploads/Minecraft_TNT_anahtarlik_7e9cd139cd.png": {
+    "stamp": "2026-06-19T15:44:32.065Z",
+    "sourceSha256": "8650f724d49ee2db07da30d4a1e84d279083965d89701ab1046059431584fa47",
+    "sourceBytes": 346015,
+    "card": "/catalog-media/8650f724d49ee2db07da-500-e4a6278db057.webp",
+    "cardBytes": 9074,
+    "preview": "/catalog-media/8650f724d49ee2db07da-1280-6a91f3e0158b.webp",
+    "previewBytes": 40108
+  },
+  "/backend/uploads/Minecraft_Toptan_Anahtarlik_3_D_Baski_3406726b54.png": {
+    "stamp": "2026-06-19T17:44:38.654Z",
+    "sourceSha256": "ad809bf289fd10ae06cef27b663591c511868b0c73826b08c7756b7e4ec930b2",
+    "sourceBytes": 197541,
+    "card": "/catalog-media/ad809bf289fd10ae06ce-500-b825af04f858.webp",
+    "cardBytes": 5938,
+    "preview": "/catalog-media/ad809bf289fd10ae06ce-1280-e88bb7096bb2.webp",
+    "previewBytes": 27308
+  },
+  "/backend/uploads/Minecraft_Toptan_Anahtarlik_Istanbul_8e76bc799f.png": {
+    "stamp": "2026-06-19T18:07:25.992Z",
+    "sourceSha256": "96920d534e4781e72f918c86894ec14f8a965306dc0821303893d1cfdc82d0a7",
+    "sourceBytes": 272654,
+    "card": "/catalog-media/96920d534e4781e72f91-500-9e2032562462.webp",
+    "cardBytes": 5454,
+    "preview": "/catalog-media/96920d534e4781e72f91-1280-2062021aee89.webp",
+    "previewBytes": 25226
+  },
+  "/backend/uploads/Mitsubishi_Anahtarlik_b19ace37ba.jpg": {
+    "stamp": "2026-05-20T11:15:39.308Z",
+    "sourceSha256": "95c8cf31a12f80a0bea18044e4df9cd8e2de2eb744ca928e968e7b7881dfd73e",
+    "sourceBytes": 517482,
+    "card": "/catalog-media/95c8cf31a12f80a0bea1-500-e7853e669a3f.webp",
+    "cardBytes": 78674,
+    "preview": "/catalog-media/95c8cf31a12f80a0bea1-1280-757399eb6456.webp",
+    "previewBytes": 394058
+  },
+  "/backend/uploads/Mor_guel_anahtarlik_modelleri_istanbul_98c4e92c0b.png": {
+    "stamp": "2026-06-25T10:04:14.596Z",
+    "sourceSha256": "ae415bdc8c45164dbd39bbdc6d6072b6a038fa8c500eb92417312ab323065fa5",
+    "sourceBytes": 656890,
+    "card": "/catalog-media/ae415bdc8c45164dbd39-500-f17dcd1dcb02.webp",
+    "cardBytes": 26986,
+    "preview": "/catalog-media/ae415bdc8c45164dbd39-1280-6a474120ba39.webp",
+    "previewBytes": 140594
+  },
+  "/backend/uploads/Mor_guel_dueguen_davetiye_hediyelik_tahtakale_019ccc9d6d.png": {
+    "stamp": "2026-06-25T10:04:00.330Z",
+    "sourceSha256": "9146dd63c182ea7965426f226766b18bf186447b49906c4e8d67484c939c1599",
+    "sourceBytes": 411628,
+    "card": "/catalog-media/9146dd63c182ea796542-500-1b69ac6175bb.webp",
+    "cardBytes": 7890,
+    "preview": "/catalog-media/9146dd63c182ea796542-1280-41c8da46e269.webp",
+    "previewBytes": 55184
+  },
+  "/backend/uploads/Mor_Guel_Dueguen_Hediyelik_Anahtarlik_fbba4cc8a4.png": {
+    "stamp": "2026-06-25T10:04:32.086Z",
+    "sourceSha256": "6fb3de180dae0a4a36115549e1dd19ab070cb4e9f2583c2a98cb2c5dea8e9a21",
+    "sourceBytes": 838884,
+    "card": "/catalog-media/6fb3de180dae0a4a3611-500-d613d880bfc0.webp",
+    "cardBytes": 25028,
+    "preview": "/catalog-media/6fb3de180dae0a4a3611-1280-21d656135b70.webp",
+    "previewBytes": 193370
+  },
+  "/backend/uploads/Motosiklet_Jant_Anahtarlik_fe58a61e8a.png": {
+    "stamp": "2026-06-23T17:17:25.690Z",
+    "sourceSha256": "e1dbcba0e572740841f1c3be4f7063d3c53e53fab8da3b318efd8921150d1d37",
+    "sourceBytes": 424041,
+    "card": "/catalog-media/e1dbcba0e572740841f1-500-5ee850ae2c89.webp",
+    "cardBytes": 10398,
+    "preview": "/catalog-media/e1dbcba0e572740841f1-1280-7abf7bf20d99.webp",
+    "previewBytes": 71100
+  },
+  "/backend/uploads/Motosiklet_Jant_Anahtarlik_Toptan_Satis_e529f6997e.png": {
+    "stamp": "2026-06-23T17:17:17.795Z",
+    "sourceSha256": "d8506a4fe7005732916a50b77669abef4588e25177a0ed1a6d9fc968f5eb6b9d",
+    "sourceBytes": 791514,
+    "card": "/catalog-media/d8506a4fe7005732916a-500-737af94a844b.webp",
+    "cardBytes": 31028,
+    "preview": "/catalog-media/d8506a4fe7005732916a-1280-5e7f73a249a6.webp",
+    "previewBytes": 182890
+  },
+  "/backend/uploads/Motosiklet_Lastik_Anahtarlik_Hediyelik_Esya_5284056e25.png": {
+    "stamp": "2026-06-23T17:27:42.571Z",
+    "sourceSha256": "755a6b956985fcfec869335dc99892128febc1662360a60d57a33a0efb265283",
+    "sourceBytes": 244126,
+    "card": "/catalog-media/755a6b956985fcfec869-500-eb5df39b00ea.webp",
+    "cardBytes": 7354,
+    "preview": "/catalog-media/755a6b956985fcfec869-1280-9d52640d4cb0.webp",
+    "previewBytes": 47832
+  },
+  "/backend/uploads/Motosiklet_Lastik_Anahtarlik_Toptan_Satis_5d196bce03.png": {
+    "stamp": "2026-06-23T16:43:53.546Z",
+    "sourceSha256": "5ab0a5d75242cf3abb69e6e07ddf1b29d2d3fa163cbf393bbbc193a384406967",
+    "sourceBytes": 228584,
+    "card": "/catalog-media/5ab0a5d75242cf3abb69-500-321a66119eaf.webp",
+    "cardBytes": 7646,
+    "preview": "/catalog-media/5ab0a5d75242cf3abb69-1280-a7dd1144dcc9.webp",
+    "previewBytes": 43496
+  },
+  "/backend/uploads/Motosiklet_Lastik_Anahtarlik_Toptanci_Istanbul_9f7b515e23.png": {
+    "stamp": "2026-06-23T17:27:49.894Z",
+    "sourceSha256": "b353cb704932ffe7768e4ca4c397eb32643261f2dc86126ad073065542334fe5",
+    "sourceBytes": 683501,
+    "card": "/catalog-media/b353cb704932ffe7768e-500-4b60ef3ecd48.webp",
+    "cardBytes": 29536,
+    "preview": "/catalog-media/b353cb704932ffe7768e-1280-c061842d1fec.webp",
+    "previewBytes": 172884
+  },
+  "/backend/uploads/Motosiklet_Lastik_Hareketli_Anahtarlik_6754d946aa.png": {
+    "stamp": "2026-06-23T16:44:04.103Z",
+    "sourceSha256": "7c99c185d71e91f1b0dd5eb2ad298e6865f9345644d0f34eb500d1d2978343f2",
+    "sourceBytes": 742219,
+    "card": "/catalog-media/7c99c185d71e91f1b0dd-500-632d6084072d.webp",
+    "cardBytes": 28972,
+    "preview": "/catalog-media/7c99c185d71e91f1b0dd-1280-8138f90db9c6.webp",
+    "previewBytes": 170052
+  },
+  "/backend/uploads/Nissan_Anahtarlik_dc3dd65719.jpg": {
+    "stamp": "2026-05-20T11:15:39.552Z",
+    "sourceSha256": "6baf5b8ab752a93453053fc97be0f9e6561a06c2d75b445a3a215901ed6443c4",
+    "sourceBytes": 1363022,
+    "card": "/catalog-media/6baf5b8ab752a9345305-500-9d028a223b99.webp",
+    "cardBytes": 80640,
+    "preview": "/catalog-media/6baf5b8ab752a9345305-1280-eab39bdb6f9c.webp",
+    "previewBytes": 483488
+  },
+  "/backend/uploads/No_Pain_No_Gain_Anahtarlik_81308c35a1.png": {
+    "stamp": "2026-05-20T13:50:07.929Z",
+    "sourceSha256": "83836b35486c16524d8890ef006e3b1c27be79f784097ce60fc1f8adcf116ff0",
+    "sourceBytes": 595213,
+    "card": "/catalog-media/83836b35486c16524d88-500-4d7be92d2c78.webp",
+    "cardBytes": 19826,
+    "preview": "/catalog-media/83836b35486c16524d88-1280-5ead8c2b3f69.webp",
+    "previewBytes": 122972
+  },
+  "/backend/uploads/Opel_Anahtarlik_f19d328960.jpg": {
+    "stamp": "2026-05-20T11:15:39.574Z",
+    "sourceSha256": "50d9de143010f27e62b48142e5ce2ba7a9108fc84edcc3eafc6e510e8d2601b9",
+    "sourceBytes": 662179,
+    "card": "/catalog-media/50d9de143010f27e62b4-500-65c87044b493.webp",
+    "cardBytes": 67424,
+    "preview": "/catalog-media/50d9de143010f27e62b4-1280-a594f3009d76.webp",
+    "previewBytes": 369764
+  },
+  "/backend/uploads/Oreo_Anahtarlik_3_D_Baski_7695b74d63.png": {
+    "stamp": "2026-06-19T15:56:34.723Z",
+    "sourceSha256": "3ea565a9a2ba42fc8bdd7002b261582e53a0ed5a20084c7e110d4c4e106caca4",
+    "sourceBytes": 651882,
+    "card": "/catalog-media/3ea565a9a2ba42fc8bdd-500-78cdf98e309d.webp",
+    "cardBytes": 29770,
+    "preview": "/catalog-media/3ea565a9a2ba42fc8bdd-1280-b099ceba08b5.webp",
+    "previewBytes": 155842
+  },
+  "/backend/uploads/Papatya_Anahtarlik_f1193f0ba3.png": {
+    "stamp": "2026-06-24T19:05:06.667Z",
+    "sourceSha256": "8a9a77dbfe352292ae412293d7ed5da44b0f3bdaa1e2832627dd4ae3bffac230",
+    "sourceBytes": 209000,
+    "card": "/catalog-media/8a9a77dbfe352292ae41-500-4704ce0766d5.webp",
+    "cardBytes": 5628,
+    "preview": "/catalog-media/8a9a77dbfe352292ae41-1280-22c8b3fc811f.webp",
+    "previewBytes": 28308
+  },
+  "/backend/uploads/Papatya_Anahtarlik_Nisan_Kina_Hediyeligi_e0411f5381.png": {
+    "stamp": "2026-06-24T19:05:36.086Z",
+    "sourceSha256": "54b6ff3279a41595369c4c196e3b90e4669420f6955ba25cfae813bb73d315eb",
+    "sourceBytes": 885049,
+    "card": "/catalog-media/54b6ff3279a41595369c-500-856084c710d7.webp",
+    "cardBytes": 29740,
+    "preview": "/catalog-media/54b6ff3279a41595369c-1280-2b80464213ad.webp",
+    "previewBytes": 177702
+  },
+  "/backend/uploads/Papatya_Anahtarlik_Toptan_Istanbul_3_D_Baski_22657e5684.png": {
+    "stamp": "2026-06-24T19:05:18.253Z",
+    "sourceSha256": "43d42189d1e00be3b085a3875d53bb1f20c3265d6909568da5c8b98085da4e91",
+    "sourceBytes": 729873,
+    "card": "/catalog-media/43d42189d1e00be3b085-500-a9aedb4f4c79.webp",
+    "cardBytes": 35416,
+    "preview": "/catalog-media/43d42189d1e00be3b085-1280-7a99c06bab0e.webp",
+    "previewBytes": 181492
+  },
+  "/backend/uploads/Pembe_Guel_Nisan_Hediyelik_Anahtarlik_023f5dfd2a.png": {
+    "stamp": "2026-06-25T10:04:56.140Z",
+    "sourceSha256": "bb35be4a82c9cbfcec6d29fa014ee8d1afc7024f86bf896a9304c9ea32a31869",
+    "sourceBytes": 950438,
+    "card": "/catalog-media/bb35be4a82c9cbfcec6d-500-aa0d1443f4ce.webp",
+    "cardBytes": 25050,
+    "preview": "/catalog-media/bb35be4a82c9cbfcec6d-1280-7f87e6cab710.webp",
+    "previewBytes": 197938
+  },
+  "/backend/uploads/Pembe_guel_oezel_tasarim_anahtarlik_3d_baski_553ef3cc1e.png": {
+    "stamp": "2026-06-25T10:05:09.500Z",
+    "sourceSha256": "b2290c095af5fc2af316a1e08582958974dd67dc7044cf3c505e7c2dc699b653",
+    "sourceBytes": 671659,
+    "card": "/catalog-media/b2290c095af5fc2af316-500-2ef85e8eff13.webp",
+    "cardBytes": 27918,
+    "preview": "/catalog-media/b2290c095af5fc2af316-1280-c7ae85c79fc5.webp",
+    "previewBytes": 144838
+  },
+  "/backend/uploads/Protein_Tozu_Anahtarlik_9d11b7ce0a.png": {
+    "stamp": "2026-05-20T13:50:07.792Z",
+    "sourceSha256": "3d5e7df2e0db084c2a9c3c918cd9140621b033c939f62c0816d93f18ecc15252",
+    "sourceBytes": 476007,
+    "card": "/catalog-media/3d5e7df2e0db084c2a9c-500-a1ae8dbeaa0e.webp",
+    "cardBytes": 13830,
+    "preview": "/catalog-media/3d5e7df2e0db084c2a9c-1280-040946836dd8.webp",
+    "previewBytes": 86646
+  },
+  "/backend/uploads/Shaker_Anahtarlik_494824473b.png": {
+    "stamp": "2026-05-20T13:50:07.701Z",
+    "sourceSha256": "4c3281509cf45c8e29ac966ca09bf6769f813040d3e373864d9927f51d0b8d72",
+    "sourceBytes": 520214,
+    "card": "/catalog-media/4c3281509cf45c8e29ac-500-b964a6f5dd41.webp",
+    "cardBytes": 16186,
+    "preview": "/catalog-media/4c3281509cf45c8e29ac-1280-303bdb6247ac.webp",
+    "previewBytes": 102988
+  },
+  "/backend/uploads/Sonsuz_Kuep_Beyaz_e0ec0b79bb.png": {
+    "stamp": "2026-05-20T16:21:06.852Z",
+    "sourceSha256": "29b7b8b9d6ee8cf036a77851acf65de2eb4dfe4f98a3f98eb076ba3da4160abe",
+    "sourceBytes": 313503,
+    "card": "/catalog-media/29b7b8b9d6ee8cf036a7-500-ece55ec3f4dd.webp",
+    "cardBytes": 7066,
+    "preview": "/catalog-media/29b7b8b9d6ee8cf036a7-1280-fcb7ebbe62bd.webp",
+    "previewBytes": 74760
+  },
+  "/backend/uploads/Sonsuz_Kuep_Fistik_Yesili_c3b312e0c2.png": {
+    "stamp": "2026-05-20T16:20:17.093Z",
+    "sourceSha256": "83b02d8fd8e8ecc48535921a74b234258fea16db965db7e247b9969aefce9085",
+    "sourceBytes": 540125,
+    "card": "/catalog-media/83b02d8fd8e8ecc48535-500-773119024a4c.webp",
+    "cardBytes": 12856,
+    "preview": "/catalog-media/83b02d8fd8e8ecc48535-1280-b8693b41e606.webp",
+    "previewBytes": 99406
+  },
+  "/backend/uploads/Sonsuz_Kuep_Kirmizi_ab3f1639a6.png": {
+    "stamp": "2026-05-20T16:25:33.774Z",
+    "sourceSha256": "d5fe6bc60093ceb39bab586ca7bf6c84e5bc222833d2311022aecaf96aca2931",
+    "sourceBytes": 424134,
+    "card": "/catalog-media/d5fe6bc60093ceb39bab-500-89d53bfb2e26.webp",
+    "cardBytes": 14364,
+    "preview": "/catalog-media/d5fe6bc60093ceb39bab-1280-a0995e85ef79.webp",
+    "previewBytes": 99104
+  },
+  "/backend/uploads/Sonsuz_Kuep_Koyu_Mavi_4f02faf9a6.webp": {
+    "stamp": "2026-05-20T16:25:10.844Z",
+    "sourceSha256": "e46444bc7ba01d4677a1373126b8352b9eb4a18c06a5e91476545f30a5f89554",
+    "sourceBytes": 37314,
+    "card": "/catalog-media/e46444bc7ba01d4677a1-500-0e7743af687a.webp",
+    "cardBytes": 12842,
+    "preview": "/catalog-media/e46444bc7ba01d4677a1-1280-c54acf898a13.webp",
+    "previewBytes": 44466
+  },
+  "/backend/uploads/Sonsuz_Kuep_Koyu_Pembe_226ce83f3d.png": {
+    "stamp": "2026-05-20T16:24:11.343Z",
+    "sourceSha256": "af4e5bd06c83157663d3fe14fe46374246001704bf09396c13898fba38e774e2",
+    "sourceBytes": 373783,
+    "card": "/catalog-media/af4e5bd06c83157663d3-500-b49a3d7d5ba7.webp",
+    "cardBytes": 13524,
+    "preview": "/catalog-media/af4e5bd06c83157663d3-1280-618f4587928f.webp",
+    "previewBytes": 83002
+  },
+  "/backend/uploads/Sonsuz_Kuep_Lacivert_4ca4e75ee4.png": {
+    "stamp": "2026-05-20T16:20:43.760Z",
+    "sourceSha256": "92b7127814a2be3abea1a3d170309c87120bcb51af9b089a4ee1d8adccef21fb",
+    "sourceBytes": 334938,
+    "card": "/catalog-media/92b7127814a2be3abea1-500-028d13dcb3cb.webp",
+    "cardBytes": 9584,
+    "preview": "/catalog-media/92b7127814a2be3abea1-1280-0aa2f627b690.webp",
+    "previewBytes": 92736
+  },
+  "/backend/uploads/Sonsuz_Kuep_Mavi_36f3fcd2fc.png": {
+    "stamp": "2026-05-20T16:19:32.051Z",
+    "sourceSha256": "bfd9072113b558b09d9322a10f20c0f5aa44328f02ccb0994256c866aec16c0b",
+    "sourceBytes": 424674,
+    "card": "/catalog-media/bfd9072113b558b09d93-500-ed9f8b4a0d9c.webp",
+    "cardBytes": 14312,
+    "preview": "/catalog-media/bfd9072113b558b09d93-1280-be5a4b4681ae.webp",
+    "previewBytes": 110530
+  },
+  "/backend/uploads/Sonsuz_Kuep_Mint_Yesili_127c848010.png": {
+    "stamp": "2026-05-20T16:22:45.688Z",
+    "sourceSha256": "323c894eddf0c4ff292ec0fa6c142fb245d47f5e5a141176ea8aa2dcbdbe2ac4",
+    "sourceBytes": 405890,
+    "card": "/catalog-media/323c894eddf0c4ff292e-500-2f808bd6e0ad.webp",
+    "cardBytes": 11118,
+    "preview": "/catalog-media/323c894eddf0c4ff292e-1280-4aee748b9851.webp",
+    "previewBytes": 86412
+  },
+  "/backend/uploads/Sonsuz_Kuep_Mor_f7da9af4ff.png": {
+    "stamp": "2026-05-20T16:21:54.147Z",
+    "sourceSha256": "af42134264faa770d0b6911d908e7a34d392baf0f0d54ddd8138e247497ef5e3",
+    "sourceBytes": 463937,
+    "card": "/catalog-media/af42134264faa770d0b6-500-73952f12d3cf.webp",
+    "cardBytes": 13050,
+    "preview": "/catalog-media/af42134264faa770d0b6-1280-8af06e34b99e.webp",
+    "previewBytes": 101922
+  },
+  "/backend/uploads/Sonsuz_Kuep_Pembe_e3fb953794.png": {
+    "stamp": "2026-05-20T16:23:52.815Z",
+    "sourceSha256": "29c71f8cf264964125c1cdf2c3f400b8378fb978babafd5717f7e4664bde1ab5",
+    "sourceBytes": 498790,
+    "card": "/catalog-media/29c71f8cf264964125c1-500-0c6554e919c2.webp",
+    "cardBytes": 11162,
+    "preview": "/catalog-media/29c71f8cf264964125c1-1280-19aa393f4d2c.webp",
+    "previewBytes": 80442
+  },
+  "/backend/uploads/Sonsuz_Kuep_Sari_5c0be87e52.png": {
+    "stamp": "2026-05-20T16:25:53.034Z",
+    "sourceSha256": "adf7493b07d20418570163a0e46a2669c7bc9f4d19b9cc78f55ced2e66c04274",
+    "sourceBytes": 476500,
+    "card": "/catalog-media/adf7493b07d204185701-500-a79978089690.webp",
+    "cardBytes": 12826,
+    "preview": "/catalog-media/adf7493b07d204185701-1280-38a1ecc2fd69.webp",
+    "previewBytes": 79046
+  },
+  "/backend/uploads/Sonsuz_Kuep_Siyah_9f59fb2adc.png": {
+    "stamp": "2026-05-20T16:21:34.709Z",
+    "sourceSha256": "558ea0f33814ee135c92dd68ca5508d2bfb7f481d5420bcee440c91f129b2799",
+    "sourceBytes": 301935,
+    "card": "/catalog-media/558ea0f33814ee135c92-500-c305322d5fbc.webp",
+    "cardBytes": 8880,
+    "preview": "/catalog-media/558ea0f33814ee135c92-1280-ae374d000b37.webp",
+    "previewBytes": 107972
+  },
+  "/backend/uploads/Sonsuz_Kuep_Turkuaz_04637db4a9.png": {
+    "stamp": "2026-05-20T16:19:46.786Z",
+    "sourceSha256": "615db675c08be7fff11a0392dfce512b4711d7a8d8de9dc832ad07964176fb81",
+    "sourceBytes": 448760,
+    "card": "/catalog-media/615db675c08be7fff11a-500-5d42825fcd86.webp",
+    "cardBytes": 13474,
+    "preview": "/catalog-media/615db675c08be7fff11a-1280-2e5ecbf222c8.webp",
+    "previewBytes": 95412
+  },
+  "/backend/uploads/Sonsuz_Kuep_Turuncu_37561bcfaa.png": {
+    "stamp": "2026-05-20T16:24:43.252Z",
+    "sourceSha256": "e15934b9330120a4a91a7caaa9821abe309f869ed9b524752af660edd02d2599",
+    "sourceBytes": 459686,
+    "card": "/catalog-media/e15934b9330120a4a91a-500-90f59c8347c7.webp",
+    "cardBytes": 13930,
+    "preview": "/catalog-media/e15934b9330120a4a91a-1280-1be321fc3992.webp",
+    "previewBytes": 106904
+  },
+  "/backend/uploads/Sonsuz_Kuep_Yesil_0c6d0d068d.png": {
+    "stamp": "2026-05-20T16:23:26.311Z",
+    "sourceSha256": "3f1cd92cd80d0849d186af0952d64571c959ae3da9fcf755767a6cdf543e033f",
+    "sourceBytes": 394535,
+    "card": "/catalog-media/3f1cd92cd80d0849d186-500-ff72f652cd40.webp",
+    "cardBytes": 13466,
+    "preview": "/catalog-media/3f1cd92cd80d0849d186-1280-f6586242c7e5.webp",
+    "previewBytes": 95194
+  },
+  "/backend/uploads/Stanley_Termos_Anahtarlik_78842ee543.png": {
+    "stamp": "2026-05-20T13:50:07.596Z",
+    "sourceSha256": "763ff36119440637646f50f59b8612c35f8cbc7221d86ccced75af28a9a402bb",
+    "sourceBytes": 512866,
+    "card": "/catalog-media/763ff36119440637646f-500-0d90b9542a57.webp",
+    "cardBytes": 14292,
+    "preview": "/catalog-media/763ff36119440637646f-1280-73ae52de9372.webp",
+    "previewBytes": 96854
+  },
+  "/backend/uploads/star_wars_anahtarlik_istanbul_tahtakale_0108aa5318.png": {
+    "stamp": "2026-06-25T09:42:29.459Z",
+    "sourceSha256": "19b0f966f9d4d73f1effb87922bd27cdd9fad24d2bcb742f16729174143a4311",
+    "sourceBytes": 495702,
+    "card": "/catalog-media/19b0f966f9d4d73f1eff-500-64d9fa7efcda.webp",
+    "cardBytes": 23774,
+    "preview": "/catalog-media/19b0f966f9d4d73f1eff-1280-1d03536c23c3.webp",
+    "previewBytes": 102854
+  },
+  "/backend/uploads/Steroid_Igne_Anahtarlik_0faba71e1c.png": {
+    "stamp": "2026-05-20T13:50:07.779Z",
+    "sourceSha256": "7d5bb6e3e0c9409c87c740c8244232af11a35181fa494435f26280860a948db0",
+    "sourceBytes": 515262,
+    "card": "/catalog-media/7d5bb6e3e0c9409c87c7-500-6a8b32612f65.webp",
+    "cardBytes": 15526,
+    "preview": "/catalog-media/7d5bb6e3e0c9409c87c7-1280-fadd28755178.webp",
+    "previewBytes": 97400
+  },
+  "/backend/uploads/Stop_Tabelasi_Anahtarlik_bbc3e7657c.webp": {
+    "stamp": "2026-05-20T11:15:36.604Z",
+    "sourceSha256": "6df36a0910e605e4f3595390ec4a440758bdd4f677190156d9ad5b7de51f41a7",
+    "sourceBytes": 50130,
+    "card": "/catalog-media/6df36a0910e605e4f359-500-7bb1677ff939.webp",
+    "cardBytes": 17104,
+    "preview": "/catalog-media/6df36a0910e605e4f359-1280-298052c4f08f.webp",
+    "previewBytes": 59060
+  },
+  "/backend/uploads/Storm_Trooper_anahtarlik_toptan_satis_3d_baski_8cb3d4fa7d.png": {
+    "stamp": "2026-06-25T09:41:46.561Z",
+    "sourceSha256": "c6360f1fbf73b8963bee4aa2af120ca46ba541ec76db01b0835a94e4a07c1dfa",
+    "sourceBytes": 210596,
+    "card": "/catalog-media/c6360f1fbf73b8963bee-500-43e8c0480382.webp",
+    "cardBytes": 6030,
+    "preview": "/catalog-media/c6360f1fbf73b8963bee-1280-2a1ff74ea13e.webp",
+    "previewBytes": 37972
+  },
+  "/backend/uploads/Subaru_Anahtarlik_ffb817bbf6.jpg": {
+    "stamp": "2026-05-20T11:15:39.722Z",
+    "sourceSha256": "154656434d8f1f71d752322bab4da410233d67485a1d4a6d026907ce409b11da",
+    "sourceBytes": 752642,
+    "card": "/catalog-media/154656434d8f1f71d752-500-49e41008f643.webp",
+    "cardBytes": 80856,
+    "preview": "/catalog-media/154656434d8f1f71d752-1280-0419ae4a7648.webp",
+    "previewBytes": 413690
+  },
+  "/backend/uploads/Super_Mario_Kuep_Anahtarlik_f3193e0c2b.png": {
+    "stamp": "2026-06-22T19:58:25.308Z",
+    "sourceSha256": "508d8a7de96aae763ef60d4a45bdc14003675e7ef0651192f94c713bd10b4319",
+    "sourceBytes": 681084,
+    "card": "/catalog-media/508d8a7de96aae763ef6-500-9f507395e03d.webp",
+    "cardBytes": 30182,
+    "preview": "/catalog-media/508d8a7de96aae763ef6-1280-029eb857997e.webp",
+    "previewBytes": 157066
+  },
+  "/backend/uploads/Super_Mario_Question_Mark_Cube_Anahtarlik_c799fca0c9.png": {
+    "stamp": "2026-06-22T19:56:59.711Z",
+    "sourceSha256": "5f851a80d7d98b853aa3922f7812260fd3d41ee587267cba457b6530240771ee",
+    "sourceBytes": 447843,
+    "card": "/catalog-media/5f851a80d7d98b853aa3-500-7bcfc5c0b496.webp",
+    "cardBytes": 7474,
+    "preview": "/catalog-media/5f851a80d7d98b853aa3-1280-3b6b754ec953.webp",
+    "previewBytes": 39970
+  },
+  "/backend/uploads/Suzuki_Anahtarlik_ee81b5c4f1.jpg": {
+    "stamp": "2026-05-20T11:15:39.718Z",
+    "sourceSha256": "2f5b96c6db0466941256aa4dbd10e9850bdc3c9efa340281b9d300a320095a58",
+    "sourceBytes": 869161,
+    "card": "/catalog-media/2f5b96c6db0466941256-500-3b4dbcd341b8.webp",
+    "cardBytes": 69208,
+    "preview": "/catalog-media/2f5b96c6db0466941256-1280-e2a6a50474a7.webp",
+    "previewBytes": 358224
+  },
+  "/backend/uploads/Vites_Anahtarlik_Toptanci_Istanbul_fe7271502c.png": {
+    "stamp": "2026-06-24T18:40:49.397Z",
+    "sourceSha256": "028428c7c02e25672fe8cf509f68750ff4505205aa35a45255d99c2c11517fbe",
+    "sourceBytes": 672065,
+    "card": "/catalog-media/028428c7c02e25672fe8-500-6a1516789562.webp",
+    "cardBytes": 23506,
+    "preview": "/catalog-media/028428c7c02e25672fe8-1280-78f6f03ddb60.webp",
+    "previewBytes": 145232
+  },
+  "/backend/uploads/Volkswagen_Anahtarlik_192014bdf3.jpg": {
+    "stamp": "2026-05-20T11:15:38.792Z",
+    "sourceSha256": "3d3156f74562fcfd4844c73031f9f158fb66a71a1ea63d17bbd3130d8a85efcc",
+    "sourceBytes": 598160,
+    "card": "/catalog-media/3d3156f74562fcfd4844-500-902e149d6ba6.webp",
+    "cardBytes": 76962,
+    "preview": "/catalog-media/3d3156f74562fcfd4844-1280-5dc6e30a5693.webp",
+    "previewBytes": 368942
+  },
+  "/backend/uploads/Yamaha_Anahtarlik_0667325efe.jpg": {
+    "stamp": "2026-05-20T11:15:39.794Z",
+    "sourceSha256": "c00af29aeba7eac1ba75631c21853f5450a1df0d364d946bb04adca2d509e393",
+    "sourceBytes": 1213430,
+    "card": "/catalog-media/c00af29aeba7eac1ba75-500-9bcf7cdce6f6.webp",
+    "cardBytes": 79824,
+    "preview": "/catalog-media/c00af29aeba7eac1ba75-1280-53c62af48f47.webp",
+    "previewBytes": 462830
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_1_6313fae906.png": {
+    "stamp": "2026-06-03T19:39:54.498Z",
+    "sourceSha256": "c275d5c45091ed717da58ded110415e450dbca9526a4c249479f90dfc8356ec4",
+    "sourceBytes": 448972,
+    "card": "/catalog-media/c275d5c45091ed717da5-500-bf6e4d696f9e.webp",
+    "cardBytes": 11206,
+    "preview": "/catalog-media/c275d5c45091ed717da5-1280-d4ec17ac3aa3.webp",
+    "previewBytes": 55032
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_10_02e36ec736.png": {
+    "stamp": "2026-06-03T19:39:51.555Z",
+    "sourceSha256": "11c7398b1832af6685341e98152170bcbc3fa09b140cfc318f0a04051006f6ad",
+    "sourceBytes": 416050,
+    "card": "/catalog-media/11c7398b1832af668534-500-4b467d7c9c36.webp",
+    "cardBytes": 10248,
+    "preview": "/catalog-media/11c7398b1832af668534-1280-ee3585685d6f.webp",
+    "previewBytes": 49874
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_2_48bc45e16d.png": {
+    "stamp": "2026-06-03T19:39:50.381Z",
+    "sourceSha256": "79411368eefcb9c1a92fb9e7d95be186151d231f81d86d10f1622094fe6426b1",
+    "sourceBytes": 356519,
+    "card": "/catalog-media/79411368eefcb9c1a92f-500-b4ba258f6558.webp",
+    "cardBytes": 8892,
+    "preview": "/catalog-media/79411368eefcb9c1a92f-1280-e88e29dc6a75.webp",
+    "previewBytes": 50296
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_3_918c82ce9b.png": {
+    "stamp": "2026-06-03T19:39:55.123Z",
+    "sourceSha256": "f48af6e88e276caeae0f9427b98a0b49411ccd11d794e3fca80017a8e8b42077",
+    "sourceBytes": 449002,
+    "card": "/catalog-media/f48af6e88e276caeae0f-500-54f05f80252b.webp",
+    "cardBytes": 13764,
+    "preview": "/catalog-media/f48af6e88e276caeae0f-1280-9391e6a4ea6a.webp",
+    "previewBytes": 65160
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_4_8849984f82.png": {
+    "stamp": "2026-06-03T19:39:54.693Z",
+    "sourceSha256": "237ccc0fadb78794aebad41633e4cdefb1b0ac452252066ea86a0e1ac002d78c",
+    "sourceBytes": 412848,
+    "card": "/catalog-media/237ccc0fadb78794aeba-500-3bbd3cb7179f.webp",
+    "cardBytes": 11854,
+    "preview": "/catalog-media/237ccc0fadb78794aeba-1280-8cc32493b262.webp",
+    "previewBytes": 55526
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_5_3edf6061d9.png": {
+    "stamp": "2026-06-03T19:39:54.338Z",
+    "sourceSha256": "0d17379f11ab10ee70e2f85e1477056b18963638ac4055632ebcdeb4507f8ec6",
+    "sourceBytes": 454821,
+    "card": "/catalog-media/0d17379f11ab10ee70e2-500-b968444a65fe.webp",
+    "cardBytes": 12258,
+    "preview": "/catalog-media/0d17379f11ab10ee70e2-1280-6b71f072e7d3.webp",
+    "previewBytes": 59964
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_6_c1e4070cc4.png": {
+    "stamp": "2026-06-03T19:39:54.717Z",
+    "sourceSha256": "521f7f3ee59b59b68e27a7d267c90ff27ed506148e65158994ab38c6e93413d4",
+    "sourceBytes": 437486,
+    "card": "/catalog-media/521f7f3ee59b59b68e27-500-b002b949de74.webp",
+    "cardBytes": 13378,
+    "preview": "/catalog-media/521f7f3ee59b59b68e27-1280-8cdc502866a7.webp",
+    "previewBytes": 64656
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_7_a35ff6917f.png": {
+    "stamp": "2026-06-03T19:39:54.746Z",
+    "sourceSha256": "aa7ceb3830b4d171fcf149f9978b8a890fce70ea48df6f0a2958e2df42479160",
+    "sourceBytes": 403737,
+    "card": "/catalog-media/aa7ceb3830b4d171fcf1-500-996852cf682c.webp",
+    "cardBytes": 7768,
+    "preview": "/catalog-media/aa7ceb3830b4d171fcf1-1280-aa4e634088a6.webp",
+    "previewBytes": 40300
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_8_53eb0d5bae.png": {
+    "stamp": "2026-06-03T19:39:53.615Z",
+    "sourceSha256": "03697d32fab7097bc9c4e00a4f50015c7dc1a0de29154b93e545bb909abe9a6f",
+    "sourceBytes": 398603,
+    "card": "/catalog-media/03697d32fab7097bc9c4-500-ce29e0698197.webp",
+    "cardBytes": 10386,
+    "preview": "/catalog-media/03697d32fab7097bc9c4-1280-7297cca438b6.webp",
+    "previewBytes": 50860
+  },
+  "/backend/uploads/Zarif_Kadin_Hayalet_9_328ed31d9c.png": {
+    "stamp": "2026-06-03T19:39:55.243Z",
+    "sourceSha256": "e567c394a9976ec47c1cb5de5a15b87a060f70842d44a7b4c0b64c48261baf22",
+    "sourceBytes": 452481,
+    "card": "/catalog-media/e567c394a9976ec47c1c-500-348f5d3f7959.webp",
+    "cardBytes": 12308,
+    "preview": "/catalog-media/e567c394a9976ec47c1c-1280-9daac8420200.webp",
+    "previewBytes": 64146
+  }
+}

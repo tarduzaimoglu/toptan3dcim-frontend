@@ -8,6 +8,6 @@ export default function CatalogLink({ href, children, className }: { href: strin
   const pathname = usePathname();
   const search = useSearchParams();
   const returnTo = (pathname === '/products' || pathname === '/') ? catalogReturn(`${pathname}?${search}`) : null;
-  return <Link href={returnTo ? `${href}${href.includes("?")?"&":"?"}from=${encodeURIComponent(returnTo)}` : href} className={className}
+  return <Link prefetch={false} href={returnTo ? `${href}${href.includes("?")?"&":"?"}from=${encodeURIComponent(returnTo)}` : href} className={className}
     onClick={() => { if (returnTo) { try { sessionStorage.setItem(`catalog-scroll:${returnTo}`, String(window.scrollY)); } catch {} } }}>{children}</Link>;
 }

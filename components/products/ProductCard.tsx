@@ -48,6 +48,7 @@ function getClosestStandardColorId(hex: string) {
 }
 
 function resolveThumbSrc(product: any) {
+  if(typeof product?.imageThumbUrl==="string")return product.imageThumbUrl;
   const raw =
     (typeof product?.imageThumbUrl === "string" && product.imageThumbUrl.trim() && product.imageThumbUrl) ||
     (typeof product?.imageUrl === "string" && product.imageUrl.trim() && product.imageUrl) ||
@@ -78,14 +79,15 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
       });
 
       if (matchingVariant) {
-        return matchingVariant.VariantImage.thumbUrl || matchingVariant.VariantImage.url;
+        return typeof matchingVariant.VariantImage.thumbUrl==="string"?matchingVariant.VariantImage.thumbUrl:matchingVariant.VariantImage.url;
       }
     }
     
     return resolveThumbSrc(prodAny);
   }, [product, selectedColors]);
 
-  const frame=imagePresentation(displayImageSrc);
+  const frameSource=selectedColors.length>0?product.variants?.find(v=>v.ColorCode&&v.VariantImage?.url&&selectedColors.includes(getClosestStandardColorId(v.ColorCode)))?.VariantImage?.url:undefined;
+  const frame=imagePresentation(frameSource||product.imageUrl||displayImageSrc);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const unitPrice = useMemo(() => {
     const p = (product as any).wholesalePrice;

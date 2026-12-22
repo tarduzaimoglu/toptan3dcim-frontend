@@ -1,4 +1,11 @@
 type AnyObj = Record<string, any>;
+import catalogMedia from "@/lib/products/catalog-media.json";
+const mediaBySource:Record<string,{card:string;preview:string;stamp:string}>=catalogMedia;
+function optimizedMedia(source:string|null,kind:"card"|"preview",fallback:string|null,meta?:any):string {
+ const entry=source?mediaBySource[source]:undefined;
+ const stamp=meta?.updatedAt||meta?.hash||source;
+ return (entry&&entry.stamp===stamp?entry[kind]:undefined)||(fallback!==source?fallback:null)||"";
+}
 import { STANDARD_COLORS, getClosestStandardColor } from '@/lib/products/colors';
 
 export const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL?.replace(/\/$/, "") || "http://localhost:1337";
@@ -212,8 +219,8 @@ function mapCatalogProduct(x: AnyObj): any {
               ColorCode: v.ColorCode || "",
               VariantImage: {
                 url: getMediaUrl(variantImg) || "",
-                thumbUrl: getMediaThumbUrl(variantImg) || "",
-                displayUrl: absMediaUrl((variantImg?.attributes || variantImg)?.formats?.medium?.url) || getMediaUrl(variantImg) || "",
+                thumbUrl: optimizedMedia(getMediaUrl(variantImg),"card",getMediaThumbUrl(variantImg),variantImg),
+                displayUrl: optimizedMedia(getMediaUrl(variantImg),"preview",absMediaUrl((variantImg?.attributes || variantImg)?.formats?.medium?.url) || getMediaThumbUrl(variantImg),variantImg),
               },
             };
           }).filter((v: any) => v.ColorName !== "")
@@ -232,11 +239,11 @@ function mapCatalogProduct(x: AnyObj): any {
         imageUrls,
         galleryImages: (Array.isArray(imgField) ? imgField : [imgField]).filter(Boolean).map((m: any) => ({
           original: getMediaUrl(m),
-          display: absMediaUrl((m.attributes || m)?.formats?.medium?.url) || getMediaUrl(m),
-          thumb: absMediaUrl((m.attributes || m)?.formats?.thumbnail?.url) || getMediaThumbUrl(m),
+          display: optimizedMedia(getMediaUrl(m),"preview",absMediaUrl((m.attributes || m)?.formats?.medium?.url) || getMediaThumbUrl(m),m),
+          thumb: optimizedMedia(getMediaUrl(m),"card",absMediaUrl((m.attributes || m)?.formats?.thumbnail?.url) || getMediaThumbUrl(m),m),
         })),
         imageUrl: imageUrls[0] || "",
-        imageThumbUrl: imageThumbUrls[0] || imageUrls[0] || "",
+        imageThumbUrl: optimizedMedia(imageUrls[0]||null,"card",imageThumbUrls[0]||null,Array.isArray(imgField)?imgField[0]:imgField),
         image: imageUrls[0] || "",
         wholesalePrice: x.wholesalePrice == null ? undefined : Number(x.wholesalePrice),
         minQty: x?.minQty ?? x?.MinQty ?? x?.min_qty ?? 1,

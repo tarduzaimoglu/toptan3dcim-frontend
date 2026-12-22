@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
-  const product = await resolve((await params).slug);
+  const resolved = await resolve((await params).slug);
+  const {wholesalePrice,...publicProduct}=resolved;
+  const product=SHOW_PRICES?resolved:publicProduct;
   // Catalogue data is already cached; project only fields used by cards.
   // Recent history remains browser-local and can only select this active pool.
   const published=await getCatalogProducts().catch(()=>[]);
@@ -49,7 +51,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     ...(product.description.length ? { description: product.description.join(' ') } : {}),
     ...(product.imageUrls.length ? { image: product.imageUrls.map((s: string) => new URL(s, ORIGIN).href) } : {}),
     ...(product.categoryTitle ? { category: product.categoryTitle } : {}),
-    ...(SHOW_PRICES && typeof product.wholesalePrice === 'number' && product.wholesalePrice >= 0 ? { offers: { '@type': 'Offer', url, price: product.wholesalePrice, priceCurrency: 'TRY' } } : {}) },
+    ...(SHOW_PRICES && typeof wholesalePrice === 'number' && wholesalePrice >= 0 ? { offers: { '@type': 'Offer', url, price: wholesalePrice, priceCurrency: 'TRY' } } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, ...b })) }];
   return <section className="mx-auto min-h-screen max-w-[1440px] px-3 pb-16 pt-3 sm:px-6 lg:px-8">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, '\\u003c') }} />

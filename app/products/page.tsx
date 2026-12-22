@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { productPath, catalogReturn } from "@/lib/products/navigation";
 import type {Metadata} from "next";
+import { SHOW_PRICES } from "@/lib/config";
 import { Suspense } from "react";
 import CatalogHouseRail from "@/components/products/CatalogHouseRail";
 import CatalogServiceBanners from "@/components/products/CatalogServiceBanners";
@@ -32,7 +33,12 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         {/* Suspense, useSearchParams içeren bileşeni statik build sırasında "beklemeye" alır */}
         <Suspense fallback={<div className="py-20 text-center">Yükleniyor...</div>}>
           <ProductsClient
-            products={products || []}
+            products={(products||[]).map(p=>({
+              id:p.id,documentId:p.documentId,slug:p.slug,title:p.title,category:p.category,categoryTitle:p.categoryTitle,createdAtISO:p.createdAtISO,
+              imageUrl:p.imageUrl,imageThumbUrl:p.imageThumbUrl,minQty:p.minQty,variants:p.variants?.map((v:any)=>({ColorName:v.ColorName,ColorCode:v.ColorCode,VariantImage:{url:v.VariantImage?.url,thumbUrl:v.VariantImage?.thumbUrl}})),
+              description:p.description,bullets:p.bullets,specs:p.specs,subtitle:"",wholesalePriceText:"",minQtyText:"",
+              ...(SHOW_PRICES?{wholesalePrice:p.wholesalePrice}:{})
+            }))}
             categories={categories || []}
           />
         </Suspense>
