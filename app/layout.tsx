@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body className={inter.className}>
-        <CartProvider>
+        <CartProvider preview={preview}>
           <div className="flex flex-col min-h-screen">
             {/* Navigasyon menüsü her sayfada en üstte */}
             {preview&&<p role="status" className="bg-[#503A61] px-3 py-1.5 text-center text-xs font-semibold text-white">ÖNİZLEME · Gerçek hesap, ödeme ve form işlemleri kapalıdır.</p>}

@@ -6,7 +6,7 @@ import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
 import {ShoppingBag,ArrowUpRight,X} from "lucide-react";
 import {useCart} from "@/components/cart/CartContext";
-import {SHOW_PRICES} from "@/lib/config";
+import {SHOW_PRICES,SHOW_MEMBERSHIP_UI} from "@/lib/config";
 import AccountAccess from "@/components/account/AccountAccess";
 
 const navItems=[
@@ -64,7 +64,7 @@ export default function Header(){
         {navItems.map(item=><Link key={item.href} href={item.href} aria-current={activeLink(pathname,item.href)?"page":undefined} className={`store-nav-link relative whitespace-nowrap text-[13px] font-semibold xl:text-sm ${activeLink(pathname,item.href)?"store-nav-active":""}`}>{item.label}</Link>)}
        </nav>
        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <AccountAccess />
+          {SHOW_MEMBERSHIP_UI&&<AccountAccess />}
           <Link href="/cart" aria-label={cartCount?`Sepetim, ${cartCount} ürün`:"Sepetim"} className="store-cart flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-semibold sm:px-4"><ShoppingBag size={20} aria-hidden/><span className="hidden xl:inline">Sepetim</span>{cartCount>0&&<span className="rounded-full bg-white px-1.5 text-[11px] font-bold text-[#242322]">{cartCount>99?"99+":cartCount}</span>}</Link>
           <button ref={trigger} type="button" className="store-menu-trigger flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border lg:hidden" aria-label={open?"Menüyü kapat":"Menüyü aç"} aria-expanded={open} aria-controls="store-mobile-menu" onClick={()=>{setClosing(false);setOpen(true)}}><span className="store-burger" data-open={open} aria-hidden><span/><span/></span></button>
        </div>

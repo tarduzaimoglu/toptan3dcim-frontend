@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { SHOW_MEMBERSHIP_UI } from '@/lib/config';
 import { useRouter } from 'next/navigation';
 import { accountRequest } from '@/lib/account-client';
 import { safeReturn } from '@/lib/account-redirect';
@@ -82,7 +83,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       <button disabled={busy || linkMode && !token} className={`${primaryButtonClass} w-full`}>{busy ? 'İşlem yapılıyor…' : mode === 'login' ? 'Giriş yap' : mode === 'register' ? 'Hesap oluştur' : mode === 'verify' ? 'E-postayı doğrula' : mode === 'reset' ? 'Şifreyi güncelle' : 'E-posta gönder'}</button>
     </form>
     <nav aria-label="Üyelik işlemleri" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#503A61]">
-      <Link href="/hesap/giris">Giriş yap</Link><Link href="/hesap/kayit">Hesap oluştur</Link><Link href="/hesap/sifremi-unuttum">Şifremi unuttum</Link><Link href="/hesap/dogrulama-gonder">Doğrulama e-postası iste</Link>
+      <Link href="/hesap/giris">Giriş yap</Link>{SHOW_MEMBERSHIP_UI&&<Link href="/hesap/kayit">Hesap oluştur</Link>}<Link href="/hesap/sifremi-unuttum">Şifremi unuttum</Link><Link href="/hesap/dogrulama-gonder">Doğrulama e-postası iste</Link>
     </nav>
     </>}
     </section><aside className="border-t border-slate-200 bg-slate-50 p-6 sm:p-8 md:border-l md:border-t-0"><h2 className="text-lg font-bold text-slate-900">Hesabınızla neler yapabilirsiniz?</h2><ul className="mt-5 space-y-4 text-sm leading-6 text-slate-600"><li><strong className="block text-slate-800">Siparişlerinizi izleyin</strong>Ödeme ve operasyon durumlarını ayrı görüntüleyin.</li><li><strong className="block text-slate-800">Figür taleplerinizi yönetin</strong>Fotoğrafları, teklifleri ve sonraki adımı tek yerde görün.</li><li><strong className="block text-slate-800">Bilgilerinizi güncelleyin</strong>Profil, adres ve iletişim tercihlerinizi yönetin.</li></ul><p className="mt-8 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-500">Şifrenizi veya doğrulama bağlantınızı e-posta dışında paylaşmayın.</p></aside>

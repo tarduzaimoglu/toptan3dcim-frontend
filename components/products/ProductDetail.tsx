@@ -42,7 +42,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   }, [zoom]);
 
   function add() {
-    if (preview || !priced || !hydrated) return;
+    if ((SHOW_PRICES&&!priced) || !hydrated) return;
     setQtyText(String(quantity));
     addItem({ id: product.id, title: product.title, price: base, image: variant?.VariantImage?.url || product.imageUrl, qty: quantity, minQty,
       variant: variant ? { colorName: variant.ColorName } : null });
@@ -76,8 +76,8 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
         </div></div>
         {SHOW_PRICES && priced && <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm"><p className="font-semibold">Kademeli birim fiyatlar</p><div className="mt-2 grid grid-cols-2 gap-2">{[500, 1000, 1500, 2000].filter(q => q >= minQty).map(q => <p key={q}>{q} adet: {money(effectiveUnitPriceTRY(base, q))}</p>)}</div><p className="mt-4 font-semibold">Ürün toplamı: {money(unitPrice! * quantity)}</p></div>}
         <a href={`https://wa.me/905465868005?text=${encodeURIComponent(`Merhaba, "${product.title}" hakkında bilgi almak istiyorum. Sipariş miktarı: ${quantity}${variant?.ColorName?" · Renk: "+variant.ColorName:""}`)}`} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-center rounded-lg bg-[#503A61] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#3F2D4D]">WhatsApp ile teklif iste</a>
-        <button onClick={add} disabled={preview||!priced||!hydrated} className="mt-3 min-h-12 w-full rounded-lg border border-[#DFDAD1] px-5 py-3 font-semibold text-[#242322] transition hover:bg-[#E9E2ED] disabled:cursor-not-allowed disabled:opacity-50">Sepete ekle</button>
-        {preview?<p className="mt-2 text-sm text-[#625D58]">Önizlemede sepet işlemleri kapalıdır.</p>:<p role="status" className="mt-2 text-sm text-slate-600">{warnings.length ? warnings.join(' ') : added ? 'Sepetiniz güncellendi.' : ''}</p>}
+        <button onClick={add} disabled={(SHOW_PRICES&&!priced)||!hydrated} className="mt-3 min-h-12 w-full rounded-lg border border-[#DFDAD1] px-5 py-3 font-semibold text-[#242322] transition hover:bg-[#E9E2ED] disabled:cursor-not-allowed disabled:opacity-50">Sepete ekle</button>
+        <p role="status" className="mt-2 text-sm text-slate-600">{warnings.length ? warnings.join(' ') : added ? 'Sepetiniz güncellendi.' : ''}</p>{preview&&<p className="mt-1 text-xs text-[#625D58]">Önizlemede sepet yalnızca bu tarayıcıda saklanır.</p>}
       </section>
     </div>
     <div className="mt-10 grid gap-8 border-t border-[#DFDAD1] pt-8 lg:grid-cols-[1.12fr_1fr]">

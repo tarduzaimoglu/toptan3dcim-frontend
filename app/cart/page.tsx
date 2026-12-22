@@ -14,6 +14,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
   SHIPPING_FEE,
 } from "@/lib/pricing";
+import { buildCartRequestUrl } from "@/lib/products/cart-whatsapp";
 import { SHOW_PRICES, PRICE_HIDDEN_TEXT } from "@/lib/config";
 
 const WHATSAPP_PHONE = "905465868005";
@@ -165,7 +166,7 @@ export default function CartPage() {
     const unitEffective = effectiveUnitPriceOf(id);
     const total = lineTotalOf(id);
 
-    return { id, title, qty, unitBase, discountPerUnit: disc, unitEffective, total, minQty: it.product.minQty };
+    return { id, title, qty, variant:it.variant?.colorName, unitBase, discountPerUnit: disc, unitEffective, total, minQty: it.product.minQty };
   });
 
   const subtotal = cartTotal;
@@ -187,7 +188,8 @@ export default function CartPage() {
   const freeShipProgress = Math.min(1, subtotal / FREE_SHIPPING_THRESHOLD);
 
   const router = useRouter();
-  const paymentsEnabled = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+  const paymentsEnabled = SHOW_PRICES && process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+  const requestUrl=buildCartRequestUrl(mapped.map(({title,qty,variant})=>({title,qty,variant})));
 
   const handleCardPayment = () => {
     if (items.length === 0) return;
@@ -195,7 +197,7 @@ export default function CartPage() {
   };
 
   const handleWhatsAppOrder = () => {
-    if (items.length === 0) return;
+    if (items.length === 0 || !SHOW_PRICES) return;
 
     // 1. WhatsApp Mesajını Hazırla
     // NOT: Fiyatlı otomatik mesaj metni SHOW_PRICES=false iken devre dışı;
@@ -223,17 +225,7 @@ export default function CartPage() {
             `Not: PDF dosyasını bu mesaja ek olarak göndereceğim.`
           );
         })()
-      : (() => {
-          const lines = mapped
-            .map((x, i) => `${i + 1}) ${x.title} — ${x.qty} adet`)
-            .join("\n");
-
-          return (
-            `Merhaba, sepet özetimi iletiyorum.\n\n` +
-            `${lines}\n\n` +
-            `${PRICE_HIDDEN_TEXT}.`
-          );
-        })();
+      : "";
 
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
     
@@ -285,7 +277,7 @@ export default function CartPage() {
         <div>
           <h1 className="text-4xl font-semibold">Sepet</h1>
           <div className="mt-2 text-slate-700">
-            Sepette toplam <span className="font-semibold">{varietyCount}</span> çeşit üründen <span className="font-semibold">{qtyCount}</span> adet var.
+            Sepette toplam <span className="font-semibold">{varietyCount}</span> çeşit üründen <span className="font-semibold">{qtyCount}</span> toplam sipariş miktarı var.
           </div>
         </div>
         {items.length > 0 && (
@@ -319,9 +311,9 @@ export default function CartPage() {
                   <div key={id} className="rounded-2xl border border-slate-200 bg-white p-5">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <img src={img} alt={title} className="h-14 w-14 rounded-xl object-cover" />
+                        <img src={img} alt={title} className="h-14 w-14 shrink-0 rounded-xl object-contain" />
                         <div>
-                          <div className="text-[16px] font-semibold">{title}</div>
+                          <div className="text-[16px] font-semibold break-words">{title}</div>{it.variant?.colorName&&<p className="text-xs text-slate-600">Renk: {it.variant.colorName}</p>}
                           {SHOW_PRICES && (
                             <div className="mt-1 text-[13px] text-slate-700">
                               Birim: <span className="font-semibold">{formatTry(unitEffective)}</span>
@@ -343,7 +335,7 @@ export default function CartPage() {
 
                     <div className="mt-4 flex items-center justify-between">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" className="h-10 w-10 rounded-xl border border-slate-300" onClick={() => { dec(id, 1); setQtyDraft((p) => {const c={...p}; delete c[id]; return c;}); }}>–</button>
+                        <button type="button" aria-label={title+" miktarı azalt"} className="h-11 w-11 rounded-xl border border-slate-300" onClick={() => { dec(id, 1); setQtyDraft((p) => {const c={...p}; delete c[id]; return c;}); }}>–</button>
                         <input
                           value={inputValue}
                           onChange={(e) => setQtyDraft(p => ({ ...p, [id]: e.target.value.replace(/[^\d]/g, "") }))}
@@ -353,11 +345,11 @@ export default function CartPage() {
                             else { setQty(id, n); }
                             setQtyDraft((p) => {const c={...p}; delete c[id]; return c;});
                           }}
-                          className="h-10 w-[120px] rounded-xl border border-slate-300 text-center font-semibold"
+                          aria-label={title+" sipariş miktarı"} className="h-11 w-[64px] sm:w-[100px] rounded-xl border border-slate-300 text-center font-semibold"
                         />
-                        <button type="button" className="h-10 w-10 rounded-xl border border-slate-300" onClick={() => { inc(id, 1); setQtyDraft((p) => {const c={...p}; delete c[id]; return c;}); }}>+</button>
+                        <button type="button" aria-label={title+" miktarı artır"} className="h-11 w-11 rounded-xl border border-slate-300" onClick={() => { inc(id, 1); setQtyDraft((p) => {const c={...p}; delete c[id]; return c;}); }}>+</button>
                       </div>
-                      <button type="button" onClick={() => remove(id)} className="text-slate-500 hover:text-red-600"><Trash2 className="h-5 w-5" /></button>
+                      <button type="button" aria-label={title+" sepetten kaldır"} onClick={() => remove(id)} className="grid h-11 w-11 place-items-center text-slate-500 hover:text-red-600"><Trash2 className="h-5 w-5" /></button>
                     </div>
                   </div>
                 );
@@ -389,7 +381,7 @@ export default function CartPage() {
             ) : (
               <>
                 <div className="flex justify-between"><span>Çeşit</span><span className="font-semibold">{varietyCount}</span></div>
-                <div className="flex justify-between"><span>Toplam adet</span><span className="font-semibold">{qtyCount}</span></div>
+                <div className="flex justify-between"><span>Toplam miktar</span><span className="font-semibold">{qtyCount}</span></div>
                 <div className="h-px bg-slate-200 my-2" />
                 <div className="text-slate-600 text-[13px]">{PRICE_HIDDEN_TEXT}</div>
               </>
@@ -399,7 +391,7 @@ export default function CartPage() {
             {paymentsEnabled && (
               <button onClick={handleCardPayment} className="h-12 w-full rounded-xl bg-[#503A61] text-white font-semibold hover:bg-[#503A61] transition-colors duration-300">Kart ile Öde</button>
             )}
-            <button onClick={handleWhatsAppOrder} className="h-12 w-full rounded-xl bg-[#503A61] text-white font-semibold hover:bg-[#503A61] transition-colors duration-300">WhatsApp ile Sipariş</button>
+            {SHOW_PRICES?<button onClick={handleWhatsAppOrder} disabled={!items.length} className="h-12 w-full rounded-xl bg-[#503A61] text-white font-semibold hover:bg-[#3F2D4D] disabled:opacity-50">WhatsApp ile Sipariş</button>:<a href={requestUrl} aria-disabled={!requestUrl} target="_blank" rel="noopener noreferrer" className={`flex min-h-12 w-full items-center justify-center rounded-xl px-3 text-center text-sm font-semibold text-white ${requestUrl?"bg-[#503A61] hover:bg-[#3F2D4D]":"bg-slate-300 cursor-not-allowed"}`}>WhatsApp’tan sipariş talebi gönder</a>}
           </div>
           <div className="mt-4 text-[12px] text-slate-600">Not: Adet değişiklikleri kısıtlamalara göre uygulanır.</div>
         </div>

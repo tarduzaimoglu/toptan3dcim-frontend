@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useMemo, useState, useRef, useCallback } from "react";
+import { SHOW_MEMBERSHIP_UI } from '@/lib/config';
 import { accountRequest } from '@/lib/account-client';
 import type { Product } from "@/lib/products/types";
 import { discountPerUnitTRY, effectiveUnitPriceTRY } from "@/lib/pricing";
@@ -180,7 +181,7 @@ function toStored(items: CartItem[]): StoredCartItem[] {
 }
 const inputs = (rows: CartItem[]) => rows.map(r => ({ productId: r.productId, qty: r.qty, variant: r.variant || null, price: r.product.wholesalePrice }));
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export function CartProvider({ children,preview=false }: { children: React.ReactNode;preview?:boolean }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [accountCart, setAccountCart] = useState(false);
@@ -216,6 +217,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setHydrated(false); setItems([]); state.current.items = []; setWarnings([]);
       const saved = safeJsonParse<{ items?: CartItem[]; mergeId?: string }>(localStorage.getItem(STORAGE_KEY));
       const guest = normalizeStoredItems(Array.isArray(saved) ? saved : saved?.items || []);
+      if(preview){
+        // Preview carts are browser-local only: never contact account APIs or merge.
+        state.current.accountCart=false;setAccountCart(false);setItems(guest);setHydrated(true);return;
+      }
       try {
         const response = await fetch('/api/account/me', { cache: 'no-store' });
         if (generation !== state.current.generation) return;
@@ -229,10 +234,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             catch (e) { result.cart.warnings.push(e instanceof Error ? e.message : 'Misafir sepeti birleştirilemedi.'); }
           }
           if (generation === state.current.generation) accept(result);
-        } else if (response.status === 401 || response.status === 503 && process.env.NEXT_PUBLIC_CUSTOMER_ACCOUNTS_ENABLED !== 'true') {
+        } else if (response.status === 401 || (!SHOW_MEMBERSHIP_UI && (response.status === 403 || response.status === 503)) || response.status === 503 && process.env.NEXT_PUBLIC_CUSTOMER_ACCOUNTS_ENABLED !== 'true') {
           setAccountCart(false); state.current.accountCart = false; setItems(guest);
         } else { setWarnings(['Hesap sepetine erişilemiyor. Sayfayı yenileyin.']); }
-      } catch { setWarnings(['Sepet hizmetine erişilemiyor. Sayfayı yenileyin.']); }
+      } catch { if(!SHOW_MEMBERSHIP_UI){setAccountCart(false);state.current.accountCart=false;setItems(guest)}else setWarnings(['Sepet hizmetine erişilemiyor. Sayfayı yenileyin.']); }
       if (generation === state.current.generation) setHydrated(true);
     }
     void sync();
@@ -241,7 +246,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const focus = () => { if (state.current.accountCart) queue.current = queue.current.then(async () => { try { accept(await accountRequest('cart')); } catch {} }); };
     window.addEventListener('customer-session-changed', changed); window.addEventListener('focus', focus);
     return () => { cartState.generation++; window.removeEventListener('customer-session-changed', changed); window.removeEventListener('focus', focus); };
-  }, [accept]);
+  }, [accept,preview]);
 
   useEffect(() => {
     if (!hydrated || accountCart) return;

@@ -7,3 +7,7 @@ export const SHOW_PRICES = false;
 
 export const PRICE_HIDDEN_TEXT =
   "Fiyat bilgisi için WhatsApp üzerinden iletişime geçebilirsiniz";
+
+// Public membership promotion and new registration UI can be restored independently
+// of the existing accounts, login, account routes and backend APIs.
+export const SHOW_MEMBERSHIP_UI = false;
