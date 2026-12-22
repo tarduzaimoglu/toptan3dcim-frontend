@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getProductBySlug, getRelatedProductPage, getCatalogCategories, getCatalogColorOptions } from '@/lib/strapi';
+import { getProductBySlug, getRelatedProductPage } from '@/lib/strapi';
 import { productPath } from '@/lib/products/navigation';
 import ProductDetail from '@/components/products/ProductDetail';
 import BackToCatalog from '@/components/products/BackToCatalog';
@@ -34,9 +34,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const query = new URLSearchParams();
   const filters = await searchParams;
   for (const key of ['cats', 'colors', 'sort', 'q']) if (typeof filters[key] === 'string') query.set(key, filters[key]);
-  const [related, categories, colorOptions] = await Promise.all([
-    getRelatedProductPage(product, query), getCatalogCategories(), getCatalogColorOptions(),
-  ]);
+  const related=await getRelatedProductPage(product,query);
+  const preview=process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1";
   const url = `${ORIGIN}${productPath(product)}`;
   const categoryUrl = `/products?cats=${encodeURIComponent(product.category)}`;
   const breadcrumbs = [{ name: 'Ana sayfa', item: ORIGIN }, { name: 'Ürünler', item: `${ORIGIN}/products` },
@@ -47,13 +46,12 @@ export default async function ProductPage({ params, searchParams }: Props) {
     ...(product.categoryTitle ? { category: product.categoryTitle } : {}),
     ...(SHOW_PRICES && typeof product.wholesalePrice === 'number' && product.wholesalePrice >= 0 ? { offers: { '@type': 'Offer', url, price: product.wholesalePrice, priceCurrency: 'TRY' } } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, ...b })) }];
-  return <main className="mx-auto min-h-screen max-w-7xl px-4 pb-16 pt-4 md:px-6">
+  return <section className="mx-auto min-h-screen max-w-[1440px] px-4 pb-16 pt-3 md:px-8">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, '\\u003c') }} />
-    <Suspense><ProductPageCatalog slug={product.slug} category={product.category} categories={categories} colors={colorOptions.colors} initial={related}>
+    <Suspense><ProductPageCatalog slug={product.slug} initial={related}>
     <Suspense fallback={<Link href="/products">← Ürünlere dön</Link>}><BackToCatalog /></Suspense>
     <nav aria-label="Kategori yolu" className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500"><Link href="/">Ana sayfa</Link><span>/</span><Link href="/products">Ürünler</Link>{product.categoryTitle && <><span>/</span><Link href={categoryUrl}>{product.categoryTitle}</Link></>}<span>/</span><span aria-current="page">{product.title}</span></nav>
-    <h1 className="mb-8 mt-5 text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">{product.title}</h1>
-    <ProductDetail key={product.id} product={product} />
+    <ProductDetail key={product.id} product={product} preview={preview} />
     </ProductPageCatalog></Suspense>
-  </main>;
+  </section>;
 }

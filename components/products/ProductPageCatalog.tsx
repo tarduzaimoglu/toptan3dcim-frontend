@@ -1,17 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import ProductFilter from './ProductFilter';
+import { useSearchParams } from 'next/navigation';
 import { ProductCard } from './ProductCard';
 import type { Product } from '@/lib/products/types';
 
 type Page = { products: Product[]; hasMore: boolean; page: number };
 type Props = {
   slug: string;
-  category: string;
-  categories: { key: string; label: string }[];
-  colors: { id: string; label: string; hex: string }[];
   initial: Page;
   children: React.ReactNode;
 };
@@ -56,32 +52,13 @@ function Recommendations({ slug, initial, query }: { slug: string; initial: Page
   </section>;
 }
 
-export default function ProductPageCatalog({ slug, category, categories, colors, initial, children }: Props) {
+export default function ProductPageCatalog({ slug, initial, children }: Props) {
   const search = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
-  const cats = search.has('cats') ? (search.get('cats') || '').split(',').filter(Boolean) : category ? [category] : [];
-  const selectedColors = (search.get('colors') || '').split(',').filter(Boolean);
   const query = new URLSearchParams();
   for (const key of ['cats', 'colors', 'sort', 'q']) if (search.has(key)) query.set(key, search.get(key)!);
   const queryKey = query.toString();
-  function update(values: Record<string, string | null>) {
-    const next = new URLSearchParams(search.toString());
-    for (const [key, value] of Object.entries(values)) { if (value === null) next.delete(key); else next.set(key, value); }
-    router.push(`${pathname}${next.size ? `?${next}` : ''}`, { scroll: false });
-  }
-  function toggle(values: string[], value: string) { return (values.includes(value) ? values.filter(v => v !== value) : [...values, value]).join(','); }
-  return <div className="mt-4 flex flex-col items-start gap-6 lg:flex-row lg:gap-8">
-    <ProductFilter categories={categories} availableColors={colors} selectedCategories={cats} selectedColors={selectedColors}
-      searchQuery={search.get('q') || ''} sortOption={search.get('sort') || 'newest'} allProducts={[]}
-      onCategoryToggle={value => update({ cats: toggle(cats, value) })}
-      onColorToggle={value => update({ colors: toggle(selectedColors, value) || null })}
-      onSortChange={value => update({ sort: value })}
-      onSearchChange={value => update({ q: value || null })} onSearchSubmit={value => update({ q: value || null })}
-      onClearAll={() => update({ cats: '', colors: null, sort: null, q: null })} />
-    <div className="min-w-0 w-full flex-1 pb-20 lg:w-3/4 lg:pb-0">
-      {children}
-      <Recommendations key={queryKey} slug={slug} initial={initial} query={queryKey} />
-    </div>
-  </div>;
+  return <>
+    {children}
+    <Recommendations key={queryKey} slug={slug} initial={initial} query={queryKey} />
+  </>;
 }

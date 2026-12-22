@@ -110,8 +110,7 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
       className={[
         "store-product-card group w-full text-left flex flex-col",
         "min-w-0",
-        "",
-        isOpen ? "ring-2 ring-[#6D28D9]/20 rounded-xl" : "",
+                isOpen ? "ring-2 ring-[#6D28D9]/20 rounded-xl" : "",
       ].join(" ")}
     >
       <div className="store-product-stage relative aspect-square w-full overflow-hidden rounded-xl">
@@ -126,7 +125,7 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
 
       </div>
 
-      <div className="py-2.5 sm:py-3 flex flex-col flex-grow justify-between">
+      <div className="px-0.5 py-2 flex flex-col flex-grow justify-between">
         <div>
           {tag && <p className="mb-1 text-[11px] font-medium leading-snug text-[#596273]">{tag}</p>}
           <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#171526] break-words">
@@ -144,16 +143,14 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
               </div>
             </div>
           ) : (
-            <div className="mt-2 flex flex-col gap-1">
+            <div className="mt-1 flex flex-col gap-1">
               <div className="text-xs text-[#596273]">
                 Min. sipariş: <span className="font-semibold text-[#171526]">{minQtyValue}</span>
               </div>
             </div>
           )}
 
-          <div className="store-product-link mt-2 text-xs font-semibold group-hover:underline">
-            Ürünü incele →
-          </div>
+
         </div>
       </div>
     </CatalogLink>

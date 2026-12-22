@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useCallback } from "react";
+import React, { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProductGrid } from "@/components/products/ProductGrid";
-import CatalogPagination from "@/components/products/CatalogPagination";
 import { CART_MIN_QTY } from "@/components/cart/CartContext";
 import ProductFilter from "@/components/products/CatalogFirstFilter";
 import { STANDARD_COLORS, getClosestStandardColor } from "@/lib/products/colors";
@@ -36,6 +35,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
   const [selectedColors, setSelectedColors] = useState<string[]>(initialColors);
   const [sortOption, setSortOption] = useState(initialSort);
   const [page, setPage] = useState<number>(initialPage);
+  const sentinel=useRef<HTMLDivElement>(null);
+  const restoring=useRef(false);
   const [qtyById, setQtyById] = useState<Record<string, string>>({});
 
 
@@ -53,7 +54,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
     let frame = 0;
     try {
       const y = Number(sessionStorage.getItem(key));
-      if (y > 0) frame = requestAnimationFrame(() => window.scrollTo(0, y));
+      if (y > 0) { restoring.current=true; frame = requestAnimationFrame(() => {window.scrollTo(0, y);restoring.current=false;sessionStorage.removeItem(key);}); }
     } catch {}
     return () => cancelAnimationFrame(frame);
   }, [sp,pathname]);
@@ -124,13 +125,25 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
   const pageCount = Math.max(1, Math.ceil(filteredAll.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
-  const paged = filteredAll.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const paged = filteredAll.slice(0, currentPage * PAGE_SIZE);
 
-  function changePage(nextPage: number) {
+  const loadMore=useCallback(()=>{
+    if(currentPage>=pageCount||restoring.current)return;
+    const nextPage=currentPage+1;
     setPage(nextPage);
-    updateUrl({ page: String(nextPage) });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+    const next=new URLSearchParams(window.location.search);
+    next.set("page",String(nextPage));
+    window.history.replaceState(null,"",pathname+"?"+next.toString());
+  },[currentPage,pageCount,pathname]);
+
+  useEffect(()=>{
+    if(!sentinel.current||currentPage>=pageCount||!window.IntersectionObserver)return;
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))loadMore();
+    },{rootMargin:"280px"});
+    observer.observe(sentinel.current);
+    return ()=>observer.disconnect();
+  },[loadMore,currentPage,pageCount]);
 
   const handleSearchChange = useCallback((query: string) => {
     setSearchQuery(query);
@@ -234,8 +247,9 @@ export default function ProductsClient({ products, categories }: { products: Pro
             />
           )}
 
-          <div className="mt-8 mb-4 flex justify-center">
-            <CatalogPagination page={currentPage} pageCount={pageCount} onChange={changePage} />
+          <div ref={sentinel} className="mt-6 mb-4 flex flex-col items-center gap-3" aria-live="polite">
+            {filteredAll.length>0&&<p className="text-xs text-[#596273]">{paged.length} / {filteredAll.length} ürün gösteriliyor</p>}
+            {currentPage<pageCount&&<button type="button" onClick={loadMore} className="min-h-11 rounded-lg border border-[#E5E1EA] bg-white px-5 text-sm font-semibold text-[#6D28D9] hover:bg-[#EDE9FE]">Daha fazla ürün göster</button>}
           </div>
         </div>
       </div>
