@@ -20,3 +20,11 @@ export function validateLogoFile(file: File) {
   if (file.size > MAX_LOGO_FILE_BYTES) return `Dosya ${MAX_LOGO_FILE_MB} MB sınırını aşıyor.`;
   return null;
 }
+
+// Reserved request category, not a CMS product type or catalogue SKU.
+export const OTHER_CUSTOM_PRODUCT_TITLE = "Diğer / Özel ürün";
+export function validateRequestedTypes(titles: string[], note: string, allowedTitles: ReadonlySet<string>) {
+  if (!titles.length || titles.some(title => title !== OTHER_CUSTOM_PRODUCT_TITLE && !allowedTitles.has(title))) return "Geçersiz ürün seçimi.";
+  if (titles.includes(OTHER_CUSTOM_PRODUCT_TITLE) && !note.trim()) return "Özel ürün talebinizi notlar alanında açıklayın.";
+  return null;
+}

@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { ALLOWED_LOGO_FILES, MAX_LOGO_FILE_BYTES } from "@/lib/custom-products/constants";
+import { ALLOWED_LOGO_FILES, MAX_LOGO_FILE_BYTES, OTHER_CUSTOM_PRODUCT_TITLE, validateRequestedTypes } from "@/lib/custom-products/constants";
 import { getCustomProductTypes } from "@/lib/strapi";
 
 export const runtime = "nodejs";
@@ -45,11 +45,13 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, message: "Zorunlu alanları kontrol edin." }, { status: 400 });
     }
 
-    const allowedTitles = new Set((await getCustomProductTypes()).map((type) => type.title));
     const requestedTitles = selectedTypes.split(",").map((item) => item.trim()).filter(Boolean);
-    if (!requestedTitles.length || requestedTitles.some((title) => !allowedTitles.has(title))) {
-      return Response.json({ ok: false, message: "Geçersiz ürün seçimi." }, { status: 400 });
-    }
+    // The reserved "other" inquiry category requires a description and is not a CMS SKU.
+    // Existing CMS selections continue to be validated against the genuine allowed titles.
+    const allowedTitles = new Set<string>(requestedTitles.some(title=>title!==OTHER_CUSTOM_PRODUCT_TITLE) ? (await getCustomProductTypes()).map(type=>type.title) : []);
+    const typeError=validateRequestedTypes(requestedTitles,note,allowedTitles);
+    if(typeError)return Response.json({ok:false,message:typeError},{status:400});
+
 
     const attachments: { filename: string; content: Buffer; contentType: string }[] = [];
     if (logo instanceof File && logo.size > 0) {

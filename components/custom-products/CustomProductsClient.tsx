@@ -2,17 +2,16 @@
 
 import { useMemo,useRef,useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight,FileImage,UploadCloud,X } from "lucide-react";
 import LogoPreview3D from "./LogoPreview3D";
 import ProductTypeGrid from "./ProductTypeGrid";
 import QuoteForm from "./QuoteForm";
-import { MAX_LOGO_FILE_MB,validateLogoFile,type CustomProductType } from "@/lib/custom-products/constants";
+import { MAX_LOGO_FILE_MB,OTHER_CUSTOM_PRODUCT_TITLE,validateLogoFile,type CustomProductType } from "@/lib/custom-products/constants";
 
 type Example={title:string;image:string;slug:string};
 function formatBytes(bytes:number){return bytes>=1024*1024?`${(bytes/1024/1024).toFixed(1)} MB`:`${Math.ceil(bytes/1024)} KB`}
 export default function CustomProductsClient({productTypes,examples=[]}:{productTypes:CustomProductType[];examples?:Example[]}){
- const [logoFile,setLogoFile]=useState<File|null>(null),[fileError,setFileError]=useState<string|null>(null),[isDragging,setIsDragging]=useState(false),[selectedIds,setSelectedIds]=useState<string[]>([]);
+ const [logoFile,setLogoFile]=useState<File|null>(null),[fileError,setFileError]=useState<string|null>(null),[isDragging,setIsDragging]=useState(false),[selectedIds,setSelectedIds]=useState<string[]>([]),[otherSelected,setOtherSelected]=useState(false);
  const fileInput=useRef<HTMLInputElement>(null);
  const selectedTypes=useMemo(()=>productTypes.filter(type=>selectedIds.includes(type.id)),[productTypes,selectedIds]);
  function acceptFile(file?:File){if(!file)return;const error=validateLogoFile(file);setFileError(error);if(!error)setLogoFile(file)}
@@ -28,8 +27,8 @@ export default function CustomProductsClient({productTypes,examples=[]}:{product
      </div>
      <div id="teklif" className="scroll-mt-28 mt-8 grid gap-6 lg:grid-cols-[.9fr_1fr] lg:items-start">
       <div className="space-y-6">
-       <section className="rounded-2xl border border-slate-200 p-4 sm:p-5"><h2 className="text-xl font-bold">Ürün türünü seçin</h2><p className="mt-2 mb-4 text-sm leading-6 text-slate-600">Bir veya birden fazla ürün türü seçebilirsiniz. Farklı bir ürün düşünüyorsanız notlarınızda belirtin.</p>
-       {productTypes.length?<ProductTypeGrid types={productTypes} selectedIds={selectedIds} onToggle={toggleType}/>:<p className="text-sm text-slate-600">Ürün seçenekleri şu anda yüklenemiyor. <Link href="/contact" className="font-semibold text-[#7C3AED] underline">İhtiyacınızı ekibimize iletin.</Link></p>}</section>
+       <section className="rounded-2xl border border-slate-200 p-4 sm:p-5"><h2 className="text-xl font-bold">Ürün türünü seçin</h2><p className="mt-2 mb-4 text-sm leading-6 text-slate-600">Bir veya birden fazla ürün türü seçebilirsiniz. Farklı bir ürün düşünüyorsanız Diğer / Özel ürün seçeneğini işaretleyip notlarınızda açıklayın.</p>
+       {productTypes.length>0&&<ProductTypeGrid types={productTypes} selectedIds={selectedIds} onToggle={toggleType}/>}<button type="button" aria-pressed={otherSelected} onClick={()=>setOtherSelected(value=>!value)} className={`mt-2 flex min-h-12 w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold ${otherSelected?"border-[#7C3AED] bg-purple-50 text-[#7C3AED]":"border-slate-200 bg-white text-slate-800 hover:border-purple-300"}`}><span aria-hidden className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border ${otherSelected?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-300"}`}>{otherSelected?"✓":""}</span>{OTHER_CUSTOM_PRODUCT_TITLE}</button>{!productTypes.length&&<p className="mt-2 text-xs text-slate-500">Standart türler şu anda yüklenemiyor; özel ürün talebinizi yine de açıklayabilirsiniz.</p>}</section>
        <section className="rounded-2xl border border-slate-200 p-4 sm:p-5"><h2 className="text-xl font-bold">Logo veya referans dosyası <span className="text-sm font-normal text-slate-500">(opsiyonel)</span></h2><p className="mt-2 text-sm leading-6 text-slate-600">PNG, JPG veya PDF · Maksimum {MAX_LOGO_FILE_MB} MB. Bir logonuz yoksa yine de teklif isteyebilirsiniz.</p>
        <input ref={fileInput} type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="sr-only" tabIndex={-1} onChange={event=>{acceptFile(event.target.files?.[0]);event.currentTarget.value=""}}/>
        <div className={`mt-4 flex flex-col items-center gap-2 rounded-xl border border-dashed p-4 text-center ${isDragging?"border-[#7C3AED] bg-purple-50":"border-slate-300 bg-slate-50"}`} onDragEnter={e=>{e.preventDefault();setIsDragging(true)}} onDragOver={e=>{e.preventDefault();setIsDragging(true)}} onDragLeave={e=>{e.preventDefault();setIsDragging(false)}} onDrop={e=>{e.preventDefault();setIsDragging(false);acceptFile(e.dataTransfer.files?.[0])}}><UploadCloud size={25} aria-hidden className="text-[#7C3AED]"/><button type="button" onClick={()=>fileInput.current?.click()} className="min-h-11 rounded-lg border border-purple-200 bg-white px-4 text-sm font-bold text-[#7C3AED]">{logoFile?"Dosyayı değiştir":"Cihazdan dosya seç"}</button><span className="text-xs text-slate-500">veya buraya sürükleyin</span></div>
@@ -37,7 +36,7 @@ export default function CustomProductsClient({productTypes,examples=[]}:{product
        {logoFile&&<><div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 p-3"><FileImage className="shrink-0 text-[#7C3AED]"/><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{logoFile.name}</p><p className="text-xs text-slate-500">{formatBytes(logoFile.size)}</p></div><button type="button" aria-label="Logo dosyasını kaldır" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100" onClick={()=>{setLogoFile(null);setFileError(null)}}><X size={19}/></button></div><div className="mt-3 h-48 overflow-hidden rounded-xl border border-slate-200 bg-slate-50"><LogoPreview3D file={logoFile}/></div><p className="mt-2 text-xs text-slate-500">Temsili logo yerleşim önizlemesidir; nihai ürün tasarımı değildir.</p></>}
        </section>
       </div>
-      {productTypes.length>0&&<QuoteForm selectedTypes={selectedTypes} logoFile={logoFile}/>}
+      <QuoteForm selectedTypes={selectedTypes} otherSelected={otherSelected} logoFile={logoFile}/>
      </div>
    </div>
  </section>
