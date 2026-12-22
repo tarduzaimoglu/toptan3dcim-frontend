@@ -18,6 +18,15 @@ function ProductImage({ src, alt, sizes, priority = false, padding = "p-1" }: { 
   return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={"object-contain "+padding} onError={() => setFailed(true)} />;
 }
 
+function ZoomImage({original,preview,alt}:{original?:string;preview?:string;alt:string}) {
+  const [fallback,setFallback]=useState(false);
+  if(!original||fallback)return <>
+    <ProductImage src={preview} alt={alt} sizes="95vw" />
+    {preview&&<p role="status" className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-white/95 px-3 py-2 text-center text-xs text-[#625D58] shadow">Orijinal yüklenemedi; önizleme gösteriliyor.</p>}
+  </>;
+  return <Image src={original} alt={alt} fill sizes="95vw" className="object-contain p-1" onError={()=>setFallback(true)} />;
+}
+
 export default function ProductDetail({ product, preview=false }: { product: Product; preview?:boolean }) {
   const { addItem, hydrated, warnings } = useCart();
   const [variantIndex, setVariantIndex] = useState(0);
@@ -109,7 +118,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
     </div>}
     <dialog ref={dialog} onCancel={() => setZoom(false)} onClick={e => { if (e.target === e.currentTarget) setZoom(false); }} className="fixed inset-0 m-auto h-[90vh] w-[95vw] max-w-6xl rounded-2xl bg-white p-5 backdrop:bg-slate-950/80">
       <button autoFocus onClick={() => setZoom(false)} className="absolute right-4 top-3 z-10 rounded-full bg-white px-4 py-2 shadow" aria-label="Büyütülmüş görseli kapat">Kapat ×</button>
-      <div className="relative h-full w-full">{zoom && <ProductImage src={active} alt={product.title} sizes="95vw" />}</div>
+      <div className="relative h-full w-full">{zoom && <ZoomImage key={active} original={active} preview={active?sources.get(active)?.display:undefined} alt={product.title} />}</div>
     </dialog>
   </>;
 }
