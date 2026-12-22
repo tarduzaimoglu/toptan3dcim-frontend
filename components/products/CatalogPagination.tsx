@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 
-const ORANGE = "#F36B21"; // KesioLabs turuncusu (istersen kendi hex'inle değiştir)
 
 function getWindow(page: number, pageCount: number) {
   // < 2 3 4 > görünümü için: aktif sayfanın etrafında 1-1 göster
@@ -28,21 +27,20 @@ export default function CatalogPagination({
   if (pageCount <= 1) return null;
 
   const btnBase =
-    "h-9 min-w-9 px-3 rounded-md text-sm transition-colors select-none";
+    "h-11 min-w-11 px-3 rounded-md text-sm transition-colors select-none";
 
   const inactive =
-    "text-neutral-500 hover:text-[color:var(--kesiolabs-orange)] hover:bg-orange-500/10";
+    "text-neutral-500 hover:text-[#6D28D9] hover:bg-[#EDE9FE]";
 
   const active =
-    "font-semibold text-[color:var(--kesiolabs-orange)] bg-orange-500/10";
+    "font-semibold text-[#6D28D9] bg-[#EDE9FE]";
 
   const arrow =
-    "text-neutral-500 hover:text-[color:var(--kesiolabs-orange)] disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-neutral-500";
+    "text-neutral-500 hover:text-[#6D28D9] disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-neutral-500";
 
   return (
     <div
       className="flex items-center gap-2"
-      style={{ ["--kesiolabs-orange" as any]: ORANGE }}
       aria-label="Sayfalama"
     >
       <button

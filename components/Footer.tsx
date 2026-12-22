@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 // GÜNCEL ADRES BİLGİLERİ
 const ADDRESS_LINE_1 = "Acıbadem Mahallesi, Akçaağaç Sokak No: 8";
@@ -39,19 +40,19 @@ export default function Footer() {
             <ul className="space-y-4">
               <li>
                 <a href="tel:+905465868005" className="group flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-[#7F22FE] transition-colors">📞</div>
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-[#6D28D9] transition-colors"><Phone size={16} aria-hidden /></div>
                   <span className="text-sm font-medium">0546 586 80 05</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:info@kesiolabs.com" className="group flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-[#7F22FE] transition-colors">✉️</div>
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-[#6D28D9] transition-colors"><Mail size={16} aria-hidden /></div>
                   <span className="text-sm font-medium">info@kesiolabs.com</span>
                 </a>
               </li>
               <li>
                 <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3 text-slate-400 hover:text-white transition-colors mt-2">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-[#7F22FE] transition-colors shrink-0">📍</div>
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-[#6D28D9] transition-colors shrink-0"><MapPin size={16} aria-hidden /></div>
                   <span className="text-sm leading-relaxed">{ADDRESS_LINE_1}<br/>{ADDRESS_LINE_2}</span>
                 </a>
               </li>
@@ -98,8 +99,8 @@ export default function Footer() {
             </div>
 
             <div className="mt-6 flex items-center gap-4">
-              <a href="https://instagram.com/kesiolabs" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-[#6D28D9] text-white transition-all transform hover:scale-110">
-                IG
+              <a aria-label="Instagram" href="https://instagram.com/kesiolabs" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-[#6D28D9] text-white transition-all transform hover:scale-110">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
               </a>
               <span className="text-xs font-medium text-slate-500 uppercase tracking-widest">Bizi Takip Edin</span>
             </div>
