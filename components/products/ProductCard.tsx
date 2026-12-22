@@ -124,18 +124,14 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
           className="object-contain transition-opacity duration-300" 
         /> : <span className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">Görsel mevcut değil</span>}
 
-        {tag ? (
-          <div className="absolute left-2 top-2 z-10 max-w-[calc(100%-16px)]">
-            <span className="inline-flex items-center rounded-full bg-[#FAF9FC]/95 px-2 py-1 text-[10px] font-medium text-[#596273] line-clamp-1">
-              {tag}
-            </span>
-          </div>
-        ) : null}
       </div>
 
       <div className="py-2.5 sm:py-3 flex flex-col flex-grow justify-between">
-        <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#171526] break-words">
-          {product.title}
+        <div>
+          {tag && <p className="mb-1 text-[11px] font-medium leading-snug text-[#596273]">{tag}</p>}
+          <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#171526] break-words">
+            {product.title}
+          </div>
         </div>
 
         <div>

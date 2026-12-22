@@ -191,9 +191,9 @@ export default function ProductsClient({ products, categories }: { products: Pro
           <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#6D28D9] px-3 text-xs font-bold text-white">Ara</button>
         </form>
       </div>
-      <div className="mt-2 flex gap-2 overflow-x-auto pb-1 lg:hidden" aria-label="Ürün kategorileri">
-        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${!selectedCategories.length?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>Tümü</button>
-        {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${selectedCategories.includes(c.key)?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>{c.label}</button>)}
+      <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto overscroll-x-contain px-0.5 py-1 lg:hidden" aria-label="Ürün kategorileri">
+        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${!selectedCategories.length?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>Tümü</button>
+        {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${selectedCategories.includes(c.key)?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>{c.label}</button>)}
       </div>
       <div className="border-b border-[#E5E1EA] my-1.5 lg:my-3"/>
       <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:gap-6">
