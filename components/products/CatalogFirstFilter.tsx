@@ -1,22 +1,30 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import {Filter,X,Check,ArrowUpDown} from "lucide-react";
+import {Filter,X,Check,ArrowUpDown,ChevronDown,Minus} from "lucide-react";
+import {selectedCategoryState,type CategoryGroup} from "@/lib/products/category-taxonomy";
 import {SHOW_PRICES} from "@/lib/config";
 
 type ColorOption={id:string;label:string;hex:string};
 type Props={
- categories:{key:string;label:string}[];availableColors:ColorOption[];
+ groups:CategoryGroup[];availableColors:ColorOption[];
  selectedCategories:string[];selectedColors:string[];searchQuery:string;sortOption:string;
- onCategoryToggle:(key:string)=>void;onColorToggle:(key:string)=>void;
+ onCategoryToggle:(key:string)=>void;onGroupToggle:(keys:string[])=>void;onColorToggle:(key:string)=>void;
  onSortChange:(sort:string)=>void;onClearAll:()=>void;
 };
 
 function Sort({sortOption,onSortChange}:Pick<Props,"sortOption"|"onSortChange">){
  return <label className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-[#E5E1EA] bg-white px-3 text-sm text-[#596273]"><ArrowUpDown aria-hidden size={16} className="shrink-0"/><span className="sr-only">Sırala</span><select aria-label="Sırala" value={SHOW_PRICES||!sortOption.startsWith("price_")?sortOption:"newest"} onChange={e=>onSortChange(e.target.value)} className="min-w-0 w-full bg-white py-2 text-sm outline-none"><option value="newest">En yeniler</option>{SHOW_PRICES&&<><option value="price_asc">Fiyat artan</option><option value="price_desc">Fiyat azalan</option></>}<option value="minqty_asc">Min. sipariş artan</option><option value="minqty_desc">Min. sipariş azalan</option></select></label>
 }
-function FilterContent({categories,availableColors,selectedCategories,selectedColors,onCategoryToggle,onColorToggle}:Props){
- return <div className="space-y-5"><section><h3 className="mb-2 text-sm font-bold text-[#171526]">Kategoriler</h3><div className="grid gap-0.5">{categories.map(c=>{const selected=selectedCategories.includes(c.key);return <button type="button" aria-pressed={selected} key={c.key} onClick={()=>onCategoryToggle(c.key)} className={`flex min-h-11 items-center gap-2 rounded-lg px-2 text-left text-sm ${selected?"bg-[#EDE9FE] font-semibold text-[#6D28D9]":"text-[#596273] hover:bg-slate-50"}`}><span className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${selected?"border-[#6D28D9] bg-[#6D28D9] text-white":"border-slate-300"}`}>{selected&&<Check size={12} aria-hidden/>}</span><span>{c.label}</span></button>})}</div></section>
+function FilterContent({groups,availableColors,selectedCategories,selectedColors,onCategoryToggle,onGroupToggle,onColorToggle}:Props){
+ const [expanded,setExpanded]=useState<string[]>(()=>groups.filter(g=>g.children.length>1&&selectedCategoryState(selectedCategories,g.children.map(c=>c.key))!==false).map(g=>g.key));
+ return <div className="space-y-5"><section><h3 className="mb-2 text-sm font-bold text-[#171526]">Kategoriler</h3><div className="grid gap-0.5">{groups.map(group=>{
+ const keys=group.children.map(c=>c.key),state=selectedCategoryState(selectedCategories,keys),all=state===true,partial=state==="mixed",open=expanded.includes(group.key);
+ return <div key={group.key}><div className="flex items-center">
+ <button type="button" aria-pressed={partial?"mixed":all} onClick={()=>onGroupToggle(keys)} className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm font-semibold ${all||partial?"bg-[#EDE9FE] text-[#6D28D9]":"text-[#171526] hover:bg-slate-50"}`}><span className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${all||partial?"border-[#6D28D9] bg-[#6D28D9] text-white":"border-slate-300"}`}>{all?<Check size={12} aria-hidden/>:partial?<Minus size={12} aria-hidden/>:null}</span><span>{group.label}</span></button>
+ {group.children.length>1&&<button type="button" aria-label={group.label+" alt kategorileri"} aria-expanded={open} onClick={()=>setExpanded(v=>v.includes(group.key)?v.filter(k=>k!==group.key):[...v,group.key])} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-[#596273] hover:bg-slate-50"><ChevronDown size={16} className={open?"rotate-180":""} aria-hidden/></button>}
+ </div>{open&&group.children.length>1&&<div className="ml-4 border-l border-[#E5E1EA] pl-2">{group.children.map(c=>{const state=selectedCategoryState(selectedCategories,[c.key]),selected=state!==false;return <button type="button" aria-pressed={state} key={c.key} onClick={()=>onCategoryToggle(c.key)} className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm ${selected?"bg-[#EDE9FE] font-semibold text-[#6D28D9]":"text-[#596273] hover:bg-slate-50"}`}><span className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${selected?"border-[#6D28D9] bg-[#6D28D9] text-white":"border-slate-300"}`}>{selected&&<Check size={12} aria-hidden/>}</span>{c.label}</button>})}</div>}</div>
+ })}</div></section>
  {availableColors.length>0&&<section className="border-t border-slate-100 pt-4"><h3 className="mb-2 text-sm font-bold text-[#171526]">Renkler</h3><div className="flex flex-wrap">{availableColors.map(c=>{const selected=selectedColors.includes(c.id);return <button type="button" key={c.id} title={c.label} aria-label={c.label} aria-pressed={selected} onClick={()=>onColorToggle(c.id)} className="grid h-11 w-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-[#6D28D9]"><span className={`grid h-7 w-7 place-items-center rounded-full border shadow-sm ${selected?"ring-2 ring-[#6D28D9] ring-offset-2":"border-[#E5E1EA]"}`} style={{backgroundColor:c.hex}}>{selected&&<Check aria-hidden size={14} color={c.id==="white"||c.id==="yellow"?"#222":"#fff"}/>}</span></button>})}</div></section>}</div>
 }
 export default function ProductFilter(props:Props){

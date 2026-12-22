@@ -10,6 +10,7 @@ import { STANDARD_COLORS, getClosestStandardColor } from "@/lib/products/colors"
 // ProductExpandPanel yolunu kendi projene göre ayarla:
 import { Search, X } from "lucide-react";
 import { SHOW_PRICES } from "@/lib/config";
+import { categoryGroups,categoryLabel,categoryMatches,selectedCategoryState,toggleCategoryGroup } from "@/lib/products/category-taxonomy";
 import { catalogReturn } from "@/lib/products/navigation";
 
 type Product = any;
@@ -22,6 +23,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
   const pathname = usePathname();
   const sp = useSearchParams();
   const router = useRouter();
+
+  const groups=useMemo(()=>categoryGroups(categories),[categories]);
 
   const initialSearch = sp?.get("q") || "";
   const initialCats = useMemo(() => sp?.get("cats") ? sp!.get("cats")!.split(",") : [], [sp]);
@@ -88,11 +91,11 @@ export default function ProductsClient({ products, categories }: { products: Pro
     if (searchQuery.trim()) {
       const q = searchText(searchQuery).trim();
       result = result.filter(p =>
-        searchText([p.title,p.description,p.categoryTitle,p.specs,p.bullets].map(v=>String(v||"")).join(" ")).includes(q)
+        searchText([p.title,p.description,p.categoryTitle,categoryLabel(p.category,p.categoryTitle||"",p.slug),p.specs,p.bullets].map(v=>String(v||"")).join(" ")).includes(q)
       );
     }
     if (selectedCategories.length > 0) {
-      result = result.filter((p) => selectedCategories.includes(p.category));
+      result = result.filter((p) => selectedCategories.some(key=>categoryMatches(p,key)));
     }
     if (selectedColors.length > 0) {
       result = result.filter((p) => {
@@ -165,13 +168,18 @@ export default function ProductsClient({ products, categories }: { products: Pro
   }
 
   function handleCategoryToggle(catKey: string) {
-    let updated = [...selectedCategories];
-    if (updated.includes(catKey)) updated = updated.filter(c => c !== catKey);
-    else updated.push(catKey);
+    const updated=toggleCategoryGroup(selectedCategories,[catKey]);
 
     setSelectedCategories(updated);
     setPage(1);
     updateUrl({ cats: updated.length > 0 ? updated.join(",") : null, page: null });
+  }
+
+  function handleGroupToggle(keys:string[]) {
+    const updated=toggleCategoryGroup(selectedCategories,keys);
+    setSelectedCategories(updated);
+    setPage(1);
+    updateUrl({cats:updated.length?updated.join(","):null,page:null});
   }
 
   function handleColorToggle(colorId: string) {
@@ -206,19 +214,20 @@ export default function ProductsClient({ products, categories }: { products: Pro
       </div>
       <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto overscroll-x-contain px-0.5 py-1 lg:hidden" aria-label="Ürün kategorileri">
         <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${!selectedCategories.length?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>Tümü</button>
-        {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${selectedCategories.includes(c.key)?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>{c.label}</button>)}
+        {groups.map(group=>{const keys=group.children.map(c=>c.key);const state=selectedCategoryState(selectedCategories,keys);const all=state===true,partial=state==="mixed";return <button key={group.key} type="button" aria-pressed={partial?"mixed":all} onClick={()=>handleGroupToggle(keys)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${all||partial?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>{group.label}</button>})}
       </div>
       <div className="border-b border-[#E5E1EA] my-1.5 lg:my-3"/>
       <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:gap-6">
 
         <ProductFilter
-          categories={categories}
+          groups={groups}
           availableColors={availableColors}
           selectedCategories={selectedCategories}
           selectedColors={selectedColors}
           searchQuery={searchQuery}
           sortOption={sortOption}
           onCategoryToggle={handleCategoryToggle}
+          onGroupToggle={handleGroupToggle}
           onColorToggle={handleColorToggle}
           onSortChange={handleSortChange}
           onClearAll={clearAllFilters}
