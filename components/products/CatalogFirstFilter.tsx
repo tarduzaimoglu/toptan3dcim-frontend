@@ -32,7 +32,7 @@ export default function ProductFilter(props:Props){
  const count=props.selectedCategories.length+props.selectedColors.length+(props.searchQuery?1:0);
  useEffect(()=>{const d=dialog.current;if(!open||!d)return;d.showModal();const previous=document.body.style.overflow;document.body.style.overflow="hidden";const media=window.matchMedia("(min-width:1024px)");const close=()=>{if(media.matches)setOpen(false)};media.addEventListener("change",close);return()=>{if(d.open)d.close();document.body.style.overflow=previous;media.removeEventListener("change",close);if(!media.matches)trigger.current?.focus({preventScroll:true})}},[open]);
  return <>
- <aside className="hidden w-[224px] shrink-0 self-start border-r border-[#DFDAD1] pr-4 lg:block xl:w-[240px]">
+ <aside aria-label="Katalog filtreleri" className="store-filter-rail hidden w-[224px] shrink-0 self-start border-r border-[#DFDAD1] pr-4 lg:block xl:w-[240px]">
    <div className="mb-3 flex items-center justify-between"><h2 className="text-base font-bold text-[#242322]">Filtreler</h2>{count>0&&<button type="button" className="min-h-11 text-xs font-semibold text-[#503A61] underline" onClick={props.onClearAll}>Temizle</button>}</div>
    <Sort {...props}/><div className="my-4 border-t border-slate-100"/><FilterContent {...props}/>
  </aside>

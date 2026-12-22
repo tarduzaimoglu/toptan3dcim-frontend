@@ -271,3 +271,10 @@ body {
 .store-footer {background-color:#29252D;background-image:repeating-linear-gradient(135deg,rgba(246,242,236,.025) 0,rgba(246,242,236,.025) 1px,transparent 1px,transparent 12px)}
 
 .store-header a:focus-visible,.store-header button:focus-visible,.store-mobile-sheet a:focus-visible,.store-mobile-sheet button:focus-visible{outline:2px solid var(--store-primary);outline-offset:3px}
+
+/* Desktop catalogue filter stays within its catalogue parent and scrolls
+   independently only when expanded controls exceed remaining viewport height. */
+@media(min-width:1024px){
+ .store-filter-rail{position:sticky;top:96px;max-height:calc(100dvh - 112px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#C1B7C4 transparent;scrollbar-gutter:stable;scroll-padding-block:12px;padding-bottom:12px}
+ .store-filter-rail:focus-within{scrollbar-color:#9F8DA8 transparent}
+}
