@@ -17,7 +17,7 @@ const navItems=[
 ];
 const activeLink=(pathname:string,href:string)=>pathname===href||(href==="/"&&(pathname==="/products"||pathname.startsWith("/urunler/")));
 function Brand({className=""}:{className?:string}){
- return <Image src="/brand/toptan-logo.svg" alt="Toptan3Dcim" width={204} height={48} priority className={className}/>;
+ return <Image src="/brand/toptan-logo.svg" alt="Toptan3Dcim" width={250} height={48} priority className={className}/>;
 }
 export default function Header(){
  const pathname=usePathname();
@@ -59,7 +59,7 @@ export default function Header(){
   <div className="store-header-rail" data-scrolled={scrolled}>
     <header className="store-header" data-scrolled={scrolled}>
       <div className="store-header-inner mx-auto flex h-full max-w-[1520px] items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
-       <Link href="/" className="min-w-0 shrink" aria-label="Toptan3Dcim ana sayfa"><Brand className="store-header-logo h-auto w-full max-w-[156px] sm:max-w-[180px]"/></Link>
+       <Link href="/" className="min-w-0 shrink" aria-label="Toptan3Dcim ana sayfa"><Brand className="store-header-logo h-auto w-full max-w-[156px] sm:max-w-[190px]"/></Link>
        <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Ana menü">
         {navItems.map(item=><Link key={item.href} href={item.href} aria-current={activeLink(pathname,item.href)?"page":undefined} className={`store-nav-link relative whitespace-nowrap text-[13px] font-semibold xl:text-sm ${activeLink(pathname,item.href)?"store-nav-active":""}`}>{item.label}</Link>)}
        </nav>
