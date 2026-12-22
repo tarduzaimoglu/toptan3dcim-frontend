@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"Teslimat ve İade | Toptan3Dcim",description:"Toptan3Dcim üretim, teslimat ve iade süreçlerine ilişkin bilgiler.",alternates:{canonical:"/delivery-returns"},openGraph:{title:"Teslimat ve İade | Toptan3Dcim",description:"Toptan3Dcim üretim, teslimat ve iade süreçlerine ilişkin bilgiler.",url:"/delivery-returns",type:"website"}};
 import React from 'react';
 
 export default function DeliveryReturnsPage() {

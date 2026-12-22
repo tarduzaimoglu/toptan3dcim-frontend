@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"Hakkımızda | Toptan3Dcim",description:"KesioLabs iştiraki Toptan3Dcim’in toptan 3D baskı ve kurumsal üretim yaklaşımını inceleyin.",alternates:{canonical:"/corporate"},openGraph:{title:"Hakkımızda | Toptan3Dcim",description:"KesioLabs iştiraki Toptan3Dcim’in toptan 3D baskı ve kurumsal üretim yaklaşımını inceleyin.",url:"/corporate",type:"website"}};
 import React from 'react';
 
 export default function CorporatePage() {

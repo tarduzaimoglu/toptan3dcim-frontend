@@ -8,7 +8,12 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-// ... generateMetadata kısmı aynı kalabilir ...
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const {slug}=await params; const post=await getPostBySlug(slug); if(!post)notFound();
+ const title=post.seo.metaTitle||post.title; const description=post.seo.metaDescription||post.summary;
+ const url="https://toptan3dcim.com/blog/"+encodeURIComponent(slug);
+ return {title,description,alternates:{canonical:url},openGraph:{title,description,url,type:"article",...(post.coverImage?{images:[post.coverImage]}:{})}};
+}
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;

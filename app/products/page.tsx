@@ -9,7 +9,26 @@ import ProductsClient from "./ProductsClient";
 import { getCatalogProducts, getCatalogCategories, getProductByLegacyId } from "@/lib/strapi";
 
 export const revalidate = 3600;
-export const metadata:Metadata={title:"Toptan 3D Baskı Ürün Kataloğu | TOPTAN3DCİM",description:"Toptan 3D baskı ürünleri, kategoriler ve minimum sipariş adetleri.",alternates:{canonical:"https://toptan3dcim.com/"}};
+export async function generateMetadata({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}):Promise<Metadata>{
+ const q=await searchParams;
+ const preview=process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1";
+ const cats=typeof q.cats==="string"?q.cats:"";
+ const filtered=Boolean(q.q||q.colors||(q.sort&&q.sort!=="newest")||(q.cats&&(!cats||cats.includes(","))));
+ const requested=Math.max(1,Math.floor(Number(q.page)||1));
+ const [categories,products]=cats||requested>1?await Promise.all([getCatalogCategories(),getCatalogProducts()]):[[],[]];
+ const category=!filtered&&cats?categories.find(c=>c.key===cats&&products.some(p=>p.category===cats)):undefined;
+ const invalid=Boolean(cats&&!category)||Boolean(q.open);
+ const count=category?products.filter(p=>p.category===category.key).length:products.length;
+ const maxPage=requested>1?Math.max(1,Math.ceil(count/20)):1;
+ const page=Math.min(requested,maxPage);
+ const isIndexable=!filtered&&!invalid&&requested===page;
+ const params=new URLSearchParams(); if(category)params.set("cats",category.key);if(page>1)params.set("page",String(page));
+ const canonical="https://toptan3dcim.com"+(category?"/products":"/")+(params.size?"?"+params.toString():"");
+ const heading=category?category.label+" - Toptan 3D Baskı":"Toptan 3D Baskı Ürün Kataloğu";
+ const title=heading+(page>1?" - Sayfa "+page:"")+" | Toptan3Dcim";
+ const description=category?category.label+" ürünlerini renk ve minimum sipariş miktarına göre inceleyin. Toptan 3D baskı ürünleri için teklif isteyin.":"Toptan 3D baskı anahtarlık, oyuncak, dekorasyon ve aksesuarları kategori, renk ve minimum sipariş miktarına göre inceleyin.";
+ return {title,description,alternates:{canonical},openGraph:{title,description,url:canonical,type:"website"},...(preview||!isIndexable?{robots:{index:false,follow:!preview}}:{})};
+}
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;

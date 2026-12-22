@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates:{canonical:"/distance-selling"},
   title: "Mesafeli Satış Sözleşmesi | TOPTAN3DCİM",
   description: "6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca hazırlanan Mesafeli Satış Sözleşmesi.",
 };

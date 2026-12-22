@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await resolve((await params).slug);
   const description = (product.description?.join(' ') || product.bullets.join(' ') || product.title).slice(0, 160);
   const url = `${ORIGIN}${productPath(product)}`;
-  const images = product.imageUrl ? [new URL(product.imageUrl, ORIGIN).href] : [];
+  const cover=product.galleryImages?.[0]?.display||product.imageThumbUrl||product.imageUrl;
+  const images = cover ? [new URL(cover, ORIGIN).href] : [];
   return { title: `${product.title} | Toptan3Dcim`, description, alternates: { canonical: url },
     openGraph: { title: product.title, description, url, images }, twitter: { card: 'summary_large_image', title: product.title, description, images } };
 }
@@ -47,10 +48,10 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const categoryUrl = `/products?cats=${encodeURIComponent(product.category)}`;
   const breadcrumbs = [{ name: 'Ana sayfa', item: ORIGIN }, { name: 'Ürünler', item: `${ORIGIN}/products` },
     ...(product.categoryTitle ? [{ name: product.categoryTitle, item: `${ORIGIN}${categoryUrl}` }] : []), { name: product.title, item: url }];
-  const json = [{ '@context': 'https://schema.org', '@type': 'Product', name: product.title, url,
+  const json = [{ '@context': 'https://schema.org', '@type': SHOW_PRICES ? 'Product' : 'WebPage', name: product.title, url,
     ...(product.description.length ? { description: product.description.join(' ') } : {}),
-    ...(product.imageUrls.length ? { image: product.imageUrls.map((s: string) => new URL(s, ORIGIN).href) } : {}),
-    ...(product.categoryTitle ? { category: product.categoryTitle } : {}),
+    ...(product.galleryImages?.length ? { image: product.galleryImages.map((m:{display:string})=>m.display).filter(Boolean).map((s:string)=>new URL(s, ORIGIN).href) } : {}),
+    ...(SHOW_PRICES && product.categoryTitle ? { category: product.categoryTitle } : {}),
     ...(SHOW_PRICES && typeof wholesalePrice === 'number' && wholesalePrice >= 0 ? { offers: { '@type': 'Offer', url, price: wholesalePrice, priceCurrency: 'TRY' } } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, ...b })) }];
   return <section className="mx-auto min-h-screen max-w-[1440px] px-3 pb-16 pt-3 sm:px-6 lg:px-8">

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"Sık Sorulan Sorular | Toptan3Dcim",description:"Toptan 3D baskı siparişleri, üretim seçenekleri ve hizmetler hakkında sık sorulan sorular.",alternates:{canonical:"/faq"},openGraph:{title:"Sık Sorulan Sorular | Toptan3Dcim",description:"Toptan 3D baskı siparişleri, üretim seçenekleri ve hizmetler hakkında sık sorulan sorular.",url:"/faq",type:"website"}};
 import React from 'react';
 
 export default function FAQPage() {

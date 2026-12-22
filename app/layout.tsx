@@ -9,9 +9,11 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase:new URL("https://toptan3dcim.com"),
+  ...(process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1"?{robots:{index:false,follow:false}}:{}),
   icons:{icon:"/brand/toptan-mark.svg"},
   title: "TOPTAN3DCİM | 3D Baskı ve Çözümleri",
-  description: "KesioLabs güvencesiyle kaliteli ve hızlı toptan 3D baskı hizmetleri",
+  description: "Toptan 3D baskı ürünleri, anahtarlıklar, promosyon ürünleri ve projeye özel üretim seçenekleri.",
 };
 
 export default function RootLayout({

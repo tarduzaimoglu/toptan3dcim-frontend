@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"Gizlilik Politikası | Toptan3Dcim",description:"Toptan3Dcim internet sitesinde kişisel verilerin işlenmesi ve korunması hakkında bilgilendirme.",alternates:{canonical:"/privacy-policy"},openGraph:{title:"Gizlilik Politikası | Toptan3Dcim",description:"Toptan3Dcim internet sitesinde kişisel verilerin işlenmesi ve korunması hakkında bilgilendirme.",url:"/privacy-policy",type:"website"}};
 import React from 'react';
 
 export default function PrivacyPolicyPage() {

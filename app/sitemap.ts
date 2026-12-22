@@ -1,40 +1,10 @@
-import { MetadataRoute } from 'next';
-import { getBlogPosts, getProductSitemapEntries } from '@/lib/strapi';
-
-type SitemapPost = {
-  slug: string;
-  updatedAt?: string;
-};
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Strapi'deki tüm blog yazılarını (Slug ve Tarih) çekiyoruz
-  let posts: Awaited<ReturnType<typeof getBlogPosts>> = [];
-  try {
-    posts = await getBlogPosts();
-  } catch (error) {
-    console.error("Sitemap blog verisi alınamadı:", error);
-  }
-  
-  const blogUrls = (posts as SitemapPost[]).map((post) => ({
-    url: `https://toptan3dcim.com/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt || Date.now()),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }));
-
-  // Sabit sayfalarınız
-  const routes = ['', '/teklif-al', '/custom-products', '/contact'].map((route) => ({
-    url: `https://toptan3dcim.com${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
-  }));
-
-  const products = await getProductSitemapEntries();
-  return [...routes, ...blogUrls, ...products.map(p => ({
-    url: `https://toptan3dcim.com/urunler/${encodeURIComponent(p.slug)}`,
-    lastModified: new Date(p.updatedAt),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }))];
+import type {MetadataRoute} from "next";
+import {getBlogPosts,getProductSitemapEntries,getCatalogProducts} from "@/lib/strapi";
+const origin="https://toptan3dcim.com";
+const date=(value?:string)=>value&&Number.isFinite(Date.parse(value))?{lastModified:new Date(value)}:{};
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{
+ if(process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1")return [];
+ const [blogs,products,catalog]=await Promise.all([getBlogPosts().catch(()=>[]),getProductSitemapEntries(),getCatalogProducts()]);
+ const routes=["/","/teklif-al","/custom-products","/contact","/corporate","/faq","/privacy-policy","/delivery-returns","/terms-of-use","/distance-selling"];
+ return [...routes.map(path=>({url:origin+(path==="/"?"":path)})),...[...new Set<string>(catalog.map(p=>p.category).filter(Boolean))].sort().map(key=>({url:origin+"/products?cats="+encodeURIComponent(key)})),...blogs.filter(p=>p.slug).map(p=>({url:origin+"/blog/"+encodeURIComponent(p.slug),...date(p.updatedAt)})),...products.filter(p=>p.slug).map(p=>({url:origin+"/urunler/"+encodeURIComponent(p.slug),...date(p.updatedAt)}))];
 }

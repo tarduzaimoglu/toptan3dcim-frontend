@@ -155,6 +155,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
   const currentPage = Math.min(page, pageCount);
   const paged = filteredAll.slice(0, currentPage * PAGE_SIZE);
 
+  const nextPageQuery=new URLSearchParams(sp?.toString()||""); nextPageQuery.set("page",String(currentPage+1));
   const loadMore=useCallback(()=>{
     if(currentPage>=pageCount||restoring.current)return;
     const nextPage=currentPage+1;
@@ -301,7 +302,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
           <div ref={sentinel} className="mt-6 mb-4 flex flex-col items-center gap-3" aria-live="polite">
             {filteredAll.length>0&&<p className="text-xs text-[#625D58]">{paged.length} / {filteredAll.length} ürün gösteriliyor</p>}
-            {currentPage<pageCount&&<button type="button" onClick={loadMore} className="min-h-11 rounded-lg border border-[#DFDAD1] bg-white px-5 text-sm font-semibold text-[#503A61] hover:bg-[#E9E2ED]">Daha fazla ürün göster</button>}
+            {currentPage<pageCount&&<a href={pathname+"?"+nextPageQuery.toString()} role="button" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();loadMore();}} onKeyDown={e=>{if(e.key===" "){e.preventDefault();loadMore();}}} className="inline-flex min-h-11 items-center rounded-lg border border-[#DFDAD1] bg-white px-5 text-sm font-semibold text-[#503A61] hover:bg-[#E9E2ED]">Daha fazla ürün göster</a>}
           </div>
         </div>
       </div>
