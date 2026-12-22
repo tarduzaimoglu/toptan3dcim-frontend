@@ -52,7 +52,7 @@ export default function QuoteForm() {
     return <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center md:p-10"><CheckCircle2 className="mx-auto text-emerald-500" size={50} /><h3 className="mt-4 text-2xl font-black text-slate-900">Talebiniz alındı</h3><p className="mt-2 text-slate-600">Üretim ekibimiz verdiğiniz iletişim bilgileri üzerinden sizinle iletişime geçecek.</p></div>;
   }
 
-  const inputClass = "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15";
+  const inputClass = "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#6D28D9] focus:ring-2 focus:ring-[#6D28D9]/15";
   return (
     <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
@@ -69,14 +69,14 @@ export default function QuoteForm() {
         <p className="mt-1 text-xs text-slate-500">PNG, JPG veya PDF · En fazla {MAX_LOGO_FILE_MB} MB</p>
         <input id="reference" ref={fileInput} type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="sr-only" tabIndex={-1} onChange={event=>{const file=event.target.files?.[0];event.currentTarget.value="";if(!file)return;const error=validateLogoFile(file);setFileError(error);if(!error)setLogoFile(file)}}/>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <button type="button" onClick={()=>fileInput.current?.click()} className="min-h-11 rounded-lg border border-purple-200 px-4 text-sm font-bold text-[#7C3AED]">{logoFile?"Dosyayı değiştir":"Dosya seç"}</button>
+          <button type="button" onClick={()=>fileInput.current?.click()} className="min-h-11 rounded-lg border border-purple-200 px-4 text-sm font-bold text-[#6D28D9]">{logoFile?"Dosyayı değiştir":"Dosya seç"}</button>
           {logoFile&&<div className="flex min-w-0 items-center gap-2"><span className="break-all text-sm text-slate-600">{logoFile.name}</span><button type="button" aria-label="Dosyayı kaldır" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-slate-100" onClick={()=>{setLogoFile(null);setFileError(null)}}><X size={18}/></button></div>}
         </div>
         {fileError&&<p role="alert" className="mt-2 text-sm text-red-700">{fileError}</p>}
       </div>
-      <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} className="mt-1 h-5 w-5 rounded accent-[#7C3AED]" /><span>Paylaştığım bilgilerin fiyat teklifi oluşturulması amacıyla Gizlilik Politikası kapsamında işlenmesini kabul ediyorum.</span></label>
+      <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} className="mt-1 h-5 w-5 rounded accent-[#6D28D9]" /><span>Paylaştığım bilgilerin fiyat teklifi oluşturulması amacıyla Gizlilik Politikası kapsamında işlenmesini kabul ediyorum.</span></label>
       {status === "error" && <div role="alert" className="mt-5 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"><AlertCircle className="shrink-0" size={19} />{message}</div>}
-      <button type="submit" disabled={isSending || !accepted} className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7C3AED] px-8 py-4 text-sm font-black text-white shadow-lg shadow-[#7C3AED]/20 transition hover:-translate-y-0.5 hover:bg-[#6b1add] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none md:w-auto"><Send size={18} />{isSending ? "Gönderiliyor…" : "Teklif iste"}</button>
+      <button type="submit" disabled={isSending || !accepted} className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-8 py-4 text-sm font-black text-white  transition  hover:bg-[#5B21B6] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none md:w-auto"><Send size={18} />{isSending ? "Gönderiliyor…" : "Teklif iste"}</button>
     </form>
   );
 }

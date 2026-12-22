@@ -3,6 +3,14 @@
 
 :root {
   color-scheme: light;
+  --store-canvas: #FAF9FC;
+  --store-surface: #FFFFFF;
+  --store-ink: #171526;
+  --store-muted: #596273;
+  --store-stroke: #E5E1EA;
+  --store-primary: #6D28D9;
+  --store-primary-hover: #5B21B6;
+  --store-selected: #EDE9FE;
 }
 
 html,
@@ -11,7 +19,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: #ffffff;
-  color: #0f172a;
+  color: #171526;
   overflow-x: clip;
 }
 
@@ -216,3 +224,15 @@ body {
     transition: none !important;
   }
 }
+
+
+.store-catalog {background:var(--store-canvas);color:var(--store-ink)}
+.store-product-card {color:var(--store-ink);transition:color .2s ease}
+.store-product-card:focus-visible {outline:2px solid var(--store-primary);outline-offset:4px;border-radius:12px}
+.store-product-stage {background:var(--store-surface);border:1px solid var(--store-stroke);transition:border-color .2s ease}
+.store-product-card:hover .store-product-stage {border-color:#C4B5FD}
+.store-product-link {color:var(--store-primary)}
+.store-product-card:hover .store-product-link {color:var(--store-primary-hover)}
+.store-product-link svg {transition:transform .18s ease}
+.store-product-card:hover .store-product-link svg {transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.store-product-stage,.store-product-link svg{transition:none}}

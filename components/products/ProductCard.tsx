@@ -108,13 +108,13 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
     <CatalogLink
       href={productPath(product)}
       className={[
-        "group w-full text-left flex flex-col",
-        "overflow-hidden rounded-2xl border bg-white shadow-sm",
-        "transition hover:shadow-md",
-        isOpen ? "border-[#7C3AED] ring-2 ring-[#7C3AED]/20" : "border-slate-200",
+        "store-product-card group w-full text-left flex flex-col",
+        "min-w-0",
+        "",
+        isOpen ? "ring-2 ring-[#6D28D9]/20 rounded-xl" : "",
       ].join(" ")}
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-white border-b border-slate-100">
+      <div className="store-product-stage relative aspect-square w-full overflow-hidden rounded-xl">
         {displayImageSrc && failedSrc !== displayImageSrc ? <Image
           src={displayImageSrc}
           onError={() => setFailedSrc(displayImageSrc)}
@@ -126,15 +126,15 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
 
         {tag ? (
           <div className="absolute left-2 top-2 z-10 max-w-[calc(100%-16px)]">
-            <span className="inline-flex items-center rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-slate-800 shadow-sm line-clamp-1">
+            <span className="inline-flex items-center rounded-full bg-[#FAF9FC]/95 px-2 py-1 text-[10px] font-medium text-[#596273] line-clamp-1">
               {tag}
             </span>
           </div>
         ) : null}
       </div>
 
-      <div className="p-2.5 sm:p-3 flex flex-col flex-grow justify-between">
-        <div className="text-[13px] sm:text-sm font-semibold leading-snug text-slate-900 break-words">
+      <div className="py-2.5 sm:py-3 flex flex-col flex-grow justify-between">
+        <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#171526] break-words">
           {product.title}
         </div>
 
@@ -142,20 +142,20 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
           {SHOW_PRICES ? (
             <div className="mt-2 flex items-end justify-between gap-3">
               <div className="text-[13px] font-semibold text-slate-900">{priceText}</div>
-              <div className="text-[11px] text-slate-500">
+              <div className="text-xs text-[#596273]">
                 {/* 🛠️ DÜZELTME: Değişken minQtyValue olarak güncellendi */}
-                Min. sipariş: <span className="font-bold text-slate-800">{minQtyValue}</span>
+                Min. sipariş: <span className="font-semibold text-[#171526]">{minQtyValue}</span>
               </div>
             </div>
           ) : (
             <div className="mt-2 flex flex-col gap-1">
-              <div className="text-[11px] text-slate-500">
-                Min. sipariş: <span className="font-bold text-slate-800">{minQtyValue}</span>
+              <div className="text-xs text-[#596273]">
+                Min. sipariş: <span className="font-semibold text-[#171526]">{minQtyValue}</span>
               </div>
             </div>
           )}
 
-          <div className="mt-3 text-xs font-semibold text-[#7C3AED] group-hover:underline">
+          <div className="store-product-link mt-2 text-xs font-semibold group-hover:underline">
             Ürünü incele →
           </div>
         </div>

@@ -183,19 +183,19 @@ export default function ProductsClient({ products, categories }: { products: Pro
   return (
     <div className="w-full">
       <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-slate-500 lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-slate-500 sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
+        <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-2xl font-semibold tracking-[-.045em] text-[#171526] sm:text-3xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-[#596273] lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-[#596273] sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
         <form className="relative flex w-full items-center sm:max-w-[440px]" role="search" onSubmit={e=>{e.preventDefault();handleSearchSubmit(searchQuery)}}>
-          <Search size={18} aria-hidden className="absolute left-3 text-slate-500"/>
-          <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-24 text-sm text-slate-900 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-purple-100"/>
-          {searchQuery&&<button type="button" aria-label="Aramayı temizle" className="absolute right-14 grid h-10 w-10 place-items-center text-slate-500" onClick={()=>{handleSearchChange("");handleSearchSubmit("")}}><X size={16}/></button>}
-          <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#7C3AED] px-3 text-xs font-bold text-white">Ara</button>
+          <Search size={18} aria-hidden className="absolute left-3 text-[#596273]"/>
+          <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-lg border border-[#E5E1EA] bg-white pl-10 pr-24 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-purple-100"/>
+          {searchQuery&&<button type="button" aria-label="Aramayı temizle" className="absolute right-14 grid h-10 w-10 place-items-center text-[#596273]" onClick={()=>{handleSearchChange("");handleSearchSubmit("")}}><X size={16}/></button>}
+          <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#6D28D9] px-3 text-xs font-bold text-white">Ara</button>
         </form>
       </div>
       <div className="mt-2 flex gap-2 overflow-x-auto pb-1 lg:hidden" aria-label="Ürün kategorileri">
-        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${!selectedCategories.length?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-200 text-slate-700"}`}>Tümü</button>
-        {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${selectedCategories.includes(c.key)?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-200 text-slate-700"}`}>{c.label}</button>)}
+        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${!selectedCategories.length?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>Tümü</button>
+        {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${selectedCategories.includes(c.key)?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>{c.label}</button>)}
       </div>
-      <div className="border-b border-slate-100 my-1.5 lg:my-3"/>
+      <div className="border-b border-[#E5E1EA] my-1.5 lg:my-3"/>
       <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:gap-6">
 
         <ProductFilter
@@ -213,14 +213,14 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
         <div className="w-full min-w-0 flex-1 flex flex-col min-h-[50vh] relative">
 
-          <div role="status" className="mb-3 hidden text-sm font-medium text-slate-600 lg:block">
+          <div role="status" className="mb-3 hidden text-sm font-medium text-[#596273] lg:block">
             {filteredAll.length} ürün listeleniyor
           </div>
 
           {filteredAll.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center">
               <p className="text-gray-500 font-medium text-lg mb-4">Aradığınız kriterlere uygun ürün bulunamadı.</p>
-              <button onClick={clearAllFilters} className="px-6 py-2 bg-[#FF5733] text-white rounded-full font-medium hover:bg-[#e64a2e] transition-colors">
+              <button onClick={clearAllFilters} className="px-6 py-2 bg-[#6D28D9] text-white rounded-lg font-medium hover:bg-[#5B21B6] transition-colors">
                 Filtreleri Temizle
               </button>
             </div>

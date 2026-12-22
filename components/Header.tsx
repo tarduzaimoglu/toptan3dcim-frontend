@@ -44,7 +44,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   
-  const [navState, setNavState] = useState<'idle' | 'active' | 'leaving'>('idle');
+
   
   const pathname = usePathname();
   const router = useRouter();
@@ -70,20 +70,9 @@ export default function Header() {
     e.preventDefault(); 
     setOpen(false); 
     
-    setNavState('active');
     router.push(href);
   };
 
-  useEffect(() => {
-    if (navState === 'active') {
-      const timer = setTimeout(() => {
-        setNavState('leaving'); 
-        setTimeout(() => setNavState('idle'), 400); 
-      }, 600); 
-      
-      return () => clearTimeout(timer);
-    }
-  }, [pathname, navState]);
 
   return (
     <>
@@ -101,21 +90,21 @@ export default function Header() {
       <header
         className={`sticky top-0 z-50 w-full transition-all duration-500 ${
           isScrolled
-            ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-slate-200/50 py-2 sm:py-3"
-            : "bg-white py-2.5 sm:py-5"
+            ? "bg-white/80 backdrop-blur-xl border-b border-[#E5E1EA] py-2 sm:py-3"
+            : "bg-white border-b border-[#E5E1EA] py-2.5 sm:py-4"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8">
           
           <Link href="/" className="group flex items-center shrink min-w-0" onClick={(e) => handleNavClick(e, "/")}>
-            <div className="flex items-center gap-0.5 transition-transform group-hover:scale-105">
+            <div className="flex items-center gap-0.5 ">
               <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-[#7C3AED]">TOPTAN</span>
               <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-[#FF7A00]">3D</span>
               <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-[#7C3AED]">CIM</span>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navItems.map((item) => {
               const isActive = pathname === item.href || (item.href === "/" && (pathname === "/products" || pathname.startsWith("/urunler/")));
               return (
@@ -123,13 +112,13 @@ export default function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative whitespace-nowrap text-[13px] xl:text-[14px] font-bold transition-colors ${
-                    isActive ? "text-[#7C3AED]" : "text-slate-600 hover:text-slate-900"
+                  className={`relative whitespace-nowrap text-[13px] xl:text-[14px] font-semibold transition-colors ${
+                    isActive ? "text-[#6D28D9]" : "text-slate-600 hover:text-slate-900"
                   } group`}
                 >
                   {item.label}
                   <span
-                    className={`absolute -bottom-1.5 left-0 h-[2.5px] bg-[#7C3AED] rounded-full transition-all duration-300 ${
+                    className={`absolute -bottom-1.5 left-0 h-[2.5px] bg-[#6D28D9] rounded-full transition-all duration-300 ${
                       isActive ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                   />
@@ -143,7 +132,7 @@ export default function Header() {
             <Link
               href="/cart"
               onClick={(e) => handleNavClick(e, "/cart")}
-              className="group relative flex items-center gap-1.5 sm:gap-2.5 rounded-2xl bg-[#7C3AED] px-3 sm:px-5 py-2 sm:py-2.5 text-sm font-bold text-white shadow-xl shadow-purple-500/25 transition-all hover:-translate-y-0.5 hover:bg-[#6b1add]"
+              className="group relative flex items-center gap-1.5 sm:gap-2.5 rounded-lg bg-[#6D28D9] px-3 sm:px-5 py-2 sm:py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#5B21B6]"
             >
               <ShoppingCartIcon className="transition-transform group-hover:scale-110" />
               <span className="hidden lg:inline">Sepetim</span>
@@ -157,7 +146,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="lg:hidden flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-slate-50 border border-slate-200 text-slate-700 shrink-0"
+              className="lg:hidden flex h-11 w-11 items-center justify-center rounded-lg bg-white border border-[#E5E1EA] text-slate-700 shrink-0"
               aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
@@ -168,13 +157,13 @@ export default function Header() {
 
         {open && (
           <div className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl border-b border-slate-200 shadow-2xl lg:hidden animate-in fade-in slide-in-from-top-4 duration-300 max-h-[85vh] overflow-y-auto overscroll-contain">
-            <nav className="flex flex-col p-6 space-y-2 pb-10">
+            <nav className="flex flex-col px-5 py-3 divide-y divide-[#E5E1EA]">
               {navItems.map((item, idx) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="flex items-center justify-between py-4 px-5 rounded-2xl text-[16px] font-bold text-slate-800 bg-slate-50/50 border border-transparent hover:border-[#7C3AED]/20 hover:bg-[#7C3AED]/5 hover:text-[#7C3AED] transition-all"
+                  className="flex items-center justify-between py-4 px-2 text-[16px] font-semibold text-[#171526] hover:text-[#6D28D9] transition-colors"
                   style={{ transitionDelay: `${idx * 50}ms` }}
                 >
                   {item.label}
@@ -185,30 +174,6 @@ export default function Header() {
           </div>
         )}
       </header>
-
-      {/* TOPTAN3DCIM İÇ SAYFA GEÇİŞ EKRANI */}
-      {navState === 'active' && (
-        <div 
-          className="fixed inset-0 z-[9999] flex items-center justify-center opacity-100 bg-[#7C3AED]/80 backdrop-blur-2xl transition-all duration-400"
-        >
-          <div className="flex items-center gap-1 md:gap-1.5 relative z-10 animate-pop-in drop-shadow-[0_0_25px_rgba(255,255,255,0.3)]">
-            <span className="inline-block pr-2 text-4xl sm:text-6xl font-black italic tracking-tighter text-white animate-float-wave" style={{ animationDelay: '0s' }}>TOPTAN</span>
-            <span className="inline-block pr-1.5 text-4xl sm:text-6xl font-black italic tracking-tighter text-[#FF7A00] animate-float-wave drop-shadow-[0_0_20px_rgba(255,122,0,0.5)]" style={{ animationDelay: '0.15s' }}>3D</span>
-            <span className="inline-block pr-2 text-2xl sm:text-4xl font-black italic tracking-tighter text-white mt-3 sm:mt-5 animate-float-wave" style={{ animationDelay: '0.3s' }}>CIM</span>
-          </div>
-        </div>
-      )}
-
-      {/* ERİYEREK GEÇİŞ YAPMA EFEKTİ (LEAVING) */}
-      {navState === 'leaving' && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center opacity-0 bg-[#7C3AED]/0 backdrop-blur-none transition-all duration-400">
-          <div className="flex items-center gap-1 md:gap-1.5 relative z-10 opacity-0 transition-opacity duration-300">
-            <span className="text-4xl sm:text-6xl font-black italic text-white">TOPTAN</span>
-            <span className="text-4xl sm:text-6xl font-black italic text-[#FF7A00]">3D</span>
-            <span className="text-2xl sm:text-4xl font-black italic text-white mt-5">CIM</span>
-          </div>
-        </div>
-      )}
 
       <style jsx global>{`
         @keyframes marquee {

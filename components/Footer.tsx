@@ -10,29 +10,23 @@ const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${e
 
 export default function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden bg-slate-900 pt-16 pb-8 border-t-[6px] border-[#7F22FE]">
-      {/* Arka Plan Efektleri */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#7F22FE] rounded-full blur-[150px] transform translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[150px] transform -translate-x-1/2 translate-y-1/2" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+    <footer className="relative w-full overflow-hidden bg-[#171526] pt-10 pb-6">
+      <div className="relative mx-auto max-w-[1360px] px-6 lg:px-8">
         
         {/* Üst Kısım: Ana Bilgiler & Menüler */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 pb-8 border-b border-slate-800">
           
           {/* 1. Sütun: Marka & Hakkımızda */}
           <div className="lg:col-span-1">
             <h3 className="text-2xl font-black text-white tracking-tight mb-4 flex items-center gap-2">
-              <span className="text-[#7F22FE]">Toptan</span>3Dcim
+              <span className="text-[#C4B5FD]">Toptan</span>3Dcim
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
               KesioLabs bünyesinde, işletmeler için yüksek kapasiteli ve kaliteli 3D baskı çözümleri sunuyoruz. Hızlı üretim, uygun maliyet.
             </p>
             
             <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-               <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+               <div className="h-2 w-2 rounded-full bg-emerald-500 " />
                <div className="text-xs font-semibold text-slate-300">
                   Türkiye'nin Her Yerine <br/> <span className="text-white">Sigortalı Teslimat</span>
                </div>
@@ -77,7 +71,7 @@ export default function Footer() {
                 { name: 'Sık Sorulan Sorular', href: '/faq' },
               ].map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-sm font-medium text-slate-400 hover:text-[#7F22FE] hover:pl-2 transition-all duration-300">
+                  <Link href={link.href} className="text-sm font-medium text-slate-400 hover:text-[#C4B5FD] transition-all duration-300">
                     {link.name}
                   </Link>
                 </li>
@@ -104,7 +98,7 @@ export default function Footer() {
             </div>
 
             <div className="mt-6 flex items-center gap-4">
-              <a href="https://instagram.com/kesiolabs" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-gradient-to-tr hover:from-orange-500 hover:to-purple-600 text-white transition-all transform hover:scale-110">
+              <a href="https://instagram.com/kesiolabs" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-[#6D28D9] text-white transition-all transform hover:scale-110">
                 IG
               </a>
               <span className="text-xs font-medium text-slate-500 uppercase tracking-widest">Bizi Takip Edin</span>
@@ -114,7 +108,7 @@ export default function Footer() {
 
         {/* Alt Kısım: Telif */}
         <div className="pt-8 text-center md:text-left">
-          <p className="text-slate-500 text-xs">
+          <p className="text-slate-400 text-xs">
             © {new Date().getFullYear()} <span className="text-white font-semibold">Kesiolabs</span> Endüstriyel Tasarım Yazılım Üretim Ticaret Limited Şirketi. Tüm hakları saklıdır.
           </p>
         </div>

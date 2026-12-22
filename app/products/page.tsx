@@ -23,8 +23,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   ]);
 
   return (
-    <section aria-label="Ürün kataloğu" className="min-h-screen bg-white">
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-5 md:px-6 pt-2 sm:pt-4 pb-12">
+    <section aria-label="Ürün kataloğu" className="store-catalog min-h-screen">
+      <div className="mx-auto w-full max-w-[1360px] px-3 sm:px-5 lg:px-8 pt-2 sm:pt-4 pb-12">
         {/* Suspense, useSearchParams içeren bileşeni statik build sırasında "beklemeye" alır */}
         <Suspense fallback={<div className="py-20 text-center">Yükleniyor...</div>}>
           <ProductsClient

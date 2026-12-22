@@ -25,7 +25,7 @@ export default function RootLayout({
         <CartProvider>
           <div className="flex flex-col min-h-screen">
             {/* Navigasyon menüsü her sayfada en üstte */}
-            {preview&&<p role="status" className="bg-[#7C3AED] px-3 py-1.5 text-center text-xs font-semibold text-white">ÖNİZLEME · Gerçek hesap, ödeme ve form işlemleri kapalıdır.</p>}
+            {preview&&<p role="status" className="bg-[#6D28D9] px-3 py-1.5 text-center text-xs font-semibold text-white">ÖNİZLEME · Gerçek hesap, ödeme ve form işlemleri kapalıdır.</p>}
             <Header />
             
             {/* İçerik az olsa bile footer'ın en altta kalmasını sağlayan yapı */}
