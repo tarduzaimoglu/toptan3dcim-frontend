@@ -69,6 +69,7 @@ export default function Footer() {
                 { name: 'Teslimat & İade Koşulları', href: '/delivery-returns' },
                 { name: 'Kullanım Koşulları', href: '/terms-of-use' },
                 { name: 'Sık Sorulan Sorular', href: '/faq' },
+                { name: 'Sipariş Rehberi', href: '/rehber' },
               ].map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-sm font-medium text-[#D5CED8] hover:text-[#B9A7C6] transition-all duration-300">

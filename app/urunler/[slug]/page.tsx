@@ -7,7 +7,8 @@ import { productPath } from '@/lib/products/navigation';
 import ProductDetail from '@/components/products/ProductDetail';
 import BackToCatalog from '@/components/products/BackToCatalog';
 import ProductPageCatalog from '@/components/products/ProductPageCatalog';
-import { categoryLabel } from "@/lib/products/category-taxonomy";
+import { FIRST_GUIDE_SLUG,guidePath } from "@/lib/guides";
+import { parentCategoryKey,categoryLabel } from "@/lib/products/category-taxonomy";
 import { SHOW_PRICES } from '@/lib/config';
 
 export const revalidate = 10;
@@ -64,5 +65,6 @@ export default async function ProductPage({ params, searchParams }: Props) {
     </nav>
     <ProductDetail key={product.id} product={product} preview={preview} />
     </ProductPageCatalog></Suspense>
+    {parentCategoryKey(product.category)==="keychains"&&<p className="mt-7 border-t border-[#DFDAD1] pt-4 text-sm text-[#625D58]">Toptan sipariş hazırlığı için <Link href={guidePath(FIRST_GUIDE_SLUG)} className="font-semibold text-[#503A61] hover:underline">anahtarlık sipariş rehberimizi inceleyin.</Link></p>}
   </section>;
 }

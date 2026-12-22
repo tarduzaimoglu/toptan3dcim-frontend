@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
   const path=request.nextUrl.pathname;
-  const publicFrontend=path==="/"||/^\/(products|urunler|blog|teklif-al|custom-products|contact|corporate|faq|privacy-policy|delivery-returns|terms-of-use|distance-selling|custom-order|kisiye-ozel-figur)(?:\/|$)/.test(path);
+  const publicFrontend=path==="/"||/^\/(products|urunler|blog|rehber|teklif-al|custom-products|contact|corporate|faq|privacy-policy|delivery-returns|terms-of-use|distance-selling|custom-order|kisiye-ozel-figur)(?:\/|$)/.test(path);
   if(publicFrontend&&["GET","HEAD"].includes(request.method)&&request.headers.get("host")?.toLowerCase()==="www.toptan3dcim.com"){
     const canonical=new URL("https://toptan3dcim.com");
     canonical.pathname=path;canonical.search=request.nextUrl.search;
@@ -21,4 +21,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/","/products/:path*","/urunler/:path*","/blog/:path*","/teklif-al","/custom-products","/contact","/corporate","/faq","/privacy-policy","/delivery-returns","/terms-of-use","/distance-selling","/custom-order","/kisiye-ozel-figur","/checkout","/api/:path*","/backend/:path*"] };
+export const config = { matcher: ["/","/products/:path*","/urunler/:path*","/blog/:path*","/rehber/:path*","/teklif-al","/custom-products","/contact","/corporate","/faq","/privacy-policy","/delivery-returns","/terms-of-use","/distance-selling","/custom-order","/kisiye-ozel-figur","/checkout","/api/:path*","/backend/:path*"] };
