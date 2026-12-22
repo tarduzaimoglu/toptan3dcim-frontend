@@ -182,8 +182,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
   return (
     <div className="w-full">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div><h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Ürün Kataloğu</h1><p className="mt-0.5 text-xs text-slate-500 sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
+      <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-slate-500 lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-slate-500 sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
         <form className="relative flex w-full items-center sm:max-w-[440px]" role="search" onSubmit={e=>{e.preventDefault();handleSearchSubmit(searchQuery)}}>
           <Search size={18} aria-hidden className="absolute left-3 text-slate-500"/>
           <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-24 text-sm text-slate-900 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-purple-100"/>
@@ -191,12 +191,12 @@ export default function ProductsClient({ products, categories }: { products: Pro
           <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#7C3AED] px-3 text-xs font-bold text-white">Ara</button>
         </form>
       </div>
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-2 lg:hidden" aria-label="Ürün kategorileri">
+      <div className="mt-2 flex gap-2 overflow-x-auto pb-1 lg:hidden" aria-label="Ürün kategorileri">
         <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${!selectedCategories.length?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-200 text-slate-700"}`}>Tümü</button>
         {categories.map(c=><button key={c.key} type="button" aria-pressed={selectedCategories.includes(c.key)} onClick={()=>handleCategoryToggle(c.key)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${selectedCategories.includes(c.key)?"border-[#7C3AED] bg-[#7C3AED] text-white":"border-slate-200 text-slate-700"}`}>{c.label}</button>)}
       </div>
-      <div className="border-b border-slate-100 my-3 lg:my-4"/>
-      <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:gap-6">
+      <div className="border-b border-slate-100 my-1.5 lg:my-3"/>
+      <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:gap-6">
 
         <ProductFilter
           categories={categories}
@@ -213,7 +213,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
         <div className="w-full min-w-0 flex-1 flex flex-col min-h-[50vh] relative">
 
-          <div role="status" className="mb-3 text-sm font-medium text-slate-600">
+          <div role="status" className="mb-3 hidden text-sm font-medium text-slate-600 lg:block">
             {filteredAll.length} ürün listeleniyor
           </div>
 
