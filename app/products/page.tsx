@@ -2,6 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { productPath, catalogReturn } from "@/lib/products/navigation";
 import type {Metadata} from "next";
 import { Suspense } from "react";
+import CatalogHouseRail from "@/components/products/CatalogHouseRail";
 import CatalogServiceBanners from "@/components/products/CatalogServiceBanners";
 import ProductsClient from "./ProductsClient";
 import { getCatalogProducts, getCatalogCategories, getProductByLegacyId } from "@/lib/strapi";
@@ -25,8 +26,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   return (
     <section aria-label="Ürün kataloğu" className="store-catalog min-h-screen">
-      <div className="mx-auto w-full max-w-[1520px] px-3 sm:px-5 lg:px-8 pt-2 sm:pt-4 pb-12">
-        <CatalogServiceBanners />
+      <div className="store-catalog-shell w-full pt-2 sm:pt-4 pb-12">
+        <div className="store-catalog-banners px-3 sm:px-5 lg:px-8"><CatalogServiceBanners /></div>
+        <div className="store-catalog-main px-3 sm:px-5 lg:px-8 min-w-0">
         {/* Suspense, useSearchParams içeren bileşeni statik build sırasında "beklemeye" alır */}
         <Suspense fallback={<div className="py-20 text-center">Yükleniyor...</div>}>
           <ProductsClient
@@ -34,6 +36,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             categories={categories || []}
           />
         </Suspense>
+        </div>
+        <CatalogHouseRail side="left" />
+        <CatalogHouseRail side="right" />
       </div>
     </section>
   );

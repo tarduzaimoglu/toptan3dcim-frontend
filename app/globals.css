@@ -278,3 +278,30 @@ body {
  .store-filter-rail{position:sticky;top:96px;max-height:calc(100dvh - 112px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#C1B7C4 transparent;scrollbar-gutter:stable;scroll-padding-block:12px;padding-bottom:12px}
  .store-filter-rail:focus-within{scrollbar-color:#9F8DA8 transparent}
 }
+
+
+/* House ads occupy only the existing outer gutters. The centre is identical
+   to the 1520px catalogue at narrower viewport widths. */
+.store-catalog-shell{width:100%;max-width:1520px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+.store-catalog-banners,.store-catalog-main{grid-column:1;min-width:0}
+.store-house-rail{display:none}
+@media(min-width:1900px) and (min-height:560px){
+ .store-catalog-shell{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1520px) minmax(0,1fr)}
+ .store-catalog-banners{grid-column:2;grid-row:1}
+ .store-catalog-main{grid-column:2;grid-row:2}
+ .store-house-rail{display:flex;grid-row:2;min-width:0;padding-inline:12px;align-items:stretch}
+ .store-house-rail-left{grid-column:1;justify-content:flex-end}
+ .store-house-rail-right{grid-column:3;justify-content:flex-start}
+ .store-house-card{position:sticky;top:96px;height:calc(100dvh - 112px);width:min(100%,205px);max-height:100%;align-self:flex-start;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;transition:box-shadow .2s ease}
+ .store-house-card:focus-visible{outline:2px solid var(--store-primary);outline-offset:4px}
+ .store-house-card:hover{box-shadow:0 6px 24px rgba(41,37,45,.12)}
+}
+@media(prefers-reduced-motion:reduce){.store-house-card{transition:none}}
+
+@media(min-width:1900px) and (min-height:560px){
+ .store-house-dark{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0,rgba(255,255,255,.045) 1px,transparent 1px,transparent 12px)}
+ .store-house-light{background-image:repeating-linear-gradient(135deg,rgba(166,83,50,.045) 0,rgba(166,83,50,.045) 1px,transparent 1px,transparent 12px)}
+ .store-house-title{font-size:clamp(21px,1.3vw,26px);line-height:1.12}
+ .store-house-visual{max-height:none}
+}
+@media(max-height:720px){.store-house-copy{display:none}}
