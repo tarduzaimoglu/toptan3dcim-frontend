@@ -9,7 +9,7 @@ import AccountAccess from "@/components/account/AccountAccess";
 
 const navItems = [
   { label: "Ürün Kataloğu", href: "/" },
-  { label: "Teklif Al", href: "/teklif-al" },
+  { label: "3D Baskı Fiyat Hesapla", href: "/teklif-al" },
   { label: "Firmanıza Özel Ürünler", href: "/custom-products" },
   { label: "İletişim", href: "/contact" },
 ];

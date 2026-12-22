@@ -62,7 +62,7 @@ export default function TeklifAlClient() {
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <span className="inline-flex rounded-full bg-[#FF7A00]/10 px-4 py-2 text-xs font-black uppercase tracking-widest text-[#e66e00]">3D baskı teklif aracı</span>
-          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight text-slate-900 md:text-6xl">Modelinizi yükleyin, <span className="text-[#7C3AED]">tahmini fiyatınızı görün.</span></h1>
+          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight text-slate-900 md:text-6xl">3D baskı <span className="text-[#7C3AED]">fiyatı hesapla</span></h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">STL dosyanızı cihazınızda güvenle analiz edin; malzeme, renk, doluluk ve adet seçeneklerini belirleyerek üretim talebinizi hazırlayın.</p>
         </div>
       </section>

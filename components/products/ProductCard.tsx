@@ -149,7 +149,6 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
             </div>
           ) : (
             <div className="mt-2 flex flex-col gap-1">
-              <div className="text-xs font-medium text-slate-600">Fiyat için teklif alın</div>
               <div className="text-[11px] text-slate-500">
                 Min. sipariş: <span className="font-bold text-slate-800">{minQtyValue}</span>
               </div>
