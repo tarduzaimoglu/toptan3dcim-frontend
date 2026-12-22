@@ -6,8 +6,8 @@ import {ArrowUpRight} from "lucide-react";
 
 const banners=[
  {href:"/teklif-al",label:"3D BASKI HİZMETİ",title:"Fikrini üretime dönüştür",copy:"STL modelini yükle, tahmini üretim bedelini incele.",cta:"Fiyat hesapla",image:"/catalog-banners/print.webp",color:"#F2EBFF",stage:"#F2EBFF",alt:"3D baskı üretim sürecine ait örnek görsel"},
- {href:"/custom-products",label:"KURUMSAL ÜRETİM",title:"Markanıza özel ürünler",copy:"Logo ve tasarım ihtiyaçlarınızı birlikte değerlendirelim.",cta:"Özel ürünleri incele",image:"/catalog-banners/custom.webp",color:"#FFF8EE",stage:"#a6a7a2",alt:"Farklı renklerde örnek promosyon anahtarlıkları"},
- {href:"/contact",label:"TOPTAN TALEPLER",title:"Aradığınız ürünü bulamadınız mı?",copy:"Ürün, adet ve ihtiyaçlarınızı bize iletin.",cta:"İletişime geç",image:"/catalog-banners/wholesale.webp",color:"#F4F2F7",stage:"linear-gradient(#f9f0e8,#f3e9e3)",alt:"Katalogdan örnek toptan ürün paketi"},
+ {href:"/custom-products",label:"KURUMSAL ÜRETİM",title:"Markanıza özel ürünler",copy:"Logo ve tasarım ihtiyaçlarınızı birlikte değerlendirelim.",cta:"Özel ürünleri incele",image:"/catalog-banners/custom.webp",color:"#FFF8EE",stage:"#fefefe",alt:"Papatya biçiminde örnek promosyon anahtarlığı"},
+ {href:"/contact",label:"TOPTAN TALEPLER",title:"Aradığınız ürünü bulamadınız mı?",copy:"Ürün, adet ve ihtiyaçlarınızı bize iletin.",cta:"İletişime geç",image:"/catalog-banners/wholesale.webp",color:"#F4F2F7",stage:"linear-gradient(#dedee2,#f1f2f6)",alt:"Katalogdan örnek kırmızı sonsuz küp ürünleri"},
 ] as const;
 export default function CatalogServiceBanners(){
  return <nav aria-label="Üretim ve toptan hizmetleri" className="no-scrollbar mb-4 mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 sm:mb-5 lg:grid lg:grid-cols-3 lg:gap-4">
