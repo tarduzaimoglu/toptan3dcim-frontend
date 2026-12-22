@@ -17,7 +17,7 @@ const navItems=[
 ];
 const activeLink=(pathname:string,href:string)=>pathname===href||(href==="/"&&(pathname==="/products"||pathname.startsWith("/urunler/")));
 function Brand({className=""}:{className?:string}){
- return <Image src="/brand/toptan-logo.svg" alt="Toptan3Dcim" width={194} height={48} priority className={className}/>;
+ return <Image src="/brand/toptan-logo.svg" alt="Toptan3Dcim" width={204} height={48} priority className={className}/>;
 }
 export default function Header(){
  const pathname=usePathname();

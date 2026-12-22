@@ -20,7 +20,7 @@ export default function Footer() {
           
           {/* 1. Sütun: Marka & Hakkımızda */}
           <div className="lg:col-span-1">
-            <Link href="/" aria-label="Toptan3Dcim ana sayfa" className="mb-5 inline-flex"><Image src="/brand/toptan-logo-dark.svg" alt="Toptan3Dcim" width={194} height={48} className="h-auto w-[190px]" /></Link>
+            <Link href="/" aria-label="Toptan3Dcim ana sayfa" className="mb-5 inline-flex"><Image src="/brand/toptan-logo-dark.svg" alt="Toptan3Dcim" width={204} height={48} className="h-auto w-[190px]" /></Link>
             <p className="text-[#D5CED8] text-sm leading-relaxed mb-6">
               KesioLabs bünyesinde, işletmeler için yüksek kapasiteli ve kaliteli 3D baskı çözümleri sunuyoruz. Hızlı üretim, uygun maliyet.
             </p>
