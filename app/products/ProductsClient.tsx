@@ -39,6 +39,31 @@ export default function ProductsClient({ products, categories }: { products: Pro
   const [sortOption, setSortOption] = useState(initialSort);
   const [page, setPage] = useState<number>(initialPage);
   const sentinel=useRef<HTMLDivElement>(null);
+  const controlsAnchor=useRef<HTMLDivElement>(null),controls=useRef<HTMLDivElement>(null);
+  const [controlsPinned,setControlsPinned]=useState(false);
+  const [controlsHidden,setControlsHidden]=useState(false);
+  useEffect(()=>{
+    const media=window.matchMedia("(max-width:1023px)");
+    let accepted=Math.max(0,window.scrollY),frame=0;
+    function update(){
+      frame=0;
+      const y=Math.max(0,window.scrollY),panel=controls.current,anchor=controlsAnchor.current;
+      if(!media.matches||!panel||!anchor){setControlsPinned(false);setControlsHidden(false);accepted=y;return;}
+      const pinned=anchor.getBoundingClientRect().top<=60;
+      setControlsPinned(pinned);
+      const interacting=panel.contains(document.activeElement)||!!panel.querySelector("dialog[open]");
+      if(!pinned||interacting){setControlsHidden(false);accepted=y;return;}
+      if(Math.abs(y-accepted)<10)return;
+      setControlsHidden(y>accepted);accepted=y;
+    }
+    function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+    function reveal(){setControlsHidden(false);accepted=Math.max(0,window.scrollY);}
+    window.addEventListener("scroll",schedule,{passive:true});
+    media.addEventListener("change",schedule);
+    controls.current?.addEventListener("focusin",reveal);
+    schedule();
+    return()=>{window.removeEventListener("scroll",schedule);media.removeEventListener("change",schedule);controls.current?.removeEventListener("focusin",reveal);cancelAnimationFrame(frame)};
+  },[]);
   const restoring=useRef(false);
   const [qtyById, setQtyById] = useState<Record<string, string>>({});
 
@@ -203,6 +228,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
   return (
     <div className="w-full">
+      <div ref={controlsAnchor} aria-hidden className="h-0 lg:hidden"/>
+      <div ref={controls} className="store-mobile-controls" data-pinned={controlsPinned} data-hidden={controlsHidden}>
       <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-2xl font-semibold tracking-[-.045em] text-[#242322] sm:text-3xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-[#625D58] lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-[#625D58] sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
         <form className="relative flex w-full items-center sm:max-w-[440px]" role="search" onSubmit={e=>{e.preventDefault();handleSearchSubmit(searchQuery)}}>
@@ -217,9 +244,25 @@ export default function ProductsClient({ products, categories }: { products: Pro
         {groups.map(group=>{const keys=group.children.map(c=>c.key);const state=selectedCategoryState(selectedCategories,keys);const all=state===true,partial=state==="mixed";return <button key={group.key} type="button" aria-pressed={partial?"mixed":all} onClick={()=>handleGroupToggle(keys)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#503A61] ${all||partial?"border-[#503A61] bg-[#E9E2ED] text-[#3F2D4D]":"border-[#DFDAD1] bg-white text-[#625D58]"}`}>{group.label}</button>})}
       </div>
       <div className="border-b border-[#DFDAD1] my-1.5 lg:my-3"/>
+      <div className="lg:hidden">
+        <ProductFilter variant="mobile"
+          groups={groups}
+          availableColors={availableColors}
+          selectedCategories={selectedCategories}
+          selectedColors={selectedColors}
+          searchQuery={searchQuery}
+          sortOption={sortOption}
+          onCategoryToggle={handleCategoryToggle}
+          onGroupToggle={handleGroupToggle}
+          onColorToggle={handleColorToggle}
+          onSortChange={handleSortChange}
+          onClearAll={clearAllFilters}
+        />
+      </div>
+      </div>
       <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:gap-6">
 
-        <ProductFilter
+        <ProductFilter variant="desktop"
           groups={groups}
           availableColors={availableColors}
           selectedCategories={selectedCategories}
