@@ -204,19 +204,19 @@ export default function ProductsClient({ products, categories }: { products: Pro
   return (
     <div className="w-full">
       <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-2xl font-semibold tracking-[-.045em] text-[#171526] sm:text-3xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-[#596273] lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-[#596273] sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
+        <div><div className="flex items-baseline justify-between gap-2"><h1 className="text-2xl font-semibold tracking-[-.045em] text-[#242322] sm:text-3xl">Ürün Kataloğu</h1><p role="status" className="shrink-0 text-xs font-medium text-[#625D58] lg:hidden">{filteredAll.length} ürün</p></div><p className="mt-0.5 hidden text-xs text-[#625D58] sm:block sm:text-sm">Toptan ürünler · Minimum sipariş adetleri</p></div>
         <form className="relative flex w-full items-center sm:max-w-[440px]" role="search" onSubmit={e=>{e.preventDefault();handleSearchSubmit(searchQuery)}}>
-          <Search size={18} aria-hidden className="absolute left-3 text-[#596273]"/>
-          <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-lg border border-[#E5E1EA] bg-white pl-10 pr-24 text-sm text-slate-900 focus:border-[#6D28D9] focus:outline-none focus:ring-2 focus:ring-purple-100"/>
-          {searchQuery&&<button type="button" aria-label="Aramayı temizle" className="absolute right-14 grid h-10 w-10 place-items-center text-[#596273]" onClick={()=>{handleSearchChange("");handleSearchSubmit("")}}><X size={16}/></button>}
-          <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#6D28D9] px-3 text-xs font-bold text-white">Ara</button>
+          <Search size={18} aria-hidden className="absolute left-3 text-[#625D58]"/>
+          <input aria-label="Ürünlerde ara" autoComplete="off" type="search" value={searchQuery} onChange={e=>handleSearchChange(e.target.value)} placeholder="Ürün veya kategori ara..." className="min-h-11 w-full rounded-lg border border-[#DFDAD1] bg-white pl-10 pr-24 text-sm text-slate-900 focus:border-[#503A61] focus:outline-none focus:ring-2 focus:ring-purple-100"/>
+          {searchQuery&&<button type="button" aria-label="Aramayı temizle" className="absolute right-14 grid h-10 w-10 place-items-center text-[#625D58]" onClick={()=>{handleSearchChange("");handleSearchSubmit("")}}><X size={16}/></button>}
+          <button type="submit" className="absolute right-1 h-9 rounded-lg bg-[#503A61] px-3 text-xs font-bold text-white">Ara</button>
         </form>
       </div>
       <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto overscroll-x-contain px-0.5 py-1 lg:hidden" aria-label="Ürün kategorileri">
-        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${!selectedCategories.length?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>Tümü</button>
-        {groups.map(group=>{const keys=group.children.map(c=>c.key);const state=selectedCategoryState(selectedCategories,keys);const all=state===true,partial=state==="mixed";return <button key={group.key} type="button" aria-pressed={partial?"mixed":all} onClick={()=>handleGroupToggle(keys)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D28D9] ${all||partial?"border-[#6D28D9] bg-[#EDE9FE] text-[#5B21B6]":"border-[#E5E1EA] bg-white text-[#596273]"}`}>{group.label}</button>})}
+        <button type="button" aria-pressed={!selectedCategories.length} onClick={()=>{setSelectedCategories([]);setPage(1);updateUrl({cats:null,page:null})}} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#503A61] ${!selectedCategories.length?"border-[#503A61] bg-[#E9E2ED] text-[#3F2D4D]":"border-[#DFDAD1] bg-white text-[#625D58]"}`}>Tümü</button>
+        {groups.map(group=>{const keys=group.children.map(c=>c.key);const state=selectedCategoryState(selectedCategories,keys);const all=state===true,partial=state==="mixed";return <button key={group.key} type="button" aria-pressed={partial?"mixed":all} onClick={()=>handleGroupToggle(keys)} className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#503A61] ${all||partial?"border-[#503A61] bg-[#E9E2ED] text-[#3F2D4D]":"border-[#DFDAD1] bg-white text-[#625D58]"}`}>{group.label}</button>})}
       </div>
-      <div className="border-b border-[#E5E1EA] my-1.5 lg:my-3"/>
+      <div className="border-b border-[#DFDAD1] my-1.5 lg:my-3"/>
       <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:gap-6">
 
         <ProductFilter
@@ -235,14 +235,14 @@ export default function ProductsClient({ products, categories }: { products: Pro
 
         <div className="w-full min-w-0 flex-1 flex flex-col min-h-[50vh] relative">
 
-          <div role="status" className="mb-3 hidden text-sm font-medium text-[#596273] lg:block">
+          <div role="status" className="mb-3 hidden text-sm font-medium text-[#625D58] lg:block">
             {filteredAll.length} ürün listeleniyor
           </div>
 
           {filteredAll.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center">
               <p className="text-gray-500 font-medium text-lg mb-4">Aradığınız kriterlere uygun ürün bulunamadı.</p>
-              <button onClick={clearAllFilters} className="px-6 py-2 bg-[#6D28D9] text-white rounded-lg font-medium hover:bg-[#5B21B6] transition-colors">
+              <button onClick={clearAllFilters} className="px-6 py-2 bg-[#503A61] text-white rounded-lg font-medium hover:bg-[#3F2D4D] transition-colors">
                 Filtreleri Temizle
               </button>
             </div>
@@ -257,8 +257,8 @@ export default function ProductsClient({ products, categories }: { products: Pro
           )}
 
           <div ref={sentinel} className="mt-6 mb-4 flex flex-col items-center gap-3" aria-live="polite">
-            {filteredAll.length>0&&<p className="text-xs text-[#596273]">{paged.length} / {filteredAll.length} ürün gösteriliyor</p>}
-            {currentPage<pageCount&&<button type="button" onClick={loadMore} className="min-h-11 rounded-lg border border-[#E5E1EA] bg-white px-5 text-sm font-semibold text-[#6D28D9] hover:bg-[#EDE9FE]">Daha fazla ürün göster</button>}
+            {filteredAll.length>0&&<p className="text-xs text-[#625D58]">{paged.length} / {filteredAll.length} ürün gösteriliyor</p>}
+            {currentPage<pageCount&&<button type="button" onClick={loadMore} className="min-h-11 rounded-lg border border-[#DFDAD1] bg-white px-5 text-sm font-semibold text-[#503A61] hover:bg-[#E9E2ED]">Daha fazla ürün göster</button>}
           </div>
         </div>
       </div>

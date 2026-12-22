@@ -4,7 +4,7 @@ export default function CorporatePage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Üst Başlık Bölümü */}
-      <div className="bg-[#7F22FE] py-16 px-6">
+      <div className="bg-[#503A61] py-16 px-6">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-bold text-white mb-4">Kurumsal</h1>
           <p className="text-purple-100 text-lg">
@@ -30,7 +30,7 @@ export default function CorporatePage() {
           </p>
 
           <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">Üretim Altyapımız</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">Üretim Altyapımız</h2>
             <p>
               Üretim altyapımız; güncel 3D baskı teknolojileri, profesyonel CAD tabanlı tasarım yazılımları ve kalibrasyonu sağlanmış yüksek kapasiteli üretim sistemleri ile desteklenmektedir. Uygulanan kalite kontrol süreçleri sayesinde; ister prototip üretimi ister binlerce adetlik fonksiyonel parça imalatı olsun, her üründe yüksek doğruluk ve yüzey kalitesi standartları korunmaktadır.
             </p>

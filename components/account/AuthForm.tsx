@@ -81,7 +81,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       {message && <Notice kind="success">{message}</Notice>}
       <button disabled={busy || linkMode && !token} className={`${primaryButtonClass} w-full`}>{busy ? 'İşlem yapılıyor…' : mode === 'login' ? 'Giriş yap' : mode === 'register' ? 'Hesap oluştur' : mode === 'verify' ? 'E-postayı doğrula' : mode === 'reset' ? 'Şifreyi güncelle' : 'E-posta gönder'}</button>
     </form>
-    <nav aria-label="Üyelik işlemleri" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#7C3AED]">
+    <nav aria-label="Üyelik işlemleri" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#503A61]">
       <Link href="/hesap/giris">Giriş yap</Link><Link href="/hesap/kayit">Hesap oluştur</Link><Link href="/hesap/sifremi-unuttum">Şifremi unuttum</Link><Link href="/hesap/dogrulama-gonder">Doğrulama e-postası iste</Link>
     </nav>
     </>}

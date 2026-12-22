@@ -47,7 +47,7 @@ function Recommendations({ slug, initial, query }: { slug: string; initial: Page
     <h2 id="recommendations-heading" className="mb-6 text-2xl font-bold">İlginizi çekebilecek ürünler</h2>
     {data.products.length ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">{data.products.map(p => <ProductCard key={p.id} product={p} />)}</div> : <p className="py-8 text-sm text-slate-500">Bu filtrelere uygun başka ürün bulunamadı.</p>}
     <div ref={sentinel} className="flex min-h-24 items-center justify-center" aria-live="polite">
-      {loading ? <p className="text-sm text-slate-500">Ürünler yükleniyor…</p> : data.hasMore ? <button onClick={() => void load()} className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold hover:border-[#7C3AED]">{error ? 'Yüklenemedi, tekrar dene' : 'Daha fazla ürün göster'}</button> : null}
+      {loading ? <p className="text-sm text-slate-500">Ürünler yükleniyor…</p> : data.hasMore ? <button onClick={() => void load()} className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold hover:border-[#503A61]">{error ? 'Yüklenemedi, tekrar dene' : 'Daha fazla ürün göster'}</button> : null}
     </div>
   </section>;
 }

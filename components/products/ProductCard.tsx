@@ -113,7 +113,7 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
       className={[
         "store-product-card group w-full text-left flex flex-col",
         "min-w-0",
-                isOpen ? "ring-2 ring-[#6D28D9]/20 rounded-xl" : "",
+                isOpen ? "ring-2 ring-[#503A61]/20 rounded-xl" : "",
       ].join(" ")}
     >
       <div className="store-product-stage relative aspect-square w-full overflow-hidden" style={frame?{background:frame.bg}:undefined}>
@@ -131,25 +131,25 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
 
       <div className="px-2.5 py-2.5 sm:px-3 flex flex-col flex-grow justify-between">
         <div>
-          <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#171526] break-words">
+          <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#242322] break-words">
             {product.title}
           </div>
-          {tag && <p className="mt-1 text-[11px] font-medium leading-snug text-[#596273]">{tag}</p>}
+          {tag && <p className="mt-1 text-[11px] font-medium leading-snug text-[#625D58]">{tag}</p>}
         </div>
 
         <div>
           {SHOW_PRICES ? (
             <div className="mt-2 flex items-end justify-between gap-3">
               <div className="text-[13px] font-semibold text-slate-900">{priceText}</div>
-              <div className="text-xs text-[#596273]">
+              <div className="text-xs text-[#625D58]">
                 {/* 🛠️ DÜZELTME: Değişken minQtyValue olarak güncellendi */}
-                Min. sipariş: <span className="font-semibold text-[#171526]">{minQtyValue}</span>
+                Min. sipariş: <span className="font-semibold text-[#242322]">{minQtyValue}</span>
               </div>
             </div>
           ) : (
             <div className="mt-1 flex flex-col gap-1">
-              <div className="text-xs text-[#596273]">
-                Min. sipariş: <span className="font-semibold text-[#171526]">{minQtyValue}</span>
+              <div className="text-xs text-[#625D58]">
+                Min. sipariş: <span className="font-semibold text-[#242322]">{minQtyValue}</span>
               </div>
             </div>
           )}

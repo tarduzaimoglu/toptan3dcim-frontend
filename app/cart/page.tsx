@@ -397,9 +397,9 @@ export default function CartPage() {
           </div>
           <div className="mt-6 space-y-3">
             {paymentsEnabled && (
-              <button onClick={handleCardPayment} className="h-12 w-full rounded-xl bg-[#7C3AED] text-white font-semibold hover:bg-[#6D28D9] transition-colors duration-300">Kart ile Öde</button>
+              <button onClick={handleCardPayment} className="h-12 w-full rounded-xl bg-[#503A61] text-white font-semibold hover:bg-[#503A61] transition-colors duration-300">Kart ile Öde</button>
             )}
-            <button onClick={handleWhatsAppOrder} className="h-12 w-full rounded-xl bg-[#7C3AED] text-white font-semibold hover:bg-[#6D28D9] transition-colors duration-300">WhatsApp ile Sipariş</button>
+            <button onClick={handleWhatsAppOrder} className="h-12 w-full rounded-xl bg-[#503A61] text-white font-semibold hover:bg-[#503A61] transition-colors duration-300">WhatsApp ile Sipariş</button>
           </div>
           <div className="mt-4 text-[12px] text-slate-600">Not: Adet değişiklikleri kısıtlamalara göre uygulanır.</div>
         </div>

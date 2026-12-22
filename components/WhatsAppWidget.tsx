@@ -10,13 +10,13 @@ export default function WhatsAppWidget() {
       {/* Konuşma Penceresi */}
       {isOpen && (
         <div className="mb-4 w-72 overflow-hidden rounded-2xl bg-white shadow-2xl border border-slate-100 transition-all animate-in fade-in slide-in-from-bottom-4">
-          <div className="bg-[#7F22FE] p-4 text-white">
+          <div className="bg-[#503A61] p-4 text-white">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center">
                   <span className="text-xl">🏭</span>
                 </div>
-                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#7F22FE] bg-green-500"></span>
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#503A61] bg-green-500"></span>
               </div>
               <div>
                 <p className="text-sm font-bold">Toptan3Dcim Destek</p>

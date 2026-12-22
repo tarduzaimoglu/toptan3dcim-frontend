@@ -15,5 +15,5 @@ export default function AccountAccess() {
     return () => { active = false; window.removeEventListener('customer-session-changed', update); };
   }, []);
   if (state === 'hidden') return null;
-  return <Link href={state === 'member' ? '/hesap' : '/hesap/giris'} className="inline-flex min-h-11 items-center rounded-xl border border-purple-200 px-3 text-xs font-bold text-[#7C3AED] sm:text-sm">{state === 'member' ? 'Hesabım' : 'Giriş yap'}</Link>;
+  return <Link href={state === 'member' ? '/hesap' : '/hesap/giris'} className="inline-flex min-h-11 items-center rounded-lg border border-[#DFDAD1] px-3 text-xs font-bold text-[#503A61] sm:text-sm">{state === 'member' ? 'Hesabım' : 'Giriş yap'}</Link>;
 }

@@ -9,6 +9,7 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  icons:{icon:"/brand/toptan-mark.svg"},
   title: "TOPTAN3DCİM | 3D Baskı ve Çözümleri",
   description: "KesioLabs güvencesiyle kaliteli ve hızlı toptan 3D baskı hizmetleri",
 };
@@ -25,7 +26,7 @@ export default function RootLayout({
         <CartProvider>
           <div className="flex flex-col min-h-screen">
             {/* Navigasyon menüsü her sayfada en üstte */}
-            {preview&&<p role="status" className="bg-[#6D28D9] px-3 py-1.5 text-center text-xs font-semibold text-white">ÖNİZLEME · Gerçek hesap, ödeme ve form işlemleri kapalıdır.</p>}
+            {preview&&<p role="status" className="bg-[#503A61] px-3 py-1.5 text-center text-xs font-semibold text-white">ÖNİZLEME · Gerçek hesap, ödeme ve form işlemleri kapalıdır.</p>}
             <Header />
             
             {/* İçerik az olsa bile footer'ın en altta kalmasını sağlayan yapı */}

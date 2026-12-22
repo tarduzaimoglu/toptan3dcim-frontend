@@ -52,37 +52,37 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   return <>
     <div className="mt-5 grid items-start gap-6 lg:grid-cols-[1.12fr_1fr] lg:gap-12 xl:gap-16">
       <section aria-label="Ürün görselleri" className="min-w-0">
-        <button ref={zoomButton} onClick={() => setZoom(true)} aria-label="Ürün görselini büyüt" disabled={!active} className="relative block aspect-square w-full overflow-hidden rounded-xl border border-[#E5E1EA] bg-white cursor-zoom-in">
+        <button ref={zoomButton} onClick={() => setZoom(true)} aria-label="Ürün görselini büyüt" disabled={!active} className="relative block aspect-square w-full overflow-hidden rounded-xl border border-[#DFDAD1] bg-white cursor-zoom-in">
           <ProductImage src={active ? sources.get(active)?.display || active : undefined} alt={product.title} priority sizes="(max-width: 1024px) 100vw, 50vw" />
           {active && <span className="absolute bottom-4 right-4 rounded-full bg-white/90 px-3 py-1 text-xs text-slate-600 shadow-sm">Büyüt ↗</span>}
         </button>
-        {images.length > 1 && <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2">{images.map((src, i) => <button key={src} aria-label={`${i + 1}. görsel`} aria-pressed={active === src} onClick={() => { setActive(src); const i = product.variants?.findIndex(v => v.VariantImage?.url === src) ?? -1; if (i >= 0) { setVariantIndex(i); setAdded(false); } }} className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border ${active === src ? 'border-[#6D28D9] ring-1 ring-[#6D28D9]' : 'border-slate-200'}`}>
+        {images.length > 1 && <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2">{images.map((src, i) => <button key={src} aria-label={`${i + 1}. görsel`} aria-pressed={active === src} onClick={() => { setActive(src); const i = product.variants?.findIndex(v => v.VariantImage?.url === src) ?? -1; if (i >= 0) { setVariantIndex(i); setAdded(false); } }} className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border ${active === src ? 'border-[#503A61] ring-1 ring-[#503A61]' : 'border-slate-200'}`}>
           <ProductImage src={sources.get(src)?.thumb || src} alt={`${product.title}, görsel ${i + 1}`} sizes="80px" />
         </button>)}</div>}
       </section>
       <section className="min-w-0 bg-white lg:pt-2">
-        {product.categoryTitle&&<p className="mb-2 text-sm font-medium text-[#6D28D9]">{product.categoryTitle}</p>}
-        <h1 className="mb-4 text-2xl font-semibold leading-tight tracking-[-.04em] text-[#171526] sm:text-3xl xl:text-4xl">{product.title}</h1>
-        {SHOW_PRICES && unitPrice !== undefined ? <div><p className="text-3xl font-bold text-[#6D28D9]">{money(unitPrice)} <span className="text-sm font-normal text-slate-500">/ adet</span></p><p className="mt-1 text-xs text-slate-500">KDV dahil</p></div> : null}
-        {intro&&<p className="mt-2 max-w-xl text-sm leading-7 text-[#596273]">{intro}</p>}
+        {product.categoryTitle&&<p className="mb-2 text-sm font-medium text-[#503A61]">{product.categoryTitle}</p>}
+        <h1 className="mb-4 text-2xl font-semibold leading-tight tracking-[-.04em] text-[#242322] sm:text-3xl xl:text-4xl">{product.title}</h1>
+        {SHOW_PRICES && unitPrice !== undefined ? <div><p className="text-3xl font-bold text-[#503A61]">{money(unitPrice)} <span className="text-sm font-normal text-slate-500">/ adet</span></p><p className="mt-1 text-xs text-slate-500">KDV dahil</p></div> : null}
+        {intro&&<p className="mt-2 max-w-xl text-sm leading-7 text-[#625D58]">{intro}</p>}
         <p className="mt-4 text-sm text-slate-600">Minimum sipariş: <strong>{minQty}</strong></p>
         {!!product.variants?.length && <fieldset className="mt-7"><legend className="mb-3 text-sm font-semibold">Renk: {variant?.ColorName}</legend><div className="flex flex-wrap gap-2">{product.variants.map((v, i) => <button key={`${v.ColorName}-${i}`} type="button" aria-pressed={i === variantIndex} onClick={() => {
           setVariantIndex(i); setActive(v.VariantImage?.url || images[0]); setAdded(false);
-        }} className={`flex items-center gap-2 rounded-full border px-3 py-2 text-sm ${i === variantIndex ? 'border-[#6D28D9] ring-1 ring-[#6D28D9]' : 'border-slate-200'}`}><span className="h-5 w-5 rounded-full border border-slate-200" style={{ backgroundColor: v.ColorCode }} />{v.ColorName}</button>)}</div></fieldset>}
+        }} className={`flex items-center gap-2 rounded-full border px-3 py-2 text-sm ${i === variantIndex ? 'border-[#503A61] ring-1 ring-[#503A61]' : 'border-slate-200'}`}><span className="h-5 w-5 rounded-full border border-slate-200" style={{ backgroundColor: v.ColorCode }} />{v.ColorName}</button>)}</div></fieldset>}
         <div className="mt-7"><label htmlFor="product-quantity" className="mb-2 block text-sm font-semibold">Sipariş miktarı</label><div className="flex items-center gap-3">
           <button aria-label="Miktarı azalt" onClick={() => { setQtyText(String(Math.max(minQty, quantity - 1))); setAdded(false); }} className="h-11 w-11 rounded-xl border border-slate-200">−</button>
           <input id="product-quantity" type="number" inputMode="numeric" min={minQty} max={CART_MAX_QTY} step={1} value={qtyText} onChange={e => { setQtyText(e.target.value); setAdded(false); }} onBlur={() => setQtyText(String(quantity))} className="h-11 w-24 rounded-xl border border-slate-200 text-center" />
           <button aria-label="Miktarı artır" onClick={() => { setQtyText(String(Math.min(CART_MAX_QTY, quantity + 1))); setAdded(false); }} className="h-11 w-11 rounded-xl border border-slate-200">+</button>
         </div></div>
         {SHOW_PRICES && priced && <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm"><p className="font-semibold">Kademeli birim fiyatlar</p><div className="mt-2 grid grid-cols-2 gap-2">{[500, 1000, 1500, 2000].filter(q => q >= minQty).map(q => <p key={q}>{q} adet: {money(effectiveUnitPriceTRY(base, q))}</p>)}</div><p className="mt-4 font-semibold">Ürün toplamı: {money(unitPrice! * quantity)}</p></div>}
-        <a href={`https://wa.me/905465868005?text=${encodeURIComponent(`Merhaba, "${product.title}" hakkında bilgi almak istiyorum. Sipariş miktarı: ${quantity}${variant?.ColorName?" · Renk: "+variant.ColorName:""}`)}`} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-center rounded-lg bg-[#6D28D9] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#5B21B6]">WhatsApp ile teklif iste</a>
-        <button onClick={add} disabled={preview||!priced||!hydrated} className="mt-3 min-h-12 w-full rounded-lg border border-[#E5E1EA] px-5 py-3 font-semibold text-[#171526] transition hover:bg-[#EDE9FE] disabled:cursor-not-allowed disabled:opacity-50">Sepete ekle</button>
-        {preview?<p className="mt-2 text-sm text-[#596273]">Önizlemede sepet işlemleri kapalıdır.</p>:<p role="status" className="mt-2 text-sm text-slate-600">{warnings.length ? warnings.join(' ') : added ? 'Sepetiniz güncellendi.' : ''}</p>}
+        <a href={`https://wa.me/905465868005?text=${encodeURIComponent(`Merhaba, "${product.title}" hakkında bilgi almak istiyorum. Sipariş miktarı: ${quantity}${variant?.ColorName?" · Renk: "+variant.ColorName:""}`)}`} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-center rounded-lg bg-[#503A61] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#3F2D4D]">WhatsApp ile teklif iste</a>
+        <button onClick={add} disabled={preview||!priced||!hydrated} className="mt-3 min-h-12 w-full rounded-lg border border-[#DFDAD1] px-5 py-3 font-semibold text-[#242322] transition hover:bg-[#E9E2ED] disabled:cursor-not-allowed disabled:opacity-50">Sepete ekle</button>
+        {preview?<p className="mt-2 text-sm text-[#625D58]">Önizlemede sepet işlemleri kapalıdır.</p>:<p role="status" className="mt-2 text-sm text-slate-600">{warnings.length ? warnings.join(' ') : added ? 'Sepetiniz güncellendi.' : ''}</p>}
       </section>
     </div>
-    <div className="mt-10 grid gap-8 border-t border-[#E5E1EA] pt-8 lg:grid-cols-[1.12fr_1fr]">
+    <div className="mt-10 grid gap-8 border-t border-[#DFDAD1] pt-8 lg:grid-cols-[1.12fr_1fr]">
       {!!remainingDescription.length && <section><h2 className="mb-4 text-lg font-bold">Ürün açıklaması</h2><div className="space-y-3 text-sm leading-7 text-slate-600">{remainingDescription.map((p, i) => <p key={i}>{p}</p>)}</div></section>}
-      {!!(product.specs?.length||product.bullets?.length) && <section><h2 className="mb-4 text-lg font-bold">Teknik bilgiler</h2><ul className="divide-y divide-[#E5E1EA] text-sm text-slate-600">{[...new Set([...(product.specs||[]),...(product.bullets||[])])].map((s, i) => <li className="py-2" key={i}>{s}</li>)}</ul></section>}
+      {!!(product.specs?.length||product.bullets?.length) && <section><h2 className="mb-4 text-lg font-bold">Teknik bilgiler</h2><ul className="divide-y divide-[#DFDAD1] text-sm text-slate-600">{[...new Set([...(product.specs||[]),...(product.bullets||[])])].map((s, i) => <li className="py-2" key={i}>{s}</li>)}</ul></section>}
     </div>
     <dialog ref={dialog} onCancel={() => setZoom(false)} onClick={e => { if (e.target === e.currentTarget) setZoom(false); }} className="fixed inset-0 m-auto h-[90vh] w-[95vw] max-w-6xl rounded-2xl bg-white p-5 backdrop:bg-slate-950/80">
       <button autoFocus onClick={() => setZoom(false)} className="absolute right-4 top-3 z-10 rounded-full bg-white px-4 py-2 shadow" aria-label="Büyütülmüş görseli kapat">Kapat ×</button>

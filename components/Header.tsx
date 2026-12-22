@@ -1,211 +1,84 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation"; 
-import { useCart } from "@/components/cart/CartContext";
-import { SHOW_PRICES } from "@/lib/config";
+import Image from "next/image";
+import {useEffect,useRef,useState} from "react";
+import {usePathname} from "next/navigation";
+import {ShoppingBag,ArrowUpRight,X} from "lucide-react";
+import {useCart} from "@/components/cart/CartContext";
+import {SHOW_PRICES} from "@/lib/config";
 import AccountAccess from "@/components/account/AccountAccess";
 
-const navItems = [
-  { label: "Ürün Kataloğu", href: "/" },
-  { label: "3D Baskı Fiyat Hesapla", href: "/teklif-al" },
-  { label: "Firmanıza Özel Ürünler", href: "/custom-products" },
-  { label: "İletişim", href: "/contact" },
+const navItems=[
+ {label:"Ürün Kataloğu",href:"/"},
+ {label:"3D Baskı Fiyat Hesapla",href:"/teklif-al"},
+ {label:"Firmanıza Özel Ürünler",href:"/custom-products"},
+ {label:"İletişim",href:"/contact"},
 ];
-
-// Kartlı ödeme kapalıyken taksit mesajı gösterilmez. Var olan kargo duyurusu
-// yalnızca genel fiyat görünürlüğü açık olduğunda gösterilmeye devam eder.
-const PROMOS = SHOW_PRICES ? ["🚀 1500₺ Üzeri Kargo Ücretsiz"] : [];
-
-const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
-
-function ShoppingCartIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-    </svg>
-  );
+const activeLink=(pathname:string,href:string)=>pathname===href||(href==="/"&&(pathname==="/products"||pathname.startsWith("/urunler/")));
+function Brand({className=""}:{className?:string}){
+ return <Image src="/brand/toptan-logo.svg" alt="Toptan3Dcim" width={232} height={48} priority className={className}/>;
 }
+export default function Header(){
+ const pathname=usePathname();
+ const {items}=useCart();
+ const cartCount=items.reduce((sum,item)=>sum+item.qty,0);
+ const [scrolled,setScrolled]=useState(false);
+ const [open,setOpen]=useState(false);
+ const [closing,setClosing]=useState(false);
+ const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null);
+ const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
 
-function AnimatedBurger({ open }: { open: boolean }) {
-  const commonLineClass = `absolute left-0 h-[2.5px] w-6 rounded-full bg-slate-700 transform-gpu transition-all duration-300 ${EASE}`;
+ useEffect(()=>{
+   let frame=0;
+   function scroll(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;setScrolled(old=>old?window.scrollY>20:window.scrollY>38);});}
+   scroll();window.addEventListener("scroll",scroll,{passive:true});
+   return()=>{window.removeEventListener("scroll",scroll);cancelAnimationFrame(frame)};
+ },[]);
+ function closeMenu(immediate=false){
+    if(!dialog.current?.open)return;
+    if(closeTimer.current)clearTimeout(closeTimer.current);
+    setClosing(true);
+    const finish=()=>{setOpen(false);setClosing(false);closeTimer.current=null};
+    if(immediate||window.matchMedia("(prefers-reduced-motion: reduce)").matches)finish();
+    else closeTimer.current=setTimeout(finish,280);
+ }
+ useEffect(()=>{
+   const d=dialog.current;if(!open||!d)return;
+   d.showModal();
+   const previous=document.body.style.overflow;document.body.style.overflow="hidden";
+   const media=window.matchMedia("(min-width:1024px)");
+   const onResize=()=>{if(media.matches){setOpen(false);setClosing(false)}};
+   media.addEventListener("change",onResize);
+   return()=>{if(closeTimer.current){clearTimeout(closeTimer.current);closeTimer.current=null}if(d.open)d.close();document.body.style.overflow=previous;media.removeEventListener("change",onResize);if(!media.matches)trigger.current?.focus({preventScroll:true});};
+ },[open]);
+ useEffect(()=>{if(dialog.current?.open){setOpen(false);setClosing(false)}},[pathname]);
 
-  return (
-    <span className="relative block h-6 w-6" aria-hidden="true">
-      <span className={[commonLineClass, "top-[6px]", open ? "translate-y-[6px] rotate-45" : "translate-y-0 rotate-0"].join(" ")} />
-      <span className={[commonLineClass, "top-[12px]", open ? "opacity-0 scale-x-50" : "opacity-100 scale-x-100"].join(" ")} />
-      <span className={[commonLineClass, "top-[18px]", open ? "-translate-y-[6px] -rotate-45" : "translate-y-0 rotate-0"].join(" ")} />
-    </span>
-  );
-}
-
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  
-
-  
-  const pathname = usePathname();
-  const router = useRouter();
-  const { items } = useCart();
-
-  const cartCount = useMemo(() => {
-    return items.reduce((total, item) => total + item.qty, 0);
-  }, [items]);
-
-  const displayCartCount = cartCount > 99 ? "99+" : cartCount;
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (pathname === href) return; 
-
-    if (href.startsWith("http")) return; // Farklı bir dış link senaryosu için koruma
-    
-    e.preventDefault(); 
-    setOpen(false); 
-    
-    router.push(href);
-  };
-
-
-  return (
-    <>
-      {PROMOS.length > 0 && <div className="relative flex overflow-hidden bg-slate-900 py-2.5 text-[11px] font-bold uppercase tracking-widest text-white/90 border-b border-white/10">
-        <div className="animate-marquee flex whitespace-nowrap">
-          {[...PROMOS, ...PROMOS, ...PROMOS].map((promo, index) => (
-            <span key={index} className="mx-12 flex items-center shrink-0">
-              {promo}
-              <span className="mx-12 text-slate-700">•</span>
-            </span>
-          ))}
-        </div>
-      </div>}
-
-      <header
-        className={`sticky top-0 z-50 w-full transition-all duration-500 ${
-          isScrolled
-            ? "bg-white/80 backdrop-blur-xl border-b border-[#E5E1EA] py-2 sm:py-3"
-            : "bg-white border-b border-[#E5E1EA] py-2.5 sm:py-4"
-        }`}
-      >
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8">
-          
-          <Link href="/" className="group flex items-center shrink min-w-0" onClick={(e) => handleNavClick(e, "/")}>
-            <div className="flex items-center gap-0.5 ">
-              <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-[#7C3AED]">TOPTAN</span>
-              <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-[#FF7A00]">3D</span>
-              <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-[#7C3AED]">CIM</span>
-            </div>
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href || (item.href === "/" && (pathname === "/products" || pathname.startsWith("/urunler/")));
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative whitespace-nowrap text-[13px] xl:text-[14px] font-semibold transition-colors ${
-                    isActive ? "text-[#6D28D9]" : "text-slate-600 hover:text-slate-900"
-                  } group`}
-                >
-                  {item.label}
-                  <span
-                    className={`absolute -bottom-1.5 left-0 h-[2.5px] bg-[#6D28D9] rounded-full transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            <AccountAccess />
-            <Link
-              href="/cart"
-              onClick={(e) => handleNavClick(e, "/cart")}
-              className="group relative flex items-center gap-1.5 sm:gap-2.5 rounded-lg bg-[#6D28D9] px-3 sm:px-5 py-2 sm:py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#5B21B6]"
-            >
-              <ShoppingCartIcon className="transition-transform group-hover:scale-110" />
-              <span className="hidden lg:inline">Sepetim</span>
-              
-              {cartCount > 0 && (
-                <span className="flex h-5 min-w-[20px] px-1.5 items-center justify-center rounded-full bg-white text-[11px] font-black text-[#7C3AED] animate-in zoom-in duration-300">
-                  {displayCartCount}
-                </span>
-              )}
-            </Link>
-
-            <button
-              type="button"
-              className="lg:hidden flex h-11 w-11 items-center justify-center rounded-lg bg-white border border-[#E5E1EA] text-slate-700 shrink-0"
-              aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <AnimatedBurger open={open} />
-            </button>
-          </div>
-        </div>
-
-        {open && (
-          <div className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl border-b border-slate-200 shadow-2xl lg:hidden animate-in fade-in slide-in-from-top-4 duration-300 max-h-[85vh] overflow-y-auto overscroll-contain">
-            <nav className="flex flex-col px-5 py-3 divide-y divide-[#E5E1EA]">
-              {navItems.map((item, idx) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="flex items-center justify-between py-4 px-2 text-[16px] font-semibold text-[#171526] hover:text-[#6D28D9] transition-colors"
-                  style={{ transitionDelay: `${idx * 50}ms` }}
-                >
-                  {item.label}
-                  <svg className="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" /></svg>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
-      </header>
-
-      <style jsx global>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-33.33%); }
-        }
-        .animate-marquee {
-          animation: marquee 40s linear infinite;
-        }
-        .animate-marquee:hover {
-          animation-play-state: paused;
-        }
-
-        /* LOGO BELİRME EFEKTİ */
-        @keyframes pop-in {
-          0% { transform: scale(0.6); opacity: 0; }
-          60% { transform: scale(1.08); opacity: 1; }
-          100% { transform: scale(1); opacity: 1; }
-        }
-        .animate-pop-in {
-          animation: pop-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* DALGALANMA / UZAYDA SÜZÜLME EFEKTİ */
-        @keyframes float-wave {
-          0%, 100% { transform: translateY(0px) scale(1); }
-          50% { transform: translateY(-12px) scale(1.02); }
-        }
-        .animate-float-wave {
-          animation: float-wave 1s ease-in-out infinite;
-        }
-      `}</style>
-    </>
-  );
+ return <>
+  {SHOW_PRICES&&<div className="bg-[#222129] py-2 text-center text-xs font-semibold text-white">1500₺ Üzeri Kargo Ücretsiz</div>}
+  <div className="store-header-rail" data-scrolled={scrolled}>
+    <header className="store-header" data-scrolled={scrolled}>
+      <div className="store-header-inner mx-auto flex h-full max-w-[1520px] items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
+       <Link href="/" className="min-w-0 shrink" aria-label="Toptan3Dcim ana sayfa"><Brand className="store-header-logo h-auto w-full max-w-[156px] sm:max-w-[186px]"/></Link>
+       <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Ana menü">
+        {navItems.map(item=><Link key={item.href} href={item.href} aria-current={activeLink(pathname,item.href)?"page":undefined} className={`store-nav-link relative whitespace-nowrap text-[13px] font-semibold xl:text-sm ${activeLink(pathname,item.href)?"store-nav-active":""}`}>{item.label}</Link>)}
+       </nav>
+       <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <AccountAccess />
+          <Link href="/cart" aria-label={cartCount?`Sepetim, ${cartCount} ürün`:"Sepetim"} className="store-cart flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-semibold sm:px-4"><ShoppingBag size={20} aria-hidden/><span className="hidden xl:inline">Sepetim</span>{cartCount>0&&<span className="rounded-full bg-white px-1.5 text-[11px] font-bold text-[#242322]">{cartCount>99?"99+":cartCount}</span>}</Link>
+          <button ref={trigger} type="button" className="store-menu-trigger flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border lg:hidden" aria-label={open?"Menüyü kapat":"Menüyü aç"} aria-expanded={open} aria-controls="store-mobile-menu" onClick={()=>{setClosing(false);setOpen(true)}}><span className="store-burger" data-open={open} aria-hidden><span/><span/></span></button>
+       </div>
+      </div>
+    </header>
+  </div>
+  <dialog id="store-mobile-menu" ref={dialog} aria-label="Ana menü" className="store-mobile-dialog lg:hidden" data-closing={closing} onCancel={e=>{e.preventDefault();closeMenu()}} onClick={e=>{if(e.target===e.currentTarget)closeMenu()}}>
+    <div className="store-mobile-sheet">
+     <div className="flex items-center justify-between gap-4 border-b border-[#DFDAD1] px-5 py-4"><Link href="/" onClick={()=>closeMenu(true)}><Brand className="h-auto w-[155px]"/></Link><button autoFocus type="button" aria-label="Menüyü kapat" onClick={()=>closeMenu()} className="store-menu-trigger grid h-11 w-11 place-items-center rounded-lg border"><X size={22} aria-hidden/></button></div>
+     <nav aria-label="Mobil ana menü" className="flex flex-col px-5 py-4">
+       {navItems.map(item=><Link key={item.href} href={item.href} aria-current={activeLink(pathname,item.href)?"page":undefined} onClick={()=>closeMenu(true)} className={`flex min-h-14 items-center justify-between gap-4 border-b border-[#DFDAD1] py-3 text-base font-semibold ${activeLink(pathname,item.href)?"text-[#503A61]":"text-[#242322]"}`}>{item.label}<ArrowUpRight size={18} aria-hidden/></Link>)}
+     </nav>
+     <div className="mt-auto px-5 pb-8"><Link href="/cart" onClick={()=>closeMenu(true)} className="store-cart flex min-h-12 items-center justify-center gap-2 rounded-lg font-semibold"><ShoppingBag size={20} aria-hidden/> Sepetim{cartCount>0?` (${cartCount})`:""}</Link></div>
+    </div>
+  </dialog>
+ </>
 }

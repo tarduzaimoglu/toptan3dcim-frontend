@@ -4,7 +4,7 @@ export default function DeliveryReturnsPage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Üst Başlık Bölümü */}
-      <div className="bg-[#7F22FE] py-16 px-6">
+      <div className="bg-[#503A61] py-16 px-6">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-bold text-white mb-4">Teslimat & İade</h1>
           <p className="text-purple-100 text-lg">
@@ -22,7 +22,7 @@ export default function DeliveryReturnsPage() {
           </p>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">Teslimat Süreci</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">Teslimat Süreci</h2>
             <p>
               Toptan3Dcim üzerinden verilen siparişler, onay sonrasında üretim planlamasına alınır. Üretim süresi; ürünün niteliğine, adet bilgisine (toptan hacmine) ve teknik gereksinimlere bağlı olarak değişiklik gösterir. Tahmini teslim tarihi, sipariş onayı aşamasında tarafınıza bildirilir.
             </p>
@@ -37,14 +37,14 @@ export default function DeliveryReturnsPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">Teslimat Kontrolü</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">Teslimat Kontrolü</h2>
             <p>
               Ürün teslimi sırasında alıcının paketi kontrol etmesi önemle tavsiye edilir. Taşıma sırasında oluşabilecek hasarlar, teslim anında tespit edilerek <strong>kargo firmasıyla birlikte tutanak altına alınmalıdır.</strong> Tutanak altına alınmayan taşıma hasarları için sonradan yapılacak talepler değerlendirme kapsamı dışındadır.
             </p>
           </section>
 
           <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">İade Koşulları (Cayma Hakkı İstisnası)</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">İade Koşulları (Cayma Hakkı İstisnası)</h2>
             <p>
               Toptan3Dcim tarafından üretilen ürünler; kuruma veya projeye özel, siparişe bağlı "Özel Üretim" kapsamında olduğundan dolayı <strong>cayma hakkı kapsamında değildir.</strong> Üretim hatası bulunmadığı sürece iade veya ücret iadesi mümkün değildir.
             </p>
@@ -57,7 +57,7 @@ export default function DeliveryReturnsPage() {
           </div>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">Üretim Hatası Durumu</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">Üretim Hatası Durumu</h2>
             <p>
               Yalnızca teknik olarak tespit edilebilir üretim kusurları (ölçü hataları, yapısal kusurlar) olması durumunda, teslimat tarihinden itibaren makul süre içerisinde yazılı bildirim yapılması şartıyla inceleme başlatılır.
             </p>
@@ -65,7 +65,7 @@ export default function DeliveryReturnsPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">Yetkisiz Müdahale</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">Yetkisiz Müdahale</h2>
             <p>
               Teslimat sonrasında ürüne yapılan fiziksel müdahaleler, yanlış kullanım veya yetkisiz tamir girişimleri ürünü garanti ve iade kapsamı dışında bırakır.
             </p>

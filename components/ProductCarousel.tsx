@@ -11,7 +11,7 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 
-const SITE_MORU = "#7C3AED"; 
+const SITE_MORU = "#503A61";
 
 function resolveThumbSrc(product: any) {
   const target = product.attributes || product;

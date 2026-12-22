@@ -30,13 +30,13 @@ export default function CatalogPagination({
     "h-11 min-w-11 px-3 rounded-md text-sm transition-colors select-none";
 
   const inactive =
-    "text-neutral-500 hover:text-[#6D28D9] hover:bg-[#EDE9FE]";
+    "text-neutral-500 hover:text-[#503A61] hover:bg-[#E9E2ED]";
 
   const active =
-    "font-semibold text-[#6D28D9] bg-[#EDE9FE]";
+    "font-semibold text-[#503A61] bg-[#E9E2ED]";
 
   const arrow =
-    "text-neutral-500 hover:text-[#6D28D9] disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-neutral-500";
+    "text-neutral-500 hover:text-[#503A61] disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-neutral-500";
 
   return (
     <div

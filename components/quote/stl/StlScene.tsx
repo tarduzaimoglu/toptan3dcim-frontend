@@ -72,7 +72,7 @@ export default function StlScene({ fileUrl, colorHex, onMetrics, onError }: Prop
         <planeGeometry args={[256, 256]} />
         <meshStandardMaterial color="#f1f5f9" roughness={0.95} />
       </mesh>
-      <gridHelper args={[256, 16, "#7C3AED", "#cbd5e1"]} position={[0, 0.05, 0]} />
+      <gridHelper args={[256, 16, "#503A61", "#cbd5e1"]} position={[0, 0.05, 0]} />
       <Suspense fallback={null}><Model url={fileUrl} colorHex={colorHex} yOffset={yOffset} /></Suspense>
       <OrbitControls target={[0, targetY, 0]} enablePan={false} enableDamping rotateSpeed={0.3} minDistance={120} maxDistance={1400} />
     </Canvas>

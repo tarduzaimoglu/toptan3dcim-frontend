@@ -87,7 +87,7 @@ function FilterContent({
             }
           }}
           placeholder="Ürünlerde ara... (Enter'a bas)"
-          className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#FF5733]/20 focus:border-[#FF5733] transition-all"
+          className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#503A61]/20 focus:border-[#503A61] transition-all"
         />
 
         {showSuggestions && suggestions.length > 0 && (
@@ -104,7 +104,7 @@ function FilterContent({
                 }}
                 className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 flex items-center justify-between group transition-colors"
               >
-                <span className="font-medium group-hover:text-[#FF5733] transition-colors">{p.title}</span>
+                <span className="font-medium group-hover:text-[#503A61] transition-colors">{p.title}</span>
                 <span className="text-xs text-gray-400">Kataloğa git →</span>
               </button>
             ))}
@@ -121,7 +121,7 @@ function FilterContent({
         <select
           value={sortOption}
           onChange={(e) => onSortChange(e.target.value)}
-          className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-sm outline-none cursor-pointer focus:ring-2 focus:ring-[#FF5733]/20 focus:border-[#FF5733]"
+          className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-sm outline-none cursor-pointer focus:ring-2 focus:ring-[#503A61]/20 focus:border-[#503A61]"
         >
           <option value="newest">En Yeniler</option>
           {SHOW_PRICES && (
@@ -151,10 +151,10 @@ function FilterContent({
                 type="button"
                 onClick={() => onCategoryToggle(cat.key)}
                 className={`w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-center space-x-3 
-                  ${isSelected ? 'bg-[#FF5733]/10 text-[#FF5733] font-medium' : 'text-gray-600 hover:bg-gray-50'}`}
+                  ${isSelected ? 'bg-[#503A61]/10 text-[#503A61] font-medium' : 'text-gray-600 hover:bg-gray-50'}`}
               >
                 <div className={`w-4 h-4 rounded-md border flex items-center justify-center transition-colors
-                  ${isSelected ? 'border-[#FF5733] bg-[#FF5733]' : 'border-gray-300'}`}>
+                  ${isSelected ? 'border-[#503A61] bg-[#503A61]' : 'border-gray-300'}`}>
                   {isSelected && <Check size={12} color="white" />}
                 </div>
                 <span className="text-sm">{cat.label}</span>
@@ -180,7 +180,7 @@ function FilterContent({
                 type="button"
                 onClick={() => onColorToggle(color.id)}
                 className={`relative w-8 h-8 rounded-full shadow-sm transition-transform focus:outline-none flex items-center justify-center
-                  ${isSelected ? 'ring-2 ring-offset-2 ring-[#FF5733] scale-110' : 'border border-gray-200 hover:scale-110'}`}
+                  ${isSelected ? 'ring-2 ring-offset-2 ring-[#503A61] scale-110' : 'border border-gray-200 hover:scale-110'}`}
                 style={{ backgroundColor: color.hex }}
                 title={color.label}
               >
@@ -242,7 +242,7 @@ export default function ProductFilter({
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-gray-900">Filtreler</h2>
           {activeFilterCount > 0 && (
-             <button onClick={onClearAll} className="text-sm text-[#FF5733] hover:underline font-medium">Temizle</button>
+             <button onClick={onClearAll} className="text-sm text-[#503A61] hover:underline font-medium">Temizle</button>
           )}
         </div>
         <FilterContent 
@@ -294,7 +294,7 @@ export default function ProductFilter({
             className="flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold text-gray-700"
           >
             <Filter size={16} />
-            <span>Filtrele {activeFilterCount > 0 && <span className="w-2 h-2 rounded-full bg-[#FF5733] ml-1"></span>}</span>
+            <span>Filtrele {activeFilterCount > 0 && <span className="w-2 h-2 rounded-full bg-[#503A61] ml-1"></span>}</span>
           </button>
         </div>
       </div>
@@ -331,7 +331,7 @@ export default function ProductFilter({
         </div>
         <div className="p-4 border-t border-gray-100 bg-white grid grid-cols-2 gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
            <button onClick={onClearAll} className="py-3.5 font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">Temizle</button>
-           <button onClick={() => setIsMobileOpen(false)} className="py-3.5 font-semibold text-white bg-[#FF5733] hover:bg-[#e64a2e] rounded-xl shadow-lg shadow-[#FF5733]/30 transition-colors">Uygula</button>
+           <button onClick={() => setIsMobileOpen(false)} className="py-3.5 font-semibold text-white bg-[#503A61] hover:bg-[#e64a2e] rounded-xl shadow-lg shadow-[#503A61]/30 transition-colors">Uygula</button>
         </div>
       </div>
     </>

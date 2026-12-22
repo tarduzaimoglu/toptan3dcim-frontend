@@ -11,7 +11,7 @@ export default function DistanceSellingPage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Üst Başlık Bölümü */}
-      <div className="bg-[#7F22FE] py-16 px-6">
+      <div className="bg-[#503A61] py-16 px-6">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-bold text-white mb-4">Mesafeli Satış Sözleşmesi</h1>
           <p className="text-purple-100 text-lg">
@@ -29,7 +29,7 @@ export default function DistanceSellingPage() {
           </p>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">1. Taraflar</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">1. Taraflar</h2>
             <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100 mb-6">
               <p className="font-semibold mb-2">SATICI</p>
               <ul className="list-disc pl-6 space-y-2">
@@ -49,7 +49,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">2. Sözleşmenin Konusu</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">2. Sözleşmenin Konusu</h2>
             <p>
               İşbu Sözleşme&apos;nin konusu; Alıcı&apos;nın Satıcı&apos;ya ait Site üzerinden elektronik ortamda siparişini verdiği, niteliği, satış fiyatı, ödeme şekli ve teslimata ilişkin bilgileri sipariş formunda/onay ekranında belirtilen ürünün satışı ve teslimi ile ilgili olarak Kanun ve Yönetmelik hükümleri uyarınca tarafların hak ve yükümlülüklerinin belirlenmesidir.
             </p>
@@ -59,7 +59,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">3. Ürün ve Ödeme Bilgileri</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">3. Ürün ve Ödeme Bilgileri</h2>
             <p>
               3.1. Sözleşme konusu ürünün türü, adedi, modeli/rengi, satış bedeli (KDV dahil), teslimat bilgileri ve varsa kargo ücreti, sipariş onay ekranında ve Alıcı&apos;ya iletilen sipariş özetinde/faturada belirtildiği gibidir; bu bilgiler işbu Sözleşme&apos;nin ayrılmaz parçasıdır.
             </p>
@@ -75,7 +75,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">4. Teslimat</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">4. Teslimat</h2>
             <p>
               4.1. Ürün, Alıcı&apos;nın sipariş sırasında bildirdiği adrese, siparişte belirtilen teslimat süresi içinde, anlaşmalı kargo/lojistik firmaları aracılığıyla teslim edilir. Teslimat süresi, ürünün toptan/özel üretime konu olması halinde üretim süresine bağlı olarak değişebilir ve bu husus sipariş onayı aşamasında Alıcı&apos;ya ayrıca bildirilir.
             </p>
@@ -87,7 +87,7 @@ export default function DistanceSellingPage() {
             </p>
             <p>
               4.4. Detaylı teslimat esasları için ayrıca{' '}
-              <Link href="/delivery-returns" className="text-[#7F22FE] font-semibold hover:underline">
+              <Link href="/delivery-returns" className="text-[#503A61] font-semibold hover:underline">
                 Teslimat &amp; İade Koşulları
               </Link>{' '}
               sayfası geçerlidir.
@@ -98,7 +98,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">5. Cayma Hakkı</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">5. Cayma Hakkı</h2>
             <p>
               5.1. Alıcı; hiçbir gerekçe göstermeksizin ve cezai şart ödemeksizin, ürünün kendisine veya gösterdiği üçüncü kişiye teslim edildiği tarihten itibaren <strong>on dört (14) gün</strong> içinde sözleşmeden cayma hakkına sahiptir.
             </p>
@@ -114,7 +114,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">6. Cayma Hakkının İstisnaları</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">6. Cayma Hakkının İstisnaları</h2>
             <p>Mesafeli Sözleşmeler Yönetmeliği&apos;nin 15. maddesi uyarınca, aşağıdaki hallerde Alıcı cayma hakkını kullanamaz:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Fiyatı finansal piyasalardaki dalgalanmalara bağlı olarak değişen ve Satıcı&apos;nın kontrolünde olmayan mal veya hizmetlere ilişkin sözleşmeler,</li>
@@ -130,7 +130,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">7. İade Prosedürü</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">7. İade Prosedürü</h2>
             <p>
               7.1. Cayma hakkı kapsamında iade edilecek ürünler; kutusu, ambalajı, varsa standart aksesuarları ile birlikte eksiksiz ve hasarsız olarak, faturası eklenmek suretiyle Satıcı&apos;nın bildireceği adrese gönderilir.
             </p>
@@ -146,7 +146,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">8. Temerrüt Hükümleri</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">8. Temerrüt Hükümleri</h2>
             <p>
               8.1. Alıcı&apos;nın temerrüde düşmesi: Alıcı&apos;nın kredi kartı ile yaptığı işlemlerde temerrüde düşmesi halinde, kart sahibi banka ile arasındaki kredi kartı sözleşmesi çerçevesinde faiz ödeyeceğini ve bankaya karşı sorumlu olacağını kabul eder; bu durum Satıcı&apos;nın herhangi bir sorumluluğunu doğurmaz.
             </p>
@@ -159,7 +159,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <section>
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">9. Uyuşmazlık Çözümü</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">9. Uyuşmazlık Çözümü</h2>
             <p>
               9.1. İşbu Sözleşme&apos;nin uygulanmasından doğabilecek uyuşmazlıklarda, Ticaret Bakanlığı&apos;nca her yıl ilan edilen parasal sınırlar dahilinde Alıcı&apos;nın yerleşim yerindeki veya işlemin yapıldığı yerdeki <strong>Tüketici Hakem Heyetleri</strong>, bu sınırları aşan uyuşmazlıklarda ise <strong>Tüketici Mahkemeleri</strong> yetkilidir.
             </p>
@@ -172,7 +172,7 @@ export default function DistanceSellingPage() {
           </section>
 
           <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
-            <h2 className="text-[#7F22FE] text-2xl font-bold mb-4">10. Yürürlük</h2>
+            <h2 className="text-[#503A61] text-2xl font-bold mb-4">10. Yürürlük</h2>
             <p>
               Alıcı, Site üzerinden verdiği siparişi onaylamakla; sipariş konusu ürünün temel özellikleri, satış fiyatı, ödeme şekli, teslimat koşulları ile cayma hakkı ve istisnalarına ilişkin ön bilgilendirmeyi eksiksiz okuduğunu, anladığını ve işbu Mesafeli Satış Sözleşmesi hükümlerini elektronik ortamda kabul ettiğini beyan eder. Sözleşme, sipariş onayının Satıcı sistemine ulaştığı anda yürürlüğe girer.
             </p>

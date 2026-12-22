@@ -62,14 +62,14 @@ export default function ContactPage() {
                   type="text" 
                   required 
                   placeholder="Adınız Soyadınız" 
-                  className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#7C3AED] outline-none transition-all" 
+                  className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
                 />
                 <input 
                   name="email" 
                   type="email" 
                   required 
                   placeholder="E-posta Adresiniz" 
-                  className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#7C3AED] outline-none transition-all" 
+                  className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
                 />
               </div>
               <input 
@@ -77,14 +77,14 @@ export default function ContactPage() {
                 type="text" 
                 required 
                 placeholder="Konu" 
-                className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#7C3AED] outline-none transition-all" 
+                className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
               />
               <textarea 
                 name="message" 
                 required 
                 placeholder="Projenizden kısaca bahsedin..." 
                 rows={4} 
-                className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#7C3AED] outline-none transition-all resize-y" 
+                className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all resize-y"
               />
               
               {/* Bildirim Mesajları (Başarılı / Hatalı) */}
@@ -104,7 +104,7 @@ export default function ContactPage() {
               <button 
                 type="submit"
                 disabled={loading} 
-                className="w-full md:w-auto px-8 py-4 bg-[#7C3AED] text-white font-bold rounded-xl hover:bg-[#6b1add] transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full md:w-auto px-8 py-4 bg-[#503A61] text-white font-bold rounded-xl hover:bg-[#3F2D4D] transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {loading ? "Gönderiliyor..." : (
                   <>Mesajı Gönder <Send size={18} /></>
@@ -115,7 +115,7 @@ export default function ContactPage() {
 
           {/* 2. İletişim Bilgileri & Harita */}
           <div className="space-y-6">
-            <div className="bg-[#7C3AED] text-white p-8 rounded-3xl shadow-xl shadow-[#7C3AED]/20">
+            <div className="bg-[#503A61] text-white p-8 rounded-3xl shadow-xl shadow-[#503A61]/20">
               <div className="space-y-8">
                 <div className="flex items-start gap-4">
                   <MapPin className="shrink-0 mt-1" />
@@ -144,7 +144,7 @@ export default function ContactPage() {
                   href="https://wa.me/905465868005" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#7C3AED] font-bold rounded-xl hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#503A61] font-bold rounded-xl hover:bg-slate-100 transition-colors"
                 >
                   <MessageCircle size={18} /> WhatsApp'tan Yazın
                 </a>
