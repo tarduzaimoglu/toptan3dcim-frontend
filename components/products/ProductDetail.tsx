@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { Product } from '@/lib/products/types';
 import { useCart, CART_MAX_QTY } from '@/components/cart/CartContext';
-import { SHOW_PRICES, PRICE_HIDDEN_TEXT } from '@/lib/config';
+import { SHOW_PRICES } from '@/lib/config';
 import { effectiveUnitPriceTRY } from '@/lib/pricing';
 
 const money = (n: number) => n.toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
@@ -31,6 +31,8 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   const [qtyText, setQtyText] = useState(String(minQty));
   const quantity = Math.min(CART_MAX_QTY, Math.max(minQty, Math.floor(Number(qtyText)) || minQty));
   const [added, setAdded] = useState(false);
+  const intro=product.description?.find(p=>p.trim().length>=35&&p.trim().length<=420);
+  const remainingDescription=(product.description||[]).filter(p=>p!==intro);
   const base = product.wholesalePrice;
   const priced = typeof base === 'number' && Number.isFinite(base) && base >= 0;
   const unitPrice = priced ? effectiveUnitPriceTRY(base, quantity) : undefined;
@@ -61,7 +63,8 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
       <section className="min-w-0 bg-white lg:pt-2">
         {product.categoryTitle&&<p className="mb-2 text-sm font-medium text-[#6D28D9]">{product.categoryTitle}</p>}
         <h1 className="mb-4 text-2xl font-semibold leading-tight tracking-[-.04em] text-[#171526] sm:text-3xl xl:text-4xl">{product.title}</h1>
-        {SHOW_PRICES && unitPrice !== undefined ? <div><p className="text-3xl font-bold text-[#6D28D9]">{money(unitPrice)} <span className="text-sm font-normal text-slate-500">/ adet</span></p><p className="mt-1 text-xs text-slate-500">KDV dahil</p></div> : <p className="font-semibold text-[#6D28D9]">{PRICE_HIDDEN_TEXT}</p>}
+        {SHOW_PRICES && unitPrice !== undefined ? <div><p className="text-3xl font-bold text-[#6D28D9]">{money(unitPrice)} <span className="text-sm font-normal text-slate-500">/ adet</span></p><p className="mt-1 text-xs text-slate-500">KDV dahil</p></div> : null}
+        {intro&&<p className="mt-2 max-w-xl text-sm leading-7 text-[#596273]">{intro}</p>}
         <p className="mt-4 text-sm text-slate-600">Minimum sipariş: <strong>{minQty}</strong></p>
         {!!product.variants?.length && <fieldset className="mt-7"><legend className="mb-3 text-sm font-semibold">Renk: {variant?.ColorName}</legend><div className="flex flex-wrap gap-2">{product.variants.map((v, i) => <button key={`${v.ColorName}-${i}`} type="button" aria-pressed={i === variantIndex} onClick={() => {
           setVariantIndex(i); setActive(v.VariantImage?.url || images[0]); setAdded(false);
@@ -78,7 +81,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
       </section>
     </div>
     <div className="mt-10 grid gap-8 border-t border-[#E5E1EA] pt-8 lg:grid-cols-[1.12fr_1fr]">
-      {!!product.description?.length && <section><h2 className="mb-4 text-lg font-bold">Ürün açıklaması</h2><div className="space-y-3 text-sm leading-7 text-slate-600">{product.description.map((p, i) => <p key={i}>{p}</p>)}</div></section>}
+      {!!remainingDescription.length && <section><h2 className="mb-4 text-lg font-bold">Ürün açıklaması</h2><div className="space-y-3 text-sm leading-7 text-slate-600">{remainingDescription.map((p, i) => <p key={i}>{p}</p>)}</div></section>}
       {!!(product.specs?.length||product.bullets?.length) && <section><h2 className="mb-4 text-lg font-bold">Teknik bilgiler</h2><ul className="divide-y divide-[#E5E1EA] text-sm text-slate-600">{[...new Set([...(product.specs||[]),...(product.bullets||[])])].map((s, i) => <li className="py-2" key={i}>{s}</li>)}</ul></section>}
     </div>
     <dialog ref={dialog} onCancel={() => setZoom(false)} onClick={e => { if (e.target === e.currentTarget) setZoom(false); }} className="fixed inset-0 m-auto h-[90vh] w-[95vw] max-w-6xl rounded-2xl bg-white p-5 backdrop:bg-slate-950/80">

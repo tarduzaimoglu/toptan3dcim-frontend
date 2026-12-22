@@ -37,7 +37,7 @@ function Recommendations({ slug, initial, query }: { slug: string; initial: Page
 
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
-    if (!sentinel.current || !data.hasMore || error || loading) return;
+    if (!sentinel.current || !data.hasMore || error || loading || !window.IntersectionObserver) return;
     const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) void load(); }, { rootMargin: '350px' });
     observer.observe(sentinel.current);
     return () => observer.disconnect();

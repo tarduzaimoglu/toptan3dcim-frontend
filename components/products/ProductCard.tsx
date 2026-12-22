@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import { imagePresentation } from "@/lib/products/image-presentation";
 import CatalogLink from "./CatalogLink";
 import { productPath } from "@/lib/products/navigation";
 import type { Product } from "@/lib/products/types";
@@ -83,6 +84,7 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
     return resolveThumbSrc(prodAny);
   }, [product, selectedColors]);
 
+  const frame=imagePresentation(displayImageSrc);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const unitPrice = useMemo(() => {
     const p = (product as any).wholesalePrice;
@@ -113,19 +115,20 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
                 isOpen ? "ring-2 ring-[#6D28D9]/20 rounded-xl" : "",
       ].join(" ")}
     >
-      <div className="store-product-stage relative aspect-square w-full overflow-hidden rounded-xl">
+      <div className="store-product-stage relative aspect-square w-full overflow-hidden" style={frame?{background:frame.bg}:undefined}>
         {displayImageSrc && failedSrc !== displayImageSrc ? <Image
           src={displayImageSrc}
           onError={() => setFailedSrc(displayImageSrc)}
           alt={product.title}
           fill
           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
-          className="object-contain transition-opacity duration-300" 
+          className="object-contain transition-opacity duration-300"
+          style={frame?{transform:`translate(${frame.x}%, ${frame.y}%) scale(${frame.scale})`,transformOrigin:"center"}:undefined}
         /> : <span className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">Görsel mevcut değil</span>}
 
       </div>
 
-      <div className="px-0.5 py-2 flex flex-col flex-grow justify-between">
+      <div className="px-2.5 py-2.5 sm:px-3 flex flex-col flex-grow justify-between">
         <div>
           {tag && <p className="mb-1 text-[11px] font-medium leading-snug text-[#596273]">{tag}</p>}
           <div className="text-sm sm:text-[15px] font-semibold leading-snug text-[#171526] break-words">
