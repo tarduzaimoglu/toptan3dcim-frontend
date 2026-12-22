@@ -6,8 +6,8 @@ import {useEffect,useRef,useState} from "react";
 import {ArrowUpRight} from "lucide-react";
 
 const rails={
- left:{href:"/teklif-al",label:"3D BASKI HİZMETİ",title:"Fikrini üretime dönüştür.",subtitle:"3D baskı fiyat hesaplama",copy:"STL dosyanı yükle, üretim seçeneklerini belirle ve tahmini baskı bedelini incele.",topics:["Prototip","Özel parçalar","Üretim talepleri"],cta:"3D baskı fiyatı hesapla",image:"/catalog-rails/print.webp",alt:"3D baskı üretim sürecine ait örnek görsel"},
- right:{href:"/custom-products",label:"KURUMSAL ÜRETİM",title:"Markanıza özel ürünler.",subtitle:"Promosyon ve kurumsal hediyelik",copy:"Logo, renk ve tasarım ihtiyaçlarınıza göre toplu üretim talebinizi birlikte şekillendirelim.",topics:["Kurumsal hediyelik","Etkinlik ürünleri","Toplu üretim"],cta:"Özel ürün talebi oluştur",image:"/catalog-rails/custom.webp",alt:"Katalogdan örnek promosyon ürünleri"},
+ left:{href:"/teklif-al",label:"3D BASKI HİZMETİ",title:"Fikrini üretime dönüştür.",copy:"Prototip, özel parçalar ve adetli üretim için 3D modelinizi yükleyin; malzeme ve adet tercihlerinize göre tahmini baskı bedelini görün.",short:"Prototip ve özel parça üretimi.",section:"3D baskı fiyatı hesaplama",steps:["STL modelini yükle.","Malzeme, renk ve adedi seç.","Tahmini baskı bedelini gör."],note:"Nihai teklif, modelin incelenmesiyle netleşir.",cta:"3D baskı fiyatı hesapla",image:"/catalog-rails/printer-campaign.webp",alt:"3D yazıcı ve baskı tablası"},
+ right:{href:"/custom-products",label:"KURUMSAL ÜRETİM",title:"Markanıza özel ürünler.",copy:"Logolu anahtarlıklar, fuar ve etkinlik hediyeleri, özgün promosyon ürünleri. Markanızın renk ve tasarım ihtiyaçlarına göre toplu üretim talebinizi oluşturun.",short:"Kurumsal promosyon ve hediyelik ürünler.",section:"İhtiyacınıza göre üretim",steps:["Ürün fikrinizi anlatın.","Logo veya referansınızı ekleyin.","Tahmini adedi paylaşın."],note:"Talebiniz ekibimiz tarafından değerlendirilir.",cta:"Özel ürün talebi oluştur",image:"/catalog-rails/corporate-campaign.webp",alt:"Örnek tasarım konsepti: renkli boş 3D baskı anahtarlıklar"},
 } as const;
 export default function CatalogHouseRail({side}:{side:"left"|"right"}){
  const rail=rails[side];
@@ -42,20 +42,25 @@ export default function CatalogHouseRail({side}:{side:"left"|"right"}){
    return()=>{window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);media.removeEventListener("change",schedule);observer?.disconnect();cancelAnimationFrame(frame)};
  },[rail.href]);
  return <aside ref={railRef} inert={!visible} aria-hidden={!visible} data-visible={visible} aria-label={rail.label} className={`store-house-rail store-house-rail-${side}`}>
-   <Link href={rail.href} className={`store-house-card group border ${dark?"store-house-dark border-[#503A61] bg-[#503A61] text-[#F5F2ED]":"store-house-light border-[#DFDAD1] bg-[#F0E8DD] text-[#242322]"}`}>
-     <div className="store-house-content p-3 pt-5"><div aria-hidden className="mb-3 h-[3px] w-8 rounded-full bg-[#A65332]"/>
-       <p className={`text-[10px] font-semibold tracking-[.13em] ${dark?"text-[#D39A82]":"text-[#503A61]"}`}>{rail.label}</p>
-       <h2 className="mt-3 store-house-title font-bold leading-[1.12] tracking-[-.04em]">{rail.title}</h2>
-       <p className={`store-house-subtitle mt-3 font-semibold ${dark?"text-[#F3EEE7]":"text-[#503A61]"}`}>{rail.subtitle}</p>
-       <p className={`store-house-copy mt-3 text-[13px] leading-5 ${dark?"text-[#E4DDE6]":"text-[#625D58]"}`}>{rail.copy}</p>
-       <ul className={`store-house-topics mt-3 flex flex-wrap gap-1 ${dark?"text-[#F3EEE7]":"text-[#503A61]"}`}>{rail.topics.map(topic=><li key={topic} className="rounded-full border border-current/30 px-2 py-1 text-[11px] font-medium">{topic}</li>)}</ul>
+   <Link href={rail.href} className={`store-house-card store-campaign group ${dark?"store-campaign-print":"store-campaign-custom"}`}>
+     <header className="store-campaign-intro">
+       <div aria-hidden className="store-campaign-rule"/>
+       <p className="store-campaign-eyebrow">{rail.label}</p>
+       <h2 className="store-campaign-title">{rail.title}</h2>
+       <p className="store-campaign-body store-campaign-long">{rail.copy}</p>
+       <p className="store-campaign-body store-campaign-short">{rail.short}</p>
+     </header>
+     <div className="store-campaign-photo">
+       <Image src={rail.image} alt={rail.alt} fill sizes="(max-width:2048px) 250px, 500px" className="store-campaign-image" />
      </div>
-     <div className="store-house-visual mx-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg">
-      {dark?<div className="relative min-h-0 flex-1 overflow-hidden"><Image src="/catalog-rails/print.webp" alt="3D baskı nozul ve üretim tablası" fill sizes="(max-width:2048px) 250px, 480px" className="object-cover object-[67%_58%]" /></div>:
-       <div className="flex min-h-0 flex-1 flex-col divide-y divide-[#DFDAD1] bg-white"><div className="relative min-h-0 flex-1"><Image src="/catalog-rails/pink.webp" alt="Pembe fiyonk anahtarlık" fill sizes="(max-width:2048px) 250px, 480px" className="object-contain p-1" /></div><div className="relative min-h-0 flex-1"><Image src="/catalog-rails/blue.webp" alt="Mavi fiyonk anahtarlık" fill sizes="(max-width:2048px) 250px, 480px" className="object-contain p-1" /></div></div>}
-     </div>
-     <div className="mt-auto p-3 pb-4">
-       <span className={`flex min-h-12 items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] leading-tight font-bold ${dark?"bg-[#F5F2ED] text-[#29252D]":"bg-[#503A61] text-white"}`}>{rail.cta}<ArrowUpRight size={16} aria-hidden className="shrink-0"/></span>
+     <section className="store-campaign-detail">
+       {!dark&&<p className="store-campaign-concept">Tasarım örneği</p>}
+       <h3>{rail.section}</h3>
+       <ol>{rail.steps.map((step,i)=><li key={step}><span aria-hidden>{String(i+1).padStart(2,"0")}</span><span>{step}</span></li>)}</ol>
+     </section>
+     <div className="store-campaign-footer">
+       <p>{rail.note}</p>
+       <span className="store-campaign-cta">{rail.cta}<ArrowUpRight size={19} aria-hidden className="shrink-0"/></span>
      </div>
    </Link>
  </aside>

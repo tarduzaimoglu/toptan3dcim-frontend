@@ -299,18 +299,6 @@ body {
 }
 @media(prefers-reduced-motion:reduce){.store-house-card{transition:none}}
 
-@media(min-width:1900px) and (min-height:560px){
- .store-house-dark{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0,rgba(255,255,255,.045) 1px,transparent 1px,transparent 12px)}
- .store-house-light{background-image:repeating-linear-gradient(135deg,rgba(166,83,50,.045) 0,rgba(166,83,50,.045) 1px,transparent 1px,transparent 12px)}
- .store-house-title{font-size:clamp(22px,10cqw,45px);line-height:1.1}
- .store-house-subtitle{font-size:clamp(13px,4.5cqw,21px);line-height:1.25}
- .store-house-copy{font-size:clamp(13px,3.8cqw,17px);line-height:1.5}
- .store-house-dark .store-house-visual{flex:1 1 auto;aspect-ratio:auto;max-height:460px;margin-block:auto}
- .store-house-light .store-house-visual{flex:1 1 auto;aspect-ratio:auto;max-height:490px;margin-block:auto}
-}
-@media(max-height:720px){.store-house-topics{display:none}.store-house-content{padding-top:12px}.store-house-subtitle{margin-top:6px}.store-house-copy{margin-top:6px}}
-@media(max-height:600px){.store-house-copy{display:none}}
-
 /* Mobile catalogue controls enter sticky mode only at their natural scroll
    boundary. Transform preserves the original block footprint and list anchors. */
 @media(max-width:1023px){
@@ -322,7 +310,40 @@ body {
 @media(min-width:640px) and (max-width:1023px){.store-mobile-controls{margin-inline:-20px;padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){.store-mobile-controls{transition:none}}
 
-@media(min-width:2200px){.store-house-card{padding:12px}.store-house-light .store-house-visual>div{flex-direction:row}.store-house-copy{font-size:15px;line-height:1.55}}
-@media(min-width:2200px){.store-house-light .store-house-visual>div>div{border-top-width:0!important;border-bottom-width:0!important}.store-house-light .store-house-visual>div>div+div{border-left:1px solid #DFDAD1}}
 
-@container (max-width:210px){.store-house-topics{display:none}.store-house-content{padding-inline:12px}}
+
+/* Full-bleed print-ad compositions. Text is HTML; photos retain their
+   source proportions and fade into the campaign's own continuous surface. */
+.store-campaign{--campaign-pad:clamp(12px,6.4cqw,32px);--campaign-bg:#221B29;--campaign-ink:#F5F2ED;--campaign-muted:#E4DAD6;--campaign-accent:#E7A882;background:var(--campaign-bg);color:var(--campaign-ink);isolation:isolate}
+.store-campaign-custom{--campaign-bg:#E9D7C2;--campaign-ink:#292422;--campaign-muted:#625349;--campaign-accent:#A65332}
+.store-campaign-intro{flex:none;padding:clamp(16px,6cqw,32px) var(--campaign-pad) 0;z-index:1}
+.store-campaign-rule{height:3px;width:clamp(26px,10cqw,48px);background:var(--campaign-accent);border-radius:3px;margin-bottom:clamp(12px,4cqw,20px)}
+.store-campaign-eyebrow{font-size:clamp(10px,2.6cqw,13px);font-weight:700;letter-spacing:.11em;line-height:1.35;color:var(--campaign-accent)}
+.store-campaign-title{font-size:clamp(25px,10.5cqw,51px);line-height:1.08;letter-spacing:-.035em;font-weight:750;margin-top:clamp(10px,4cqw,22px);overflow-wrap:normal}
+.store-campaign-body{font-size:clamp(12px,3.5cqw,18px);line-height:1.48;color:var(--campaign-muted);margin-top:clamp(8px,3.5cqw,28px)}
+.store-campaign-short{display:none}
+.store-campaign-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;margin-top:0}
+.store-campaign-image{object-fit:cover;object-position:50% 58%}
+.store-campaign-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--campaign-bg) 0%,transparent 25%,transparent 78%,var(--campaign-bg) 100%);pointer-events:none}
+.store-campaign-detail{position:relative;flex:none;margin:0 var(--campaign-pad);padding-top:8px;border-top:1px solid color-mix(in srgb,var(--campaign-accent) 48%,transparent)}
+.store-campaign-concept{font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:650;color:var(--campaign-muted);margin-bottom:7px}
+.store-campaign-detail h3{font-size:clamp(15px,5.3cqw,26px);line-height:1.16;font-weight:700;letter-spacing:-.025em}
+.store-campaign-detail ol{padding:0;list-style:none;margin:clamp(12px,3cqw,22px) 0 0;display:grid;gap:clamp(9px,2.4cqw,17px)}
+.store-campaign-detail li{display:flex;gap:clamp(10px,4cqw,28px);font-size:clamp(11px,3.5cqw,18px);line-height:1.3;color:var(--campaign-muted)}
+.store-campaign-detail li>span:first-child{color:var(--campaign-accent);font-weight:700;flex:none;font-size:.8em;padding-top:2px}
+.store-campaign-footer{flex:none;padding:clamp(20px,5.8cqw,42px) var(--campaign-pad) clamp(14px,5.6cqw,30px);margin-top:auto}
+.store-campaign-footer p{font-size:clamp(10px,2.5cqw,14px);line-height:1.4;color:var(--campaign-muted);margin-bottom:clamp(12px,4cqw,26px)}
+.store-campaign-cta{display:flex;min-height:50px;align-items:center;justify-content:space-between;gap:7px;border-radius:6px;padding:10px clamp(9px,4cqw,20px);background:#F5EFE7;color:#503A61;font-size:clamp(12px,4cqw,20px);font-weight:750;line-height:1.2}
+.store-campaign-custom .store-campaign-cta{background:#503A61;color:#F5F2ED}
+.store-campaign-cta svg{color:var(--campaign-accent);transition:transform .2s ease}
+.store-campaign:hover .store-campaign-cta svg{transform:translate(2px,-2px)}
+@container (max-width:255px){
+ .store-campaign-title{font-size:clamp(24px,15cqw,32px)}
+ .store-campaign-long{display:none}.store-campaign-short{display:block}
+ .store-campaign-image{width:100%!important;height:auto!important;max-height:100%;top:50%!important;bottom:auto!important;transform:translateY(-50%);object-fit:contain;mask-image:linear-gradient(to bottom,transparent,black 16%,black 84%,transparent)}
+ .store-campaign-photo::after{display:none}
+ .store-campaign-cta{min-height:44px}
+}
+@media(max-height:760px){.store-campaign-intro{padding-top:12px}.store-campaign-rule{margin-bottom:8px}.store-campaign-title{margin-top:7px;font-size:clamp(22px,10cqw,33px)}.store-campaign-body{margin-top:6px}.store-campaign-long{display:none}.store-campaign-short{display:block}.store-campaign-detail ol{gap:6px;margin-top:8px}.store-campaign-footer{padding-top:12px;padding-bottom:12px}.store-campaign-footer p{margin-bottom:8px}.store-campaign-detail{padding-top:5px}}
+@media(max-height:620px){.store-campaign-footer p{display:none}.store-campaign-detail li{font-size:11px}.store-campaign-detail h3{font-size:14px}.store-campaign-cta{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.store-campaign-cta svg{transition:none}}
