@@ -63,3 +63,7 @@ export function categoryMatches(product:{category:string;slug?:string},key:strin
  if(key==="ui-desserts")return product.category==="sevimli-tatlilar";
  return product.category===key;
 }
+
+export function parentCategoryKey(category:string){
+ return groups.find(group=>Object.hasOwn(group.leaves,category))?.key||category;
+}

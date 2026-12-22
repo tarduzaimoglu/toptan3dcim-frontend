@@ -1,64 +1,31 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { ProductCard } from './ProductCard';
-import type { Product } from '@/lib/products/types';
+import {useEffect,useState} from "react";
+import {ProductCard} from "./ProductCard";
+import type {Product} from "@/lib/products/types";
+import {recommendProducts,parseRecentProducts,RECENT_PRODUCT_KEY,RECENT_PRODUCT_LIMIT} from "@/lib/products/recommendations";
 
-type Page = { products: Product[]; hasMore: boolean; page: number };
-type Props = {
-  slug: string;
-  initial: Page;
-  children: React.ReactNode;
-};
+type Props={product:Product;catalogue:Product[];children:React.ReactNode};
 
-function Recommendations({ slug, initial, query }: { slug: string; initial: Page; query: string }) {
-  const [data, setData] = useState(initial);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
-  const sentinel = useRef<HTMLDivElement>(null);
-  const pending = useRef(false);
-  const controller = useRef<AbortController | null>(null);
-  const load = useCallback(async () => {
-    if (pending.current || !data.hasMore) return;
-    pending.current = true; setLoading(true); setError(false);
-    const request = new AbortController();
-    controller.current = request;
-    try {
-      const params = new URLSearchParams(query);
-      params.set('slug', slug); params.set('page', String(data.page + 1));
-      const response = await fetch(`/api/products/related?${params}`, { signal: request.signal });
-      if (!response.ok) throw new Error('load');
-      const next: Page = await response.json();
-      setData(prev => ({ ...next, products: [...new Map([...prev.products, ...next.products].map(p => [p.documentId || p.id, p])).values()] }));
-    } catch { if (!request.signal.aborted) setError(true); }
-    finally { pending.current = false; if (!request.signal.aborted) setLoading(false); }
-  }, [data.hasMore, data.page, query, slug]);
-
-  useEffect(() => () => controller.current?.abort(), []);
-  useEffect(() => {
-    if (!sentinel.current || !data.hasMore || error || loading || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) void load(); }, { rootMargin: '350px' });
-    observer.observe(sentinel.current);
-    return () => observer.disconnect();
-  }, [load, data.hasMore, error, loading]);
-
-  return <section id="oneriler" aria-labelledby="recommendations-heading" className="mt-12 scroll-mt-28 border-t border-slate-100 pt-8">
-    <h2 id="recommendations-heading" className="mb-6 text-2xl font-bold">İlginizi çekebilecek ürünler</h2>
-    {data.products.length ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">{data.products.map(p => <ProductCard key={p.id} product={p} />)}</div> : <p className="py-8 text-sm text-slate-500">Bu filtrelere uygun başka ürün bulunamadı.</p>}
-    <div ref={sentinel} className="flex min-h-24 items-center justify-center" aria-live="polite">
-      {loading ? <p className="text-sm text-slate-500">Ürünler yükleniyor…</p> : data.hasMore ? <button onClick={() => void load()} className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold hover:border-[#503A61]">{error ? 'Yüklenemedi, tekrar dene' : 'Daha fazla ürün göster'}</button> : null}
-    </div>
-  </section>;
+function Recommendations({product,catalogue}:{product:Product;catalogue:Product[]}){
+ const [recent,setRecent]=useState<string[]>([]);
+ useEffect(()=>{
+   try{
+     const previous=parseRecentProducts(localStorage.getItem(RECENT_PRODUCT_KEY));
+     const active=new Set(catalogue.map(p=>p.slug));
+     const known=previous.filter(slug=>active.has(slug)&&slug!==product.slug);
+     setRecent(known);
+     const update=product.slug?[product.slug,...known].slice(0,RECENT_PRODUCT_LIMIT):known;
+     localStorage.setItem(RECENT_PRODUCT_KEY,JSON.stringify(update));
+   }catch{setRecent([])}
+ },[product.slug,catalogue]);
+ const suggestions=recommendProducts(product,catalogue,recent);
+ if(!suggestions.length)return null;
+ return <section id="oneriler" aria-labelledby="recommendations-heading" className="mt-12 scroll-mt-28 border-t border-[#DFDAD1] pt-8">
+   <h2 id="recommendations-heading" className="mb-6 text-2xl font-semibold tracking-tight">İlginizi çekebilecek ürünler</h2>
+   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{suggestions.map(p=><ProductCard key={p.documentId||p.id} product={p}/>)}</div>
+ </section>
 }
-
-export default function ProductPageCatalog({ slug, initial, children }: Props) {
-  const search = useSearchParams();
-  const query = new URLSearchParams();
-  for (const key of ['cats', 'colors', 'sort', 'q']) if (search.has(key)) query.set(key, search.get(key)!);
-  const queryKey = query.toString();
-  return <>
-    {children}
-    <Recommendations key={queryKey} slug={slug} initial={initial} query={queryKey} />
-  </>;
+export default function ProductPageCatalog({product,catalogue,children}:Props){
+ return <>{children}<Recommendations key={product.slug||product.id} product={product} catalogue={catalogue}/></>
 }

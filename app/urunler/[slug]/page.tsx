@@ -2,11 +2,12 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getProductBySlug, getRelatedProductPage } from '@/lib/strapi';
+import { getProductBySlug, getCatalogProducts } from '@/lib/strapi';
 import { productPath } from '@/lib/products/navigation';
 import ProductDetail from '@/components/products/ProductDetail';
 import BackToCatalog from '@/components/products/BackToCatalog';
 import ProductPageCatalog from '@/components/products/ProductPageCatalog';
+import { categoryLabel } from "@/lib/products/category-taxonomy";
 import { SHOW_PRICES } from '@/lib/config';
 
 export const revalidate = 10;
@@ -31,10 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params, searchParams }: Props) {
   const product = await resolve((await params).slug);
-  const query = new URLSearchParams();
-  const filters = await searchParams;
-  for (const key of ['cats', 'colors', 'sort', 'q']) if (typeof filters[key] === 'string') query.set(key, filters[key]);
-  const related=await getRelatedProductPage(product,query);
+  // Catalogue data is already cached; project only fields used by cards.
+  // Recent history remains browser-local and can only select this active pool.
+  const published=await getCatalogProducts().catch(()=>[]);
+  const catalogue=published.map(p=>({
+    id:p.id,documentId:p.documentId,slug:p.slug,title:p.title,category:p.category,categoryTitle:p.categoryTitle,
+    imageUrl:p.imageUrl,imageThumbUrl:p.imageThumbUrl,minQty:p.minQty,createdAtISO:p.createdAtISO,
+    ...(SHOW_PRICES?{wholesalePrice:p.wholesalePrice}:{}),subtitle:"",bullets:[],specs:[],wholesalePriceText:"",minQtyText:""
+  }));
   const preview=process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1";
   const url = `${ORIGIN}${productPath(product)}`;
   const categoryUrl = `/products?cats=${encodeURIComponent(product.category)}`;
@@ -46,11 +51,14 @@ export default async function ProductPage({ params, searchParams }: Props) {
     ...(product.categoryTitle ? { category: product.categoryTitle } : {}),
     ...(SHOW_PRICES && typeof product.wholesalePrice === 'number' && product.wholesalePrice >= 0 ? { offers: { '@type': 'Offer', url, price: product.wholesalePrice, priceCurrency: 'TRY' } } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, ...b })) }];
-  return <section className="mx-auto min-h-screen max-w-[1440px] px-4 pb-16 pt-3 md:px-8">
+  return <section className="mx-auto min-h-screen max-w-[1440px] px-3 pb-16 pt-3 sm:px-6 lg:px-8">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, '\\u003c') }} />
-    <Suspense><ProductPageCatalog slug={product.slug} initial={related}>
-    <Suspense fallback={<Link href="/products">← Ürünlere dön</Link>}><BackToCatalog /></Suspense>
-    <nav aria-label="Kategori yolu" className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500"><Link href="/">Ana sayfa</Link><span>/</span><Link href="/products">Ürünler</Link>{product.categoryTitle && <><span>/</span><Link href={categoryUrl}>{product.categoryTitle}</Link></>}<span>/</span><span aria-current="page">{product.title}</span></nav>
+    <Suspense><ProductPageCatalog product={product} catalogue={catalogue}>
+    <nav aria-label="Kategori yolu" className="flex min-w-0 items-center gap-2 pb-2 text-xs text-[#625D58]">
+      <Suspense fallback={<Link href="/products" className="shrink-0 py-3 font-semibold text-[#503A61]">← Ürün kataloğu</Link>}><BackToCatalog /></Suspense>
+      {product.categoryTitle&&<><span aria-hidden>/</span><span className="shrink-0">{categoryLabel(product.category,product.categoryTitle,product.slug)}</span></>}
+      <span aria-hidden>/</span><span aria-current="page" className="min-w-0 truncate" title={product.title}>{product.title}</span>
+    </nav>
     <ProductDetail key={product.id} product={product} preview={preview} />
     </ProductPageCatalog></Suspense>
   </section>;
