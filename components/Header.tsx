@@ -10,7 +10,6 @@ import AccountAccess from "@/components/account/AccountAccess";
 const navItems = [
   { label: "Ürün Kataloğu", href: "/" },
   { label: "Teklif Al", href: "/teklif-al" },
-  { label: "Kişiye Özel Figür", href: "/kisiye-ozel-figur" },
   { label: "Firmanıza Özel Ürünler", href: "/custom-products" },
   { label: "İletişim", href: "/contact" },
 ];

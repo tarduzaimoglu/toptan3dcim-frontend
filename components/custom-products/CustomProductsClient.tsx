@@ -1,70 +1,44 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { FileImage, RefreshCw, UploadCloud, X } from "lucide-react";
+import { useMemo,useRef,useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight,FileImage,UploadCloud,X } from "lucide-react";
 import LogoPreview3D from "./LogoPreview3D";
 import ProductTypeGrid from "./ProductTypeGrid";
 import QuoteForm from "./QuoteForm";
-import { MAX_LOGO_FILE_MB, validateLogoFile, type CustomProductType } from "@/lib/custom-products/constants";
+import { MAX_LOGO_FILE_MB,validateLogoFile,type CustomProductType } from "@/lib/custom-products/constants";
 
-function formatBytes(bytes: number) {
-  return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
-}
-
-export default function CustomProductsClient({ productTypes }: { productTypes: CustomProductType[] }) {
-  const [logoFile, setLogoFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const selectedTypes = useMemo(() => productTypes.filter((type) => selectedIds.includes(type.id)), [productTypes, selectedIds]);
-
-  function acceptFile(file?: File) {
-    if (!file) return;
-    const error = validateLogoFile(file);
-    setFileError(error);
-    if (!error) setLogoFile(file);
-  }
-
-  function toggleType(id: string) {
-    setSelectedIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  }
-
-  return (
-    <main className="min-h-screen bg-slate-50">
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-          <span className="inline-flex rounded-full bg-[#FF7A00]/10 px-4 py-2 text-xs font-black uppercase tracking-widest text-[#e66e00]">Markanıza özel üretim</span>
-          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight text-slate-900 md:text-6xl">Firmanıza özel ürünleri <span className="text-[#7C3AED]">birlikte tasarlayalım.</span></h1>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">Logonuzu yükleyin, ilgilendiğiniz ürün türlerini seçin ve kurumsal ihtiyacınıza uygun teklif talebinizi oluşturun.</p>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-        <section>
-          <div className="mb-8 grid gap-4 sm:grid-cols-3">
-            {[['1', 'Logonuzu yükleyin', 'PNG, JPG veya PDF'], ['2', 'Ürünleri seçin', 'Birden fazla seçim'], ['3', 'Teklif isteyin', 'Ekibimiz sizinle iletişime geçsin']].map(([step, title, detail]) => <div key={step} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7C3AED] text-sm font-black text-white">{step}</span><h2 className="mt-4 font-black text-slate-900">{title}</h2><p className="mt-1 text-sm text-slate-500">{detail}</p></div>)}
-          </div>
-
-          <div className="grid gap-7 lg:grid-cols-2">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-              <h2 className="text-xl font-black text-slate-900">1. Logonuzu yükleyin</h2>
-              <p className="mt-2 text-sm text-slate-500">Şeffaf arka planlı PNG en iyi önizleme sonucunu verir.</p>
-              <div className={`mt-6 flex min-h-72 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-7 text-center transition ${isDragging ? "border-[#7C3AED] bg-[#7C3AED]/5" : "border-slate-200 bg-slate-50 hover:border-[#7C3AED]/50"}`} onDragEnter={(event) => { event.preventDefault(); setIsDragging(true); }} onDragOver={(event) => { event.preventDefault(); setIsDragging(true); }} onDragLeave={(event) => { event.preventDefault(); setIsDragging(false); }} onDrop={(event) => { event.preventDefault(); setIsDragging(false); acceptFile(event.dataTransfer.files?.[0]); }}>
-                <UploadCloud className="text-[#7C3AED]" size={48} strokeWidth={1.7} />
-                <p className="mt-4 font-bold text-slate-900">Dosyanızı buraya sürükleyin</p><p className="mt-1 text-sm text-slate-500">PNG, JPG veya PDF · Maksimum {MAX_LOGO_FILE_MB} MB</p>
-                <label className="mt-6 cursor-pointer rounded-xl bg-[#7C3AED] px-6 py-3 text-sm font-black text-white shadow-lg shadow-[#7C3AED]/20 transition hover:-translate-y-0.5 hover:bg-[#6b1add]">Cihazdan seç<input type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="hidden" onClick={(event) => { event.currentTarget.value = ""; }} onChange={(event) => acceptFile(event.target.files?.[0])} /></label>
-              </div>
-              {fileError && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">{fileError}</p>}
-              {logoFile && <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#7C3AED]/20 bg-[#7C3AED]/5 p-4"><div className="flex min-w-0 items-center gap-3"><FileImage className="shrink-0 text-[#7C3AED]" /><div className="min-w-0"><p className="truncate text-sm font-bold text-slate-900">{logoFile.name}</p><p className="text-xs text-slate-500">{formatBytes(logoFile.size)}</p></div></div><div className="flex gap-2"><label title="Değiştir" className="cursor-pointer rounded-lg p-2 text-slate-500 hover:bg-white hover:text-[#7C3AED]"><RefreshCw size={17} /><input type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="hidden" onClick={(event) => { event.currentTarget.value = ""; }} onChange={(event) => acceptFile(event.target.files?.[0])} /></label><button type="button" title="Kaldır" aria-label="Logo dosyasını kaldır" onClick={() => { setLogoFile(null); setFileError(null); }} className="rounded-lg p-2 text-red-500 hover:bg-red-50"><X size={17} /></button></div></div>}
-            </div>
-
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"><h2 className="text-xl font-black text-slate-900">2. 3D önizleme</h2><p className="mt-2 text-sm text-slate-500">Görsel logonuzun örnek bir ürün yüzeyindeki yerleşimini inceleyin.</p><div className="mt-6 aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:aspect-video lg:aspect-square"><LogoPreview3D file={logoFile} /></div><p className="mt-4 text-xs leading-5 text-slate-500">Önizleme yalnızca fikir vermek içindir; nihai tasarım, teknik inceleme ve onay sonrası hazırlanır.</p></div>
-          </div>
-        </section>
-
-        <section><div className="mb-8 max-w-3xl"><span className="text-xs font-black uppercase tracking-widest text-[#FF7A00]">3. Ürün seçimi</span><h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Hangi ürünleri markanıza uyarlayalım?</h2><p className="mt-3 text-slate-600">Bir veya birden fazla ürün türü seçebilirsiniz.</p></div><ProductTypeGrid types={productTypes} selectedIds={selectedIds} onToggle={toggleType} /></section>
-        <section className="mx-auto max-w-4xl"><QuoteForm selectedTypes={selectedTypes} logoFile={logoFile} /></section>
+type Example={title:string;image:string;slug:string};
+function formatBytes(bytes:number){return bytes>=1024*1024?`${(bytes/1024/1024).toFixed(1)} MB`:`${Math.ceil(bytes/1024)} KB`}
+export default function CustomProductsClient({productTypes,examples=[]}:{productTypes:CustomProductType[];examples?:Example[]}){
+ const [logoFile,setLogoFile]=useState<File|null>(null),[fileError,setFileError]=useState<string|null>(null),[isDragging,setIsDragging]=useState(false),[selectedIds,setSelectedIds]=useState<string[]>([]);
+ const fileInput=useRef<HTMLInputElement>(null);
+ const selectedTypes=useMemo(()=>productTypes.filter(type=>selectedIds.includes(type.id)),[productTypes,selectedIds]);
+ function acceptFile(file?:File){if(!file)return;const error=validateLogoFile(file);setFileError(error);if(!error)setLogoFile(file)}
+ function toggleType(id:string){setSelectedIds(current=>current.includes(id)?current.filter(item=>item!==id):[...current,id])}
+ return <section className="min-h-screen bg-white text-slate-900">
+   <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+     <div className="grid items-center gap-8 lg:grid-cols-[1fr_.85fr]">
+       <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#7C3AED]">Kurumsal çözümler</p><h1 className="mt-3 max-w-3xl text-3xl font-black tracking-tight leading-[1.12] sm:text-4xl lg:text-5xl">Firmanıza özel promosyon ve hediyelik ürünler</h1><p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">Markanızı ve etkinliklerinizi akılda kalıcı hale getiren 3D baskı ürünleri için ihtiyacınızı paylaşın. Logolu anahtarlık, eşantiyon, kurumsal hediye veya firmanıza özel ürün konseptlerini birlikte değerlendirelim.</p><a href="#teklif" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#7C3AED] px-5 text-sm font-bold text-white hover:bg-[#6D28D9]">Teklif talebi oluştur <ArrowRight size={18} aria-hidden/></a></div>
+       {examples.length>0?<div><div className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-100 bg-white p-2">{examples.map(e=><div key={e.slug} className="min-w-0"><div className="relative aspect-square overflow-hidden rounded-xl"><Image src={e.image} alt={e.title} fill sizes="(max-width:1024px) 28vw, 160px" className="object-contain"/></div></div>)}</div><p className="mt-2 text-xs text-slate-500">Kataloğumuzdan ürün örnekleri</p></div>:<div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 sm:p-6"><h2 className="text-lg font-bold">İşletmenize uygun bir yaklaşım</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600"><li>Logolu anahtarlıklar ve marka eşantiyonları</li><li>Etkinlik ve kurumsal hediyelik ürünler</li><li>İhtiyaca göre özel tasarım ve üretim değerlendirmesi</li></ul></div>}
+     </div>
+     <div className="mt-8 grid gap-4 border-y border-slate-200 py-5 sm:grid-cols-3 sm:divide-x sm:gap-0 md:mt-10">
+       {[["01","İhtiyacınızı paylaşın","Ürün türü, adet, marka veya etkinlik bilgisi."],["02","Tasarım ve üretim değerlendirmesi","Logo, malzeme ve üretilebilirliği birlikte değerlendirelim."],["03","Teklif alın","Teknik kapsam netleştiğinde ekibimiz teklif için iletişime geçer."]].map(([n,title,description])=><div key={n} className="flex gap-3 sm:px-4 sm:first:pl-0"><span className="shrink-0 text-lg font-black text-[#7C3AED]">{n}</span><div><h2 className="text-sm font-bold">{title}</h2><p className="mt-1 text-xs leading-5 text-slate-600">{description}</p></div></div>)}
+     </div>
+     <div id="teklif" className="scroll-mt-28 mt-8 grid gap-6 lg:grid-cols-[.9fr_1fr] lg:items-start">
+      <div className="space-y-6">
+       <section className="rounded-2xl border border-slate-200 p-4 sm:p-5"><h2 className="text-xl font-bold">Ürün türünü seçin</h2><p className="mt-2 mb-4 text-sm leading-6 text-slate-600">Bir veya birden fazla ürün türü seçebilirsiniz. Farklı bir ürün düşünüyorsanız notlarınızda belirtin.</p>
+       {productTypes.length?<ProductTypeGrid types={productTypes} selectedIds={selectedIds} onToggle={toggleType}/>:<p className="text-sm text-slate-600">Ürün seçenekleri şu anda yüklenemiyor. <Link href="/contact" className="font-semibold text-[#7C3AED] underline">İhtiyacınızı ekibimize iletin.</Link></p>}</section>
+       <section className="rounded-2xl border border-slate-200 p-4 sm:p-5"><h2 className="text-xl font-bold">Logo veya referans dosyası <span className="text-sm font-normal text-slate-500">(opsiyonel)</span></h2><p className="mt-2 text-sm leading-6 text-slate-600">PNG, JPG veya PDF · Maksimum {MAX_LOGO_FILE_MB} MB. Bir logonuz yoksa yine de teklif isteyebilirsiniz.</p>
+       <input ref={fileInput} type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="sr-only" tabIndex={-1} onChange={event=>{acceptFile(event.target.files?.[0]);event.currentTarget.value=""}}/>
+       <div className={`mt-4 flex flex-col items-center gap-2 rounded-xl border border-dashed p-4 text-center ${isDragging?"border-[#7C3AED] bg-purple-50":"border-slate-300 bg-slate-50"}`} onDragEnter={e=>{e.preventDefault();setIsDragging(true)}} onDragOver={e=>{e.preventDefault();setIsDragging(true)}} onDragLeave={e=>{e.preventDefault();setIsDragging(false)}} onDrop={e=>{e.preventDefault();setIsDragging(false);acceptFile(e.dataTransfer.files?.[0])}}><UploadCloud size={25} aria-hidden className="text-[#7C3AED]"/><button type="button" onClick={()=>fileInput.current?.click()} className="min-h-11 rounded-lg border border-purple-200 bg-white px-4 text-sm font-bold text-[#7C3AED]">{logoFile?"Dosyayı değiştir":"Cihazdan dosya seç"}</button><span className="text-xs text-slate-500">veya buraya sürükleyin</span></div>
+       {fileError&&<p role="alert" className="mt-3 text-sm font-semibold text-red-700">{fileError}</p>}
+       {logoFile&&<><div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 p-3"><FileImage className="shrink-0 text-[#7C3AED]"/><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{logoFile.name}</p><p className="text-xs text-slate-500">{formatBytes(logoFile.size)}</p></div><button type="button" aria-label="Logo dosyasını kaldır" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100" onClick={()=>{setLogoFile(null);setFileError(null)}}><X size={19}/></button></div><div className="mt-3 h-48 overflow-hidden rounded-xl border border-slate-200 bg-slate-50"><LogoPreview3D file={logoFile}/></div><p className="mt-2 text-xs text-slate-500">Temsili logo yerleşim önizlemesidir; nihai ürün tasarımı değildir.</p></>}
+       </section>
       </div>
-    </main>
-  );
+      {productTypes.length>0&&<QuoteForm selectedTypes={selectedTypes} logoFile={logoFile}/>}
+     </div>
+   </div>
+ </section>
 }

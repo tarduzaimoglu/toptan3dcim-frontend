@@ -5,8 +5,8 @@ import crypto from 'node:crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-const readOperations = new Set(['me', 'addresses', 'orders', 'order', 'cart', 'figurine-packages', 'figurine-requests', 'figurine-request', 'figurine-return-list', 'communication-preferences']);
-const writeOperations = new Set(['register', 'login', 'logout', 'forgot', 'resend', 'verify', 'reset', 'profile', 'email-change', 'address-save', 'address-delete', 'cart-save', 'cart-merge', 'checkout-quote', 'checkout', 'payment-result', 'figurine-draft', 'figurine-upload-sign', 'figurine-upload-complete', 'figurine-submit', 'figurine-offer-accept', 'figurine-change-request', 'figurine-convert-order', 'figurine-start-payment', 'figurine-return-submit', 'communication-preferences-save', 'account-delete-request', 'claim-guest-order', 'claim-order-verify']);
+const readOperations = new Set(['me', 'addresses', 'orders', 'order', 'cart', 'figurine-requests', 'figurine-request', 'figurine-return-list', 'communication-preferences']);
+const writeOperations = new Set(['register', 'login', 'logout', 'forgot', 'resend', 'verify', 'reset', 'profile', 'email-change', 'address-save', 'address-delete', 'cart-save', 'cart-merge', 'checkout-quote', 'checkout', 'payment-result', 'figurine-offer-accept', 'figurine-change-request', 'figurine-convert-order', 'figurine-start-payment', 'figurine-return-submit', 'communication-preferences-save', 'account-delete-request', 'claim-guest-order', 'claim-order-verify']);
 const guestCookie = () => process.env.NODE_ENV === 'production' ? '__Host-checkout-guest' : 'checkout-guest';
 type Context = { params: Promise<{ operation: string }> };
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
