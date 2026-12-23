@@ -7,6 +7,7 @@ export type Guide={
  sections?:GuideSection[];blocks?:BlocksContent;metaTitle?:string;metaDescription?:string;
 };
 export const FIRST_GUIDE_SLUG="toptan-3d-baski-anahtarlik-siparisi";
+export const AUTOMOTIVE_GUIDE_SLUG="oto-servis-galeri-anahtarlik";
 const initial:Guide={
  slug:FIRST_GUIDE_SLUG,title:"Toptan 3D Baskı Anahtarlık Siparişi Nasıl Planlanır?",
  summary:"Ürün çeşidi, renk, minimum sipariş miktarı ve özel tasarım ihtiyaçlarını netleştirerek toptan anahtarlık talebinizi hazırlayın.",
@@ -19,6 +20,21 @@ const initial:Guide={
   {heading:"4. Teklif talebinizi tek listede iletin",paragraphs:["Katalogdaki ürün detaylarından seçtiğiniz renk ve miktarı sepete ekleyebilirsiniz. Sepet, ödeme işlemi oluşturmak yerine ürün listenizi WhatsApp üzerinden sipariş talebi olarak hazırlamanızı sağlar. Mesajı göndermeden önce ürün adlarını, renkleri ve miktarları kontrol edin.","Fiyat, üretim kapsamı ve teslimat koşulları sipariş talebiniz değerlendirilirken netleşir. Sabit bir fiyat veya teslimat süresi varsaymak yerine talebinizle birlikte varsa hedef tarihinizi paylaşın."],links:[{label:"Ürün kataloğu",href:"/"},{label:"İletişim",href:"/contact"}]},
  ]
 };
+const automotive:Guide={
+ slug:AUTOMOTIVE_GUIDE_SLUG,title:"Oto Servis ve Galeriler İçin Promosyon Anahtarlık",
+ summary:"Araç teslimi, servis hediyesi ve mağaza satışı için oto anahtarlığı seçin; tasarım, adet ve kullanım koşullarını doğru teklif talebine dönüştürün.",
+ cover:"/catalog-media/e1dbcba0e572740841f1-1280-7abf7bf20d99.webp",coverAlt:"Toptan3Dcim kataloğunda yer alan jant biçimli anahtarlık",
+ publishedAt:"2026-12-23",updatedAt:"2026-12-23",
+ metaTitle:"Oto Servis ve Galeri Promosyon Anahtarlıkları | Toptan3Dcim",
+ metaDescription:"Oto servis, galeri ve aksesuar mağazaları için toptan araç anahtarlığı seçimi. Logo, adet, kullanım ve teklif hazırlığı için pratik rehber.",
+ sections:[
+  {heading:"Ürünü kullanım amacına göre seçin",paragraphs:["Araç tesliminde müşteriye verilecek anahtarlık ile aksesuar rafında satılacak anahtarlığın amacı farklıdır. Galeri ve oto servislerinde sade, işletmenin kimliğini taşıyan bir model düşünülebilir. Aksesuar mağazalarında ise farklı araç temalarından oluşan küçük bir ürün grubu, müşterinin tercih yapmasını kolaylaştırır.","Örneğin jant, buji ve hava filtresi formundaki katalog modelleri otomotiv temasını doğrudan anlatır. Hareketli fren diski gibi bir model ise farklı bir seçenek sunar. Her ürünün kullanım amacını ve yapısını kendi detay sayfasında inceleyin."],links:[{label:"Jant anahtarlık",href:"/urunler/jant-anahtarlik"},{label:"Buji anahtarlık",href:"/urunler/buji-anahtarlik"},{label:"Hareketli fren diski anahtarlık",href:"/urunler/hareketli-fren-diski-anahtarlik"},{label:"Toptan araç anahtarlıkları",href:"/products?cats=arac-anahtarlik"}]},
+  {heading:"Kendi logonuzla üretilecek modeli netleştirin",paragraphs:["İşletmeye özel bir ürün istiyorsanız kullanmaya yetkili olduğunuz logoyu, mümkünse vektörel dosya olarak hazırlayın. Küçük bir anahtarlıkta ince çizgilerin ve uzun yazıların okunabilirliği sınırlanabilir. Marka adını ve gerekiyorsa kısa bir iletişim bilgisini öne çıkarmak, gereksiz ayrıntıları azaltır.","Logonun biçimini korumak, renkleri ayırt edilebilir tutmak ve bağlantı halkası çevresindeki tasarımı değerlendirmek için özel üretim talebinde ölçü ya da görsel referans belirtin. Üretim tekniği ve tasarımın uygulanabilirliği teklif sırasında değerlendirilir."],links:[{label:"Firmanıza özel promosyon ürünü talebi",href:"/custom-products"}]},
+  {heading:"Günlük kullanım koşullarını unutmayın",paragraphs:["Anahtarlarla birlikte taşınacak bir üründe genel boyut, halka bağlantısı, çıkıntıların takılma riski ve eldeki ağırlık önemlidir. Özellikle araç içinde güneşte bırakılabilecek ürünler için malzemenin sıcaklığa uygunluğunu önceden sorun. Hareketli veya ince detaylı modellerde kullanım beklentinizi belirtin.","Toplu üretime geçmeden önce tasarım ve uygunluk konusunda anlaşın; belirli bir kullanım koşulu varsa numune ihtiyacınızı da teklif talebine ekleyin."]},
+  {heading:"Sipariş listenizi oluşturun",paragraphs:["Bir servis, örneğin aylık araç teslimlerinde dağıtacağı model için bir toplam adet planlayabilir; mağaza ise jant ve buji modellerinin adetlerini ayrı yazabilir. Katalog ürünlerinde minimum sipariş miktarı ürün detayında yer alır. Özel projelerde üretim kapsamı ve miktar ayrı değerlendirilir.","Seçtiğiniz katalog ürünlerini sepete ekleyerek WhatsApp üzerinden sipariş talebi hazırlayabilir; kendi logonuzla üretim için özel ürün formundan ayrı bir talep iletebilirsiniz. Fiyat, üretim ve teslim koşulları talebiniz incelendikten sonra netleşir."],bullets:["Kullanım amacı: araç teslimi, servis hediyesi veya mağaza satışı","Model ve varsa renk seçeneği","Her model için adet ve gerekiyorsa hedef tarih","Özel tasarım için logo dosyası veya görsel referans"],links:[{label:"Toptan sipariş hazırlama rehberi",href:"/rehber/toptan-3d-baski-anahtarlik-siparisi"},{label:"Ürün kataloğu",href:"/"},{label:"İletişim",href:"/contact"}]},
+ ]
+};
+const localGuides=[initial,automotive];
 const normalize=(x:any):Guide=>({
  slug:String(x.Slug||x.slug||""),title:String(x.Title||x.title||""),summary:String(x.Summary||x.summary||""),
  cover:getMediaThumbUrl(x.CoverImage||x.coverImage)||getMediaUrl(x.CoverImage||x.coverImage)||undefined,
@@ -36,7 +52,7 @@ export async function getGuides():Promise<Guide[]>{
    if(page>=(res.meta?.pagination?.pageCount||1))break;
   }
  }catch{/* Source-controlled article remains available if CMS is temporarily unavailable. */}
- if(!posts.some(p=>p.slug===initial.slug))posts.push(initial);
+ for(const guide of localGuides){if(!posts.some(p=>p.slug===guide.slug))posts.push(guide);}
  return posts.sort((a,b)=>Date.parse(b.publishedAt||b.updatedAt||"")-Date.parse(a.publishedAt||a.updatedAt||""));
 }
 export async function getGuide(slug:string):Promise<Guide|null>{
@@ -45,6 +61,6 @@ export async function getGuide(slug:string):Promise<Guide|null>{
   const res=await strapiFetch<any>("/api/blog-posts?"+q,{revalidate:300,next:{tags:["guides"]}});
   if(res.data?.[0])return normalize(res.data[0]);
  }catch{/* A known local article can still be served. */}
- return slug===initial.slug?initial:null;
+ return localGuides.find(g=>g.slug===slug)||null;
 }
 export const guidePath=(slug:string)=>"/rehber/"+encodeURIComponent(slug);
