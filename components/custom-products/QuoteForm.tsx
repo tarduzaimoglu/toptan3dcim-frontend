@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Send, X } from "lucide-react";
-import { OTHER_CUSTOM_PRODUCT_TITLE, MAX_LOGO_FILE_MB, validateLogoFile } from "@/lib/custom-products/constants";
+import { OTHER_CUSTOM_PRODUCT_TITLE, MAX_LOGO_FILE_MB, LOGO_UPLOAD_TOO_LARGE_MESSAGE, validateLogoFile } from "@/lib/custom-products/constants";
 
 export default function QuoteForm() {
   const [logoFile,setLogoFile]=useState<File|null>(null);
@@ -33,6 +33,7 @@ export default function QuoteForm() {
       formData.set("accepted", "true");
       if (logoFile) formData.set("logo", logoFile);
       const response = await fetch("/api/custom-products/quote", { method: "POST", body: formData });
+      if (response.status === 413) throw new Error(LOGO_UPLOAD_TOO_LARGE_MESSAGE);
       const result: { ok?: boolean; message?: string } = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(result.message || "Talep gönderilemedi.");
       setStatus("success");
@@ -67,7 +68,8 @@ export default function QuoteForm() {
       <div className="mt-5">
         <label htmlFor="reference" className="block text-sm font-bold text-slate-700">Logo veya referans dosyası <span className="font-normal text-slate-500">(opsiyonel)</span></label>
         <p className="mt-1 text-xs text-slate-500">PNG, JPG veya PDF · En fazla {MAX_LOGO_FILE_MB} MB</p>
-        <input id="reference" ref={fileInput} type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="sr-only" tabIndex={-1} onChange={event=>{const file=event.target.files?.[0];event.currentTarget.value="";if(!file)return;const error=validateLogoFile(file);setFileError(error);if(!error)setLogoFile(file)}}/>
+        <p className="mt-1 text-xs text-slate-500">Dosya eklemeden de teklif isteyebilir, daha sonra ekibimizle iletişim kurduğunuzda paylaşabilirsiniz.</p>
+        <input id="reference" ref={fileInput} type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" className="sr-only" tabIndex={-1} onChange={event=>{const file=event.target.files?.[0];event.currentTarget.value="";if(!file)return;const error=validateLogoFile(file);setFileError(error);setLogoFile(error?null:file)}}/>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <button type="button" onClick={()=>fileInput.current?.click()} className="min-h-11 rounded-lg border border-purple-200 px-4 text-sm font-bold text-[#503A61]">{logoFile?"Dosyayı değiştir":"Dosya seç"}</button>
           {logoFile&&<div className="flex min-w-0 items-center gap-2"><span className="break-all text-sm text-slate-600">{logoFile.name}</span><button type="button" aria-label="Dosyayı kaldır" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-slate-100" onClick={()=>{setLogoFile(null);setFileError(null)}}><X size={18}/></button></div>}

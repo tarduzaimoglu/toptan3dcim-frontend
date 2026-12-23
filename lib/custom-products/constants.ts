@@ -1,5 +1,7 @@
-export const MAX_LOGO_FILE_MB = 6;
+export const MAX_LOGO_FILE_MB = 4;
 export const MAX_LOGO_FILE_BYTES = MAX_LOGO_FILE_MB * 1024 * 1024;
+
+export const LOGO_UPLOAD_TOO_LARGE_MESSAGE = `Dosya boyutu sınırı aşıldı. En fazla ${MAX_LOGO_FILE_MB} MB dosya yükleyebilir veya dosyayı kaldırıp talebinizi dosyasız gönderebilirsiniz.`;
 
 export const ALLOWED_LOGO_FILES = {
   "image/png": [".png"],
@@ -17,7 +19,7 @@ export function validateLogoFile(file: File) {
   const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
   const allowedExtensions = ALLOWED_LOGO_FILES[file.type as keyof typeof ALLOWED_LOGO_FILES];
   if (!(allowedExtensions as readonly string[] | undefined)?.includes(extension)) return "Yalnızca PNG, JPG veya PDF dosyası yükleyebilirsiniz.";
-  if (file.size > MAX_LOGO_FILE_BYTES) return `Dosya ${MAX_LOGO_FILE_MB} MB sınırını aşıyor.`;
+  if (file.size > MAX_LOGO_FILE_BYTES) return LOGO_UPLOAD_TOO_LARGE_MESSAGE;
   return null;
 }
 

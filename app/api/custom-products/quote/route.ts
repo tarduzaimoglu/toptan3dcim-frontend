@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { ALLOWED_LOGO_FILES, MAX_LOGO_FILE_BYTES, OTHER_CUSTOM_PRODUCT_TITLE, validateRequestedTypes } from "@/lib/custom-products/constants";
+import { MAX_LOGO_FILE_BYTES, LOGO_UPLOAD_TOO_LARGE_MESSAGE, OTHER_CUSTOM_PRODUCT_TITLE, validateLogoFile, validateRequestedTypes } from "@/lib/custom-products/constants";
 import { getCustomProductTypes } from "@/lib/strapi";
 
 export const runtime = "nodejs";
@@ -22,7 +22,7 @@ function safeFilename(value: string) {
 export async function POST(request: Request) {
   try {
     const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > MAX_REQUEST_BYTES) return Response.json({ ok: false, message: "Dosya boyutu sınırı aşıldı." }, { status: 413 });
+    if (contentLength > MAX_REQUEST_BYTES) return Response.json({ ok: false, message: LOGO_UPLOAD_TOO_LARGE_MESSAGE }, { status: 413 });
 
     let formData: FormData;
     try {
@@ -55,10 +55,12 @@ export async function POST(request: Request) {
 
     const attachments: { filename: string; content: Buffer; contentType: string }[] = [];
     if (logo instanceof File && logo.size > 0) {
-      const extension = logo.name.slice(logo.name.lastIndexOf(".")).toLowerCase();
-      const extensions = ALLOWED_LOGO_FILES[logo.type as keyof typeof ALLOWED_LOGO_FILES] as readonly string[] | undefined;
-      if (!extensions?.includes(extension) || logo.size > MAX_LOGO_FILE_BYTES) {
-        return Response.json({ ok: false, message: "Logo dosyası PNG, JPG veya PDF ve en fazla 6 MB olmalıdır." }, { status: 400 });
+      if (logo.size > MAX_LOGO_FILE_BYTES) {
+        return Response.json({ ok: false, message: LOGO_UPLOAD_TOO_LARGE_MESSAGE }, { status: 413 });
+      }
+      const logoError = validateLogoFile(logo);
+      if (logoError) {
+        return Response.json({ ok: false, message: logoError }, { status: 400 });
       }
       attachments.push({ filename: safeFilename(logo.name), content: Buffer.from(await logo.arrayBuffer()), contentType: logo.type });
     }
