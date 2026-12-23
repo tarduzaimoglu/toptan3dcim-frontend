@@ -23,6 +23,7 @@ export type ProductVariant = {
 };
 
 export type Product = {
+  sourceAttribution?: { text: string; links: {label:string; url:string}[] };
   documentId?: string;
   slug?: string;
   categoryTitle?: string;

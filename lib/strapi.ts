@@ -1,3 +1,4 @@
+import {localCatalogProducts, localCatalogCategories, mergeLocalCatalog} from "@/lib/products/local-catalog";
 type AnyObj = Record<string, any>;
 import catalogMedia from "@/lib/products/catalog-media.json";
 const mediaBySource:Record<string,{card:string;preview:string;stamp:string}>=catalogMedia;
@@ -198,10 +199,11 @@ export async function getCatalogCategories(): Promise<{ key: string; label: stri
   // ✅ GÜNCELLEME: Işık hızında geçişler için FAST_REVALIDATE (10s) yapıldı
   const res = await strapiFetch<any>(path, { revalidate: FAST_REVALIDATE }); 
   const items = unwrapCollection(res);
-  return items.map((x: AnyObj) => ({
+  const cms=items.map((x: AnyObj) => ({
     key: String(x?.slug ?? x?.id ?? ""),
     label: String(x?.title ?? x?.slug ?? "Kategori"),
   })).filter((x: any) => Boolean(x.key && x.label));
+  return [...cms,...localCatalogCategories().filter(c=>!cms.some(x=>x.key===c.key))];
 }
 
 const PRODUCT_POPULATE = "&populate[0]=image&populate[1]=category_product&populate[2]=variants.VariantImage";
@@ -266,12 +268,14 @@ export async function getCatalogProducts(): Promise<any[]> {
     result.push(...items.map(mapCatalogProduct));
     if (!items.length || page >= (pagination?.pageCount || 1)) break;
   }
-  return result;
+  return mergeLocalCatalog(result, localCatalogProducts());
 }
 
 export async function getProductBySlug(slug: string) {
   const { items } = await queryProducts(`filters[slug][$eq]=${encodeURIComponent(slug)}&pagination[pageSize]=1`);
   if (items[0]) return mapCatalogProduct(items[0]);
+  const local = localCatalogProducts().find(p=>p.slug===slug);
+  if (local) return local;
   const aliases = await strapiFetch<any>(`/api/product-slugs?filters[slug][$eq]=${encodeURIComponent(slug)}&pagination[pageSize]=1`, { revalidate: FAST_REVALIDATE, next: { tags: ['products'] } });
   const alias = unwrapCollection(aliases)[0];
   if (!alias) return null;
@@ -288,7 +292,8 @@ export async function getProductByLegacyId(id: string) {
 export async function getRelatedProducts(product: any) {
   if (!product.category) return [];
   const { items } = await queryProducts(`filters[category_product][slug][$eq]=${encodeURIComponent(product.category)}&filters[documentId][$ne]=${encodeURIComponent(product.documentId)}&sort=order:asc&pagination[pageSize]=4`);
-  return [...new Map<string, any>(items.map(mapCatalogProduct).filter((p: any) => p.slug && p.id !== product.id).map((p: any) => [p.documentId || p.id, p] as [string, any])).values()];
+  const cms = [...new Map<string, any>(items.map(mapCatalogProduct).filter((p: any) => p.slug && p.id !== product.id).map((p: any) => [p.documentId || p.id, p] as [string, any])).values()];
+  return mergeLocalCatalog(cms,localCatalogProducts().filter(p=>p.category===product.category&&p.slug!==product.slug)).slice(0,4);
 }
 
 export async function getCatalogColorOptions() {
@@ -307,28 +312,26 @@ export async function getCatalogColorOptions() {
 }
 
 export async function getRelatedProductPage(product: any, search: URLSearchParams, page = 1) {
-  const query = new URLSearchParams();
-  const categories = (search.has('cats') ? search.get('cats') || '' : product.category).split(',').filter(Boolean).slice(0, 20);
-  categories.forEach((cat: string, i: number) => query.set(`filters[category_product][slug][$in][${i}]`, cat));
+  // Include temporary approved quote listings in the same filtered page, avoiding
+  // shifting CMS pagination or duplicate records if a slug is imported later.
+  const categories = (search.has('cats') ? search.get('cats') || '' : product.category).split(',').filter(Boolean).slice(0,20);
   const selectedColors = (search.get('colors') || '').split(',').filter(Boolean);
-  if (selectedColors.length) {
-    const { groups } = await getCatalogColorOptions();
-    const codes = [...new Set(selectedColors.flatMap(c => groups[c] || []))];
-    if (!codes.length) return { products: [], hasMore: false, page };
-    // Match the catalog's nearest-standard-color behavior, including products without variants.
-    query.set('filters[$or][0][variants][id][$null]', 'true');
-    codes.forEach((code, i) => query.set(`filters[$or][1][variants][ColorCode][$in][${i}]`, code));
-  }
-  const sorts: Record<string, string> = { newest: 'createdAt:desc', price_asc: 'wholesalePrice:asc', price_desc: 'wholesalePrice:desc', minqty_asc: 'minQty:asc', minqty_desc: 'minQty:desc' };
-  query.set('sort[0]', sorts[search.get('sort') || 'newest'] || 'createdAt:desc');
-  query.set('sort[1]', 'id:asc');
-  query.set('filters[documentId][$ne]', product.documentId);
-  if (search.get('q')?.trim()) query.set('filters[title][$containsi]', search.get('q')!.trim().slice(0, 200));
-  query.set('pagination[pageSize]', '12');
-  query.set('pagination[page]', String(page));
-  const { items, pagination } = await queryProducts(query.toString());
-  const products = [...new Map<string, any>(items.map(mapCatalogProduct).filter((p: any) => p.slug && p.documentId !== product.documentId).map((p: any) => [p.documentId || p.id, p] as [string, any])).values()];
-  return { products, hasMore: page < (pagination?.pageCount || 1), page };
+  const q = (search.get('q') || '').trim().slice(0,200).toLocaleLowerCase('tr-TR');
+  const all = (await getCatalogProducts()).filter(p=>p.slug&&p.slug!==product.slug&&p.documentId!==product.documentId)
+    .filter(p=>!categories.length||categories.includes(p.category))
+    .filter(p=>!q||p.title.toLocaleLowerCase('tr-TR').includes(q))
+    .filter(p=>!selectedColors.length||!p.variants?.length||p.variants.some((v:any)=>v.ColorCode&&selectedColors.includes(getClosestStandardColor(v.ColorCode).id)));
+  const sort=search.get('sort')||'newest';
+  all.sort((a,b)=>{
+    let delta=0;
+    if(sort==='price_asc')delta=(a.wholesalePrice||0)-(b.wholesalePrice||0);
+    else if(sort==='price_desc')delta=(b.wholesalePrice||0)-(a.wholesalePrice||0);
+    else if(sort==='minqty_asc')delta=(a.minQty||1)-(b.minQty||1);
+    else if(sort==='minqty_desc')delta=(b.minQty||1)-(a.minQty||1);
+    else delta=Date.parse(b.createdAtISO||'')-Date.parse(a.createdAtISO||'');
+    return delta||String(a.id).localeCompare(String(b.id),'en',{numeric:true});
+  });
+  return {products:all.slice((page-1)*12,page*12),hasMore:page*12<all.length,page};
 }
 
 export async function getProductSitemapEntries() {
@@ -338,7 +341,7 @@ export async function getProductSitemapEntries() {
     result.push(...items.filter((p: any) => p.slug));
     if (!items.length || page >= (pagination?.pageCount || 1)) break;
   }
-  return result;
+  return mergeLocalCatalog(result,localCatalogProducts().map(({slug,updatedAt})=>({slug,updatedAt})));
 }
 
 export async function getCustomProductTypes(): Promise<any[]> {

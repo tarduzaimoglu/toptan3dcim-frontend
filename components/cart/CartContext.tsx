@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState, useRef, useCallback } from "react";
 import { SHOW_MEMBERSHIP_UI } from '@/lib/config';
+import { isLocalCatalogId } from '@/lib/products/local-catalog-id';
 import { accountRequest } from '@/lib/account-client';
 import type { Product } from "@/lib/products/types";
 import { discountPerUnitTRY, effectiveUnitPriceTRY } from "@/lib/pricing";
@@ -227,12 +228,19 @@ export function CartProvider({ children,preview=false }: { children: React.React
         if (response.ok) {
           setAccountCart(true); state.current.accountCart = true;
           let result = await accountRequest('cart');
-          if (guest.length) {
+          const quoteOnlyLines=guest.filter(r=>isLocalCatalogId(r.productId));
+          const accountLines=guest.filter(r=>!isLocalCatalogId(r.productId));
+          if (accountLines.length) {
             const mergeId = saved?.mergeId || crypto.randomUUID();
             localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: toStored(guest), mergeId }));
-            try { result = await accountRequest('cart-merge', { items: inputs(guest), mergeId }); localStorage.removeItem(STORAGE_KEY); }
+            try {
+              result = await accountRequest('cart-merge', { items: inputs(accountLines), mergeId });
+              if(quoteOnlyLines.length) localStorage.setItem(STORAGE_KEY,JSON.stringify({items:toStored(quoteOnlyLines)}));
+              else localStorage.removeItem(STORAGE_KEY);
+            }
             catch (e) { result.cart.warnings.push(e instanceof Error ? e.message : 'Misafir sepeti birleştirilemedi.'); }
           }
+          if(quoteOnlyLines.length)result.cart.warnings.push('Teklife özel ürünler misafir sepetinizde korunuyor. Bu ürünler için ürün sayfasından WhatsApp üzerinden teklif isteyebilirsiniz.');
           if (generation === state.current.generation) accept(result);
         } else if (response.status === 401 || (!SHOW_MEMBERSHIP_UI && (response.status === 403 || response.status === 503)) || response.status === 503 && process.env.NEXT_PUBLIC_CUSTOMER_ACCOUNTS_ENABLED !== 'true') {
           setAccountCart(false); state.current.accountCart = false; setItems(guest);
@@ -342,6 +350,7 @@ export function CartProvider({ children,preview=false }: { children: React.React
 
     const addItem = (payload: AddPayload) => {
       if (state.current.accountCart) {
+        if(isLocalCatalogId(payload.id)){setWarnings(['Bu ürün için ürün sayfasından WhatsApp üzerinden teklif isteyebilirsiniz.']);return;}
         const generation = state.current.generation;
         queue.current = queue.current.then(async () => {
           if (generation !== state.current.generation) return;
@@ -351,7 +360,7 @@ export function CartProvider({ children,preview=false }: { children: React.React
       }
       const minQtyRule = payload.minQty ?? CART_MIN_QTY;
       const incomingQty = dynamicClamp(payload.qty ?? minQtyRule, minQtyRule);
-      const incomingBasePrice = typeof payload.price === "number" ? payload.price : FALLBACK_UNIT_PRICE;
+      const incomingBasePrice = isLocalCatalogId(payload.id) ? undefined : typeof payload.price === "number" ? payload.price : FALLBACK_UNIT_PRICE;
       const variant = payload.variant ?? null;
       // Satır anahtarı: aynı ürünün farklı renkleri sepette ayrı satır olarak kalsın,
       // ama backend'e giden productId (payload.id) hep saf kalır.

@@ -3,7 +3,7 @@
 export type Category={key:string;label:string};
 export type CategoryGroup={key:string;label:string;children:Category[]};
 const groups: {key:string;label:string;leaves:Record<string,string>}[]=[
- {key:"keychains",label:"Anahtarlıklar",leaves:{"temali-anahtarliklar":"Temalı","hayvan-anahtarlik":"Hayvan","arac-anahtarlik":"Araç","logo-anahtarlik":"Logo","hareketli-anahtarliklar-fidgets":"Hareketli","sevimli-tatlilar":"Tatlı","gym-anahtarlik":"Spor","dugun-and-nisan":"Hediyelik","turistik-hediyelikler":"Turistik"}},
+ {key:"keychains",label:"Anahtarlıklar",leaves:{"temali-anahtarliklar":"Temalı","hayvan-anahtarlik":"Hayvan","arac-anahtarlik":"Araç","logo-anahtarlik":"Logo","kisiye-ozel-anahtarliklar":"Kişiye Özel","hareketli-anahtarliklar-fidgets":"Hareketli","sevimli-tatlilar":"Tatlı","gym-anahtarlik":"Spor","dugun-and-nisan":"Hediyelik","turistik-hediyelikler":"Turistik"}},
  {key:"accessories",label:"Tokalar",leaves:{"bijuteri":"Saç aksesuarı"}},
  {key:"toys",label:"Oyuncaklar",leaves:{"viral-oyuncaklar":"Oyuncak"}},
  {key:"decor",label:"Dekorasyon",leaves:{"biblo-ev-dekorasyon":"Dekorasyon"}},
@@ -76,6 +76,7 @@ const categoryHeadings:Record<string,string>={
  "hayvan-anahtarlik":"Toptan Hayvan Figürlü Anahtarlıklar",
  "arac-anahtarlik":"Toptan Araç Anahtarlıkları",
  "logo-anahtarlik":"Toptan Logolu Anahtarlıklar",
+ "kisiye-ozel-anahtarliklar":"Toptan İsme Özel Anahtarlıklar",
  "hareketli-anahtarliklar-fidgets":"Toptan Hareketli Anahtarlıklar",
  "sevimli-tatlilar":"Toptan Tatlı Temalı Anahtarlıklar",
  "gym-anahtarlik":"Toptan Spor Temalı Anahtarlıklar",
