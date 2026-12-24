@@ -22,13 +22,51 @@ async function resolve(slug: string) {
   return product;
 }
 
+// Avoid broken words in search and social snippets while retaining the public
+// product copy. Prefer complete sentences; otherwise make truncation explicit.
+function conciseDescription(value: string, limit = 160): string {
+  const text = value.replace(/\s+/g, ' ').trim();
+  if (text.length <= limit) return text;
+  const sentences = [...new Intl.Segmenter('tr', { granularity: 'sentence' }).segment(text)];
+  let complete = '';
+  for (const sentence of sentences) {
+    const next = (complete + ' ' + sentence.segment.trim()).trim();
+    if (next.length > limit) break;
+    complete = next;
+  }
+  if (complete.length >= 75) return complete;
+  const partial = text.slice(0, limit - 1);
+  const boundary = partial.lastIndexOf(' ');
+  return (boundary > 0 ? partial.slice(0, boundary) : partial).replace(/[,;:–—]$/, '') + '…';
+}
+
+// Two proven buyer-intent product pages: the descriptions summarize their
+// existing visible details and use the live minimum quantity, not a hard-coded
+// sales promise. No price, stock, brand affiliation or delivery claim is added.
+const searchSnippets: Record<string, { detail: string; titleSuffix: string }> = {
+  'cay-bardagi-anahtarlik': {
+    detail: 'İnce belli çay bardağı, tabak ve kaşık detaylı turistik anahtarlık.',
+    titleSuffix: 'Toptan 3D Baskı',
+  },
+  'subaru-anahtarlik': {
+    detail: 'Subaru ambleminden esinlenen siyah-beyaz, petek dokulu 3D baskı anahtarlık.',
+    titleSuffix: 'Toptan 3D Baskı',
+  },
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await resolve((await params).slug);
-  const description = (product.description?.join(' ') || product.bullets.join(' ') || product.title).slice(0, 160);
+  const snippet = searchSnippets[product.slug];
+  const minimum = Number(product.minQty);
+  const minimumText = Number.isSafeInteger(minimum) && minimum > 0 ? ` Minimum sipariş: ${minimum}.` : '';
+  const description = snippet
+    ? `${snippet.detail}${minimumText} Toptan alım için teklif isteyin.`
+    : conciseDescription(product.description?.join(' ') || product.bullets?.join(' ') || product.title);
+  const title = `${product.title}${snippet ? ` – ${snippet.titleSuffix}` : ''} | Toptan3Dcim`;
   const url = `${ORIGIN}${productPath(product)}`;
   const cover=product.galleryImages?.[0]?.display||product.imageThumbUrl||product.imageUrl;
   const images = cover ? [new URL(cover, ORIGIN).href] : [];
-  return { title: `${product.title} | Toptan3Dcim`, description, alternates: { canonical: url },
+  return { title, description, alternates: { canonical: url },
     openGraph: { title: product.title, description, url, images }, twitter: { card: 'summary_large_image', title: product.title, description, images } };
 }
 
