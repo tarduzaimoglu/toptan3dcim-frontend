@@ -80,7 +80,7 @@ const entries: LocalProduct[] = [
         {label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/'},
       ],
     },
-    ...media('camera-keychain-v1', ['camera-keychain-v1-two-tone', 'camera-keychain-v1-detail']),
+    ...media('camera-keychain-v2', ['camera-keychain-v2-two-tone', 'camera-keychain-v2-detail']),
   },
   {
     id: 'makerworld-1103425', documentId: 'makerworld-1103425',
@@ -101,7 +101,7 @@ const entries: LocalProduct[] = [
         {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
       ],
     },
-    ...media('foldable-phone-stand-v1', ['foldable-phone-stand-v1-detail']),
+    ...media('foldable-phone-stand-v2', ['foldable-phone-stand-v2-detail']),
   },
   {
     id: 'makerworld-2856613', documentId: 'makerworld-2856613',
@@ -122,7 +122,7 @@ const entries: LocalProduct[] = [
         {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
       ],
     },
-    ...media('dumpling-clicker-v1', ['dumpling-clicker-v1-detail']),
+    ...media('dumpling-clicker-v2', ['dumpling-clicker-v2-detail']),
   },
 ];
 export function localCatalogProducts(): LocalProduct[] {

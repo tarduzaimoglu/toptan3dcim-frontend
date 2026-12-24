@@ -32,3 +32,17 @@ Original independent render SHA-256 checksums (model previews only; original PNG
 - aab7e2dfce45ba1bf65f3b13ff90eba8f14404f47b0cae09a520ca3d7367cf59  public/catalog-media/makerworld/foldable-phone-stand-v1-original.png
 - 20b31b9c5c0c48ed8038fcf48a8282b8156a37cd0605426b3deb39443a5bcf70  public/catalog-media/makerworld/dumpling-clicker-v1-detail-original.png
 - 79fa03bf6f98def7b765a01bb496feffc2a2bfb3b9a814b490344630f8716bb5  public/catalog-media/makerworld/dumpling-clicker-v1-original.png
+
+## Studio presentation revision
+
+Seven refreshed photorealistic studio-style digital renders use the same original MakerWorld preview geometries, without geometry changes. Material appearance, camera and lighting changed; the images remain actual model renders, not photographed physical prints. The v1 image URLs are retained; v2 URLs prevent stale cache. WebP 500px cards and up-to-1280px galleries, original PNG for explicit zoom.
+
+Original revised image SHA-256 checksums:
+
+- 9b534143d9642530ca5d6151cb5e933ee50bc2d1f5f4f92742a6265b267d7f85  public/catalog-media/makerworld/camera-keychain-v2-detail-original.png
+- 5c14b591e3e8def9366eb861273846c46dbb1ea97122b8673a57a2cb740c0f1a  public/catalog-media/makerworld/camera-keychain-v2-original.png
+- 04227733ad54b40a4063e737c9fafb0a05eba816f3c1e52df45a304ee157f9a5  public/catalog-media/makerworld/camera-keychain-v2-two-tone-original.png
+- abd0eba2e6dfabed3c09a14f83e98dd9569faecc5d3865b8ed63ab81de60dd58  public/catalog-media/makerworld/dumpling-clicker-v2-detail-original.png
+- 0f062876a7e2d224e55c41cf9fddf5071fd51bdc35819fcb68f990187db6202d  public/catalog-media/makerworld/dumpling-clicker-v2-original.png
+- b09919233ce60e8ba538e0a98ea3028c0bdcb840333dadc7463b5eb6cc7cacf3  public/catalog-media/makerworld/foldable-phone-stand-v2-detail-original.png
+- 1b3d5feb213f556f28dbe7b724e49999865162260ebe5e23b12d09b6c0be4491  public/catalog-media/makerworld/foldable-phone-stand-v2-original.png
