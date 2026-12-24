@@ -2,9 +2,9 @@ const assert = require('node:assert/strict');
 const origin = process.env.CATALOG_TEST_ORIGIN || 'http://127.0.0.1:3210';
 const canonical = 'https://toptan3dcim.com';
 const entries = [
-  ['fotografli-kamera-anahtarlik', 'Fotoğraflı Kamera Anahtarlık', '1037621', 'ambiorix.m', 'kisiye-ozel-anahtarliklar', 'kamera', ['camera-keychain-v2','camera-keychain-v2-two-tone','camera-keychain-v2-detail']],
-  ['katlanabilir-telefon-standi-anahtarlik', 'Katlanabilir Telefon Standı Anahtarlık', '1103425', 'Tinker Link', 'temali-anahtarliklar', 'telefon standı', ['foldable-phone-stand-v2','foldable-phone-stand-v2-detail']],
-  ['manti-clicker-anahtarlik', 'Mantı Clicker Anahtarlık', '2856613', 'Ada &amp; K', 'hareketli-anahtarliklar-fidgets', 'mantı clicker', ['dumpling-clicker-v2','dumpling-clicker-v2-detail']],
+  ['fotografli-kamera-anahtarlik', 'Fotoğraflı Kamera Anahtarlık', '1037621', 'ambiorix.m', 'kisiye-ozel-anahtarliklar', 'kamera', ['camera-keychain-v3','camera-keychain-v3-two-tone','camera-keychain-v3-detail']],
+  ['katlanabilir-telefon-standi-anahtarlik', 'Katlanabilir Telefon Standı Anahtarlık', '1103425', 'Tinker Link', 'temali-anahtarliklar', 'telefon standı', ['foldable-phone-stand-v3','foldable-phone-stand-v3-detail']],
+  ['manti-clicker-anahtarlik', 'Mantı Clicker Anahtarlık', '2856613', 'Ada &amp; K', 'hareketli-anahtarliklar-fidgets', 'mantı clicker', ['dumpling-clicker-v3','dumpling-clicker-v3-detail']],
 ];
 async function get(path) {
   const res = await fetch(origin + path);

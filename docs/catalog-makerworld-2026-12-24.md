@@ -46,3 +46,17 @@ Original revised image SHA-256 checksums:
 - 0f062876a7e2d224e55c41cf9fddf5071fd51bdc35819fcb68f990187db6202d  public/catalog-media/makerworld/dumpling-clicker-v2-original.png
 - b09919233ce60e8ba538e0a98ea3028c0bdcb840333dadc7463b5eb6cc7cacf3  public/catalog-media/makerworld/foldable-phone-stand-v2-detail-original.png
 - 1b3d5feb213f556f28dbe7b724e49999865162260ebe5e23b12d09b6c0be4491  public/catalog-media/makerworld/foldable-phone-stand-v2-original.png
+
+## Visible FDM surface revision
+
+All seven gallery views now visibly suggest FDM fabrication: regular horizontal bead/layer lines, printed top-surface paths, material roughness and naturally lit seams. These are simulated print textures on the same source preview geometry, not photographs or measurements of manufactured samples. Design, functional geometry, catalog fields and attribution are unchanged. Gallery v3 URLs avoid immutable image-cache staleness; existing v1/v2 files remain available. Original PNG is retained for explicit zoom, WebP for cards and the regular gallery.
+
+Original v3 render SHA-256 checksums:
+
+- 547c889148f168d542817592a839d391b016e8d29f8c34bbb1bda263a6861a58  public/catalog-media/makerworld/camera-keychain-v3-detail-original.png
+- 12f46a7393f08802c00a62110b2636565c490ea1e742fe94997aeab6b6736382  public/catalog-media/makerworld/camera-keychain-v3-original.png
+- 80dcaa2713e3e89c53af4031a00f73df9b21fed84b68a6059d28f5c69b4d4f60  public/catalog-media/makerworld/camera-keychain-v3-two-tone-original.png
+- 510275d903df4712c81d183cfff2a6144fdc299b5b5b4d20a17f9f47b275acc6  public/catalog-media/makerworld/dumpling-clicker-v3-detail-original.png
+- 5d67919813fd413d412f6592b049eb08f0f2c035f5053be3acafd48c9cc33aeb  public/catalog-media/makerworld/dumpling-clicker-v3-original.png
+- 999e8aebe7446bb0f8e1137779a43e28b9e5efd9ed1ed894db3b0e427f425f5d  public/catalog-media/makerworld/foldable-phone-stand-v3-detail-original.png
+- bcd868c7fde961203477177469bc55ec9786c7ac33d64a5748a097ad4513d615  public/catalog-media/makerworld/foldable-phone-stand-v3-original.png
