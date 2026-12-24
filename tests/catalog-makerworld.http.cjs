@@ -1,0 +1,54 @@
+const assert = require('node:assert/strict');
+const origin = process.env.CATALOG_TEST_ORIGIN || 'http://127.0.0.1:3210';
+const canonical = 'https://toptan3dcim.com';
+const entries = [
+  ['fotografli-kamera-anahtarlik', 'Fotoğraflı Kamera Anahtarlık', '1037621', 'ambiorix.m', 'kisiye-ozel-anahtarliklar', 'kamera', ['camera-keychain-v1','camera-keychain-v1-two-tone','camera-keychain-v1-detail']],
+  ['katlanabilir-telefon-standi-anahtarlik', 'Katlanabilir Telefon Standı Anahtarlık', '1103425', 'Tinker Link', 'temali-anahtarliklar', 'telefon standı', ['foldable-phone-stand-v1','foldable-phone-stand-v1-detail']],
+  ['manti-clicker-anahtarlik', 'Mantı Clicker Anahtarlık', '2856613', 'Ada &amp; K', 'hareketli-anahtarliklar-fidgets', 'mantı clicker', ['dumpling-clicker-v1','dumpling-clicker-v1-detail']],
+];
+async function get(path) {
+  const res = await fetch(origin + path);
+  assert.equal(res.status, 200, path);
+  return res;
+}
+async function main() {
+  const sitemap = await (await get('/sitemap.xml')).text();
+  const canonicalProducts = [...sitemap.matchAll(/<loc>(https:\/\/toptan3dcim\.com\/urunler\/[^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(new Set(canonicalProducts).size, canonicalProducts.length, 'Duplicate product sitemap entries');
+  assert.ok(canonicalProducts.length >= 84, 'All 81 existing plus 3 approved records must be present');
+  for (const old of ['isme-ozel-anahtarlik','hareketli-stres-yildizi','cay-bardagi-anahtarlik','subaru-anahtarlik']) {
+    assert.ok(canonicalProducts.includes(canonical+'/urunler/'+old), 'Existing record retained: '+old);
+  }
+  for (const [slug,title,id,author,category,query,images] of entries) {
+    const path = '/urunler/'+slug;
+    assert.ok(canonicalProducts.includes(canonical+path), 'Included in sitemap '+path);
+    const html = await (await get(path)).text();
+    assert.ok(html.includes(title), 'Product title '+path);
+    assert.ok(html.includes('<link rel="canonical" href="'+canonical+path+'"'), 'Self-canonical '+path);
+    assert.ok(html.includes('https://makerworld.com/en/models/'+id), 'Creator source '+path);
+    assert.ok(html.includes(author), 'Creator credit '+path);
+    assert.ok(html.includes('Model görseli · 3D render'), 'Render disclosure '+path);
+    assert.ok(html.includes('WhatsApp ile teklif iste'), 'Quote flow '+path);
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1]));
+    assert.ok(schemas.some(s=>s['@type']==='WebPage'&&s.name===title), 'Quote-only WebPage '+path);
+    assert.ok(schemas.some(s=>s['@type']==='BreadcrumbList'), 'Breadcrumb '+path);
+    assert.ok(!schemas.some(s=>s['@type']==='Offer'||s.offers||s.aggregateRating), 'No invented price, stock or reviews '+path);
+    assert.ok(html.includes(images[0]+'-1280.webp'), 'Display image used '+path);
+    for (const name of images) {
+      for (const [suffix,type] of [['-original.png','image/png'],['-1280.webp','image/webp'],['-500.webp','image/webp']]) {
+        const media = await get('/catalog-media/makerworld/'+name+suffix);
+        assert.equal(media.headers.get('content-type')?.split(';')[0],type);
+        assert.ok((await media.arrayBuffer()).byteLength>1000,'Non-empty product media '+name+suffix);
+      }
+    }
+    const categoryHtml = await (await get('/products?cats='+category+'&q='+encodeURIComponent(query))).text();
+    assert.ok(categoryHtml.includes(path), 'Local record discoverable from catalogue category/search: '+path);
+    const rel = await (await get('/api/products/related?slug='+slug+'&page=1')).json();
+    assert.ok(Array.isArray(rel.products)&&rel.products.every(p=>p.slug!==slug),'Related excludes self '+path);
+    console.log('PASS PDP, canonical, quote, attribution, gallery/media, category/search, related: '+path);
+  }
+  const all = await (await get('/products')).text();
+  for (const [slug] of entries) assert.ok(all.includes('/urunler/'+slug),'Included in public list '+slug);
+  console.log('PASS catalog product count '+canonicalProducts.length+'; previous products retained; 3 approved models only.');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

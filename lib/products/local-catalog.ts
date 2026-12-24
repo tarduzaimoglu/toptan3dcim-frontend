@@ -10,13 +10,17 @@ type LocalProduct = Omit<Product, 'category'> & {
   documentId: string;
 };
 const date = '2026-12-23T02:41:00.000Z';
-function media(slug: string) {
-  const base = '/catalog-media/makerworld/' + slug;
+const addedDate = '2026-12-24T17:37:34.000Z';
+function media(slug: string, alternateViews: string[] = []) {
+  const galleryImages = [slug, ...alternateViews].map(name => {
+    const base = '/catalog-media/makerworld/' + name;
+    return {original: base + '-original.png', display: base + '-1280.webp', thumb: base + '-500.webp'};
+  });
   return {
-    imageUrl: base + '-original.png',
-    imageUrls: [base + '-original.png'],
-    imageThumbUrl: base + '-500.webp',
-    galleryImages: [{original: base + '-original.png', display: base + '-1280.webp', thumb: base + '-500.webp'}],
+    imageUrl: galleryImages[0].original,
+    imageUrls: galleryImages.map(view => view.original),
+    imageThumbUrl: galleryImages[0].thumb,
+    galleryImages,
   };
 }
 
@@ -56,6 +60,69 @@ const entries: LocalProduct[] = [
       ],
     },
     ...media('fidget-star-v1'),
+  },
+  {
+    id: 'makerworld-1037621', documentId: 'makerworld-1037621',
+    slug: 'fotografli-kamera-anahtarlik', title: 'Fotoğraflı Kamera Anahtarlık',
+    category: 'kisiye-ozel-anahtarliklar', categoryTitle: 'Kişiye Özel Anahtarlıklar',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
+    createdAtISO: addedDate, updatedAt: addedDate, variants: [],
+    description: [
+      'Kamera biçimli, fotoğraf yerleştirilebilen mini 3D baskı anahtarlık. Kişiye özel hatıralar ve etkinlik hediyeleri için fotoğraf yuvası sunan, toptan siparişe uygun kompakt tasarım.',
+      'Tek renk üretim seçeneği için teklif isteyebilirsiniz; çift renkli model görseli örnek renk düzenidir. Fotoğrafın yerleştirilmesi, gövde birleşimi, renk ve üretilebilirlik numune ile doğrulanır; sipariş ayrıntıları buna göre netleştirilir. Görseller modelin dijital renderıdır, gerçek baskı fotoğrafı değildir.',
+    ],
+    bullets: ['23,5 × 23,5 mm fotoğraf yuvası', 'Kişiselleştirilebilir mini kamera tasarımı', 'Tek renk üretim seçeneği'],
+    specs: ['Üretim yöntemi: 3D baskı', 'Gövde ölçüsü: yaklaşık 45,3 × 43 × 12,1 mm (dijital model)', 'Fotoğraf alanı: 23,5 × 23,5 mm'],
+    sourceAttribution: {
+      text: 'Tasarım: ambiorix.m (Camera + Photo). Görseller Toptan3Dcim tarafından orijinal MakerWorld dijital önizleme geometrisinden hazırlandı; geometri değiştirilmedi.',
+      links: [
+        {label: 'Camera + Photo – ambiorix.m', url: 'https://makerworld.com/en/models/1037621'},
+        {label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/'},
+      ],
+    },
+    ...media('camera-keychain-v1', ['camera-keychain-v1-two-tone', 'camera-keychain-v1-detail']),
+  },
+  {
+    id: 'makerworld-1103425', documentId: 'makerworld-1103425',
+    slug: 'katlanabilir-telefon-standi-anahtarlik', title: 'Katlanabilir Telefon Standı Anahtarlık',
+    category: 'temali-anahtarliklar', categoryTitle: 'Temalı Anahtarlıklar',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
+    createdAtISO: addedDate, updatedAt: addedDate, variants: [],
+    description: [
+      'Katlanabilir telefon standı ve anahtarlığı bir araya getiren kompakt 3D baskı tasarımı. Kullanılmadığında kapanabilir, ihtiyaç duyduğunuzda telefonu yatay konumda desteklemek için açılabilir.',
+      'Tasarım 10–14 mm kalınlığındaki cihazlar için önerilmiştir; kılıfla birlikte ölçünüzü kontrol edin. Cihaz uyumu, menteşe hareketi ve baskı dayanımı numune ile doğrulanır. Görseller dijital model renderıdır, gerçek baskı fotoğrafı değildir.',
+    ],
+    bullets: ['Katlanabilir menteşeli tek parça tasarım', 'Anahtarlık halkası için delik', 'Yatay telefon kullanımına yönelik stand'],
+    specs: ['Üretim yöntemi: 3D baskı', 'Tasarımcıya göre cihaz kalınlığı: 10–14 mm', 'Baskı: tek renk; AMS veya destek gerektirmez'],
+    sourceAttribution: {
+      text: 'Tasarım: Tinker Link (Foldable Phone Stand Keychain Free to sell). Tasarımcı değiştirilmemiş fiziksel baskıların ticari satışına izin verir. Görseller orijinal MakerWorld dijital önizleme geometrisinden bağımsız olarak hazırlandı; geometri değiştirilmedi.',
+      links: [
+        {label: 'Foldable Phone Stand Keychain – Tinker Link', url: 'https://makerworld.com/en/models/1103425'},
+        {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
+      ],
+    },
+    ...media('foldable-phone-stand-v1', ['foldable-phone-stand-v1-detail']),
+  },
+  {
+    id: 'makerworld-2856613', documentId: 'makerworld-2856613',
+    slug: 'manti-clicker-anahtarlik', title: 'Mantı Clicker Anahtarlık',
+    category: 'hareketli-anahtarliklar-fidgets', categoryTitle: 'Hareketli Anahtarlıklar',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
+    createdAtISO: addedDate, updatedAt: addedDate, variants: [],
+    description: [
+      'Sepetli mantı biçiminde, basıldığında mekanik tıklama sesi veren eğlenceli bir anahtarlık tasarımı. Ayrı basılan parçalar ve mekanik klavye anahtarıyla monte edilen bir aksesuar olarak tasarlanmıştır.',
+      'Mekanik switch ve montaj uyumu, yapışma, anahtarlık bağlantısı ve renkler numune ile doğrulanır. Çok renkli görsel örnek renk düzenidir. Görseller dijital model renderıdır, gerçek baskı fotoğrafı değildir.',
+    ],
+    bullets: ['Mantı temalı mekanik tıklama aksesuarı', 'Ayrı basılan parçaların montajı', 'Anahtarlık bağlantılı minyatür sepet'],
+    specs: ['Üretim yöntemi: 3D baskı ve mekanik montaj', 'Mekanizma: mekanik klavye anahtarı'],
+    sourceAttribution: {
+      text: 'Tasarım: Ada & K (Squishy Dumpling Fidget Clickers Free to sell). Tasarımcı değiştirilmemiş fiziksel baskıların ticari satışına izin verir; model dosyaları yeniden yayımlanmaz. Görseller orijinal MakerWorld dijital önizleme geometrisinden bağımsız olarak hazırlandı; geometri değiştirilmedi.',
+      links: [
+        {label: 'Squishy Dumpling Fidget Clickers – Ada & K', url: 'https://makerworld.com/en/models/2856613#profileId-3535589'},
+        {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
+      ],
+    },
+    ...media('dumpling-clicker-v1', ['dumpling-clicker-v1-detail']),
   },
 ];
 export function localCatalogProducts(): LocalProduct[] {
