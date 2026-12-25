@@ -7,6 +7,13 @@ const localPlateMoq: Readonly<Record<string, number>> = {
   'makerworld-680898': 49,
   'makerworld-3470075': 20,
   'makerworld-372777': 9,
+  'makerworld-3530021': 3,
+  'makerworld-2401366': 47,
+  'makerworld-3232578': 24,
+  'makerworld-3560797': 45,
+  'makerworld-194146': 1,
+  'makerworld-108490': 7,
+  'makerworld-1138840': 17,
 };
 const cmsPlateMoq = [
   {id: '367', documentId: 'bvb6z8v04tuw5gtwda1cr787', slug: 'volkswagen-anahtarlik', min: 14},
