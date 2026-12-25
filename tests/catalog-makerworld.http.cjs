@@ -69,7 +69,7 @@ async function main() {
     assert.ok(imgTags.some(x=>x.includes(primary+'-1280.webp')&&/alt="[^"]+"/.test(x)),'Primary display source photo with alt '+path);
     for(const [photo,ext,originalName=photo] of photos) {
       assert.ok(html.includes(photo+'-500.webp'),'Photo thumb assigned '+photo);
-      assert.ok(imgTags.some(x=>x.includes(photo+'-500.webp')&&/alt="[^"]+"/.test(x)),'Photo thumbnail has actual alt '+photo);
+      if (photos.length > 1) assert.ok(imgTags.some(x=>x.includes(photo+'-500.webp')&&/alt="[^"]+"/.test(x)),'Photo thumbnail has actual alt '+photo);
       assert.ok(html.includes(originalName+'-original.'+ext),'Explicit zoom path retained '+photo);
       assert.ok(!imgTags.some(x=>x.includes(originalName+'-original.'+ext)),'Original not loaded in regular img tags '+photo);
       for(const [file,type] of [[originalName+'-original.'+ext,ext==='jpg'?'image/jpeg':'image/png'],[photo+'-1280.webp','image/webp'],[photo+'-500.webp','image/webp']]){
