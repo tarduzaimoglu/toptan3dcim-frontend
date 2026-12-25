@@ -54,7 +54,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   }
   const first=description.find(p=>p.length>=35);
   const intro=first&&first.length<=420?first:first?.match(/^.{30,420}?[.!?](?:\s|$)/)?.[0].trim();
-  const remainingDescription=description.filter(p=>p!==intro);
+  const remainingDescription=description.flatMap(p=>p===intro?[]:intro&&p===first&&p.startsWith(intro)?[p.slice(intro.length).trim()].filter(Boolean):[p]);
   const detailLines=[...new Set([...(product.specs||[]),...(product.bullets||[]),...embeddedTechnical].map(p=>p.trim()).filter(Boolean))];
   const technical=detailLines.filter(line=>/^[^:]{2,45}:\s*\S/.test(line));
   const features=detailLines.filter(line=>!technical.includes(line)&&!description.includes(line));

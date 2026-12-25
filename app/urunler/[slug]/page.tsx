@@ -10,6 +10,7 @@ import ProductPageCatalog from '@/components/products/ProductPageCatalog';
 import { AUTOMOTIVE_GUIDE_SLUG,FIRST_GUIDE_SLUG,guidePath } from "@/lib/guides";
 import { parentCategoryKey,categoryLabel } from "@/lib/products/category-taxonomy";
 import { SHOW_PRICES } from '@/lib/config';
+import { reviewedProduct } from '@/lib/products/editorial-content';
 
 export const revalidate = 10;
 const ORIGIN = 'https://toptan3dcim.com';
@@ -19,7 +20,7 @@ async function resolve(slug: string) {
   const product = await getProductBySlug(slug);
   if (!product) notFound();
   if (product.slug !== slug) permanentRedirect(productPath(product));
-  return product;
+  return reviewedProduct(product);
 }
 
 // Avoid broken words in search and social snippets while retaining the public
@@ -40,45 +41,13 @@ function conciseDescription(value: string, limit = 160): string {
   return (boundary > 0 ? partial.slice(0, boundary) : partial).replace(/[,;:–—]$/, '') + '…';
 }
 
-// Search Console product opportunities: the descriptions summarize their
-// existing visible details and use the live minimum quantity, not a hard-coded
-// sales promise. No price, stock, brand affiliation or delivery claim is added.
-const searchSnippets: Record<string, { detail: string; titleSuffix: string }> = {
-  'cay-bardagi-anahtarlik': {
-    detail: 'İnce belli çay bardağı, tabak ve kaşık detaylı turistik anahtarlık.',
-    titleSuffix: 'Toptan 3D Baskı',
-  },
-  'subaru-anahtarlik': {
-    detail: 'Subaru ambleminden esinlenen siyah-beyaz, petek dokulu 3D baskı anahtarlık.',
-    titleSuffix: 'Toptan 3D Baskı',
-  },
-  'hareketli-tilki-anahtarlik': {
-    detail: 'Turuncu gövdeli, beyaz ve siyah detaylı hareketli tilki figürü biçiminde 3D baskı anahtarlık.',
-    titleSuffix: 'Toptan 3D Baskı',
-  },
-  'benzin-bidonu-anahtarlik': {
-    detail: 'Klasik yakıt bidonu biçiminde, otomotiv ve kamp temalı dekoratif 3D baskı anahtarlık.',
-    titleSuffix: 'Toptan 3D Baskı',
-  },
-  'bmw-anahtarlik': {
-    detail: 'BMW ambleminden esinlenen siyah-beyaz, petek dokulu dekoratif 3D baskı anahtarlık.',
-    titleSuffix: 'Toptan 3D Baskı',
-  },
-  'stanley-termos-anahtarlik': {
-    detail: 'Pipet, kulp ve kapak detaylı termos bardak biçiminde dekoratif 3D baskı anahtarlık.',
-    titleSuffix: 'Toptan 3D Baskı',
-  },
-};
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await resolve((await params).slug);
-  const snippet = searchSnippets[product.slug];
   const minimum = Number(product.minQty);
+  const detail = product.description?.[0] || product.bullets?.[0] || product.title;
   const minimumText = Number.isSafeInteger(minimum) && minimum > 0 ? ` Minimum sipariş: ${minimum}.` : '';
-  const description = snippet
-    ? `${snippet.detail}${minimumText} Toptan alım için teklif isteyin.`
-    : conciseDescription(product.description?.join(' ') || product.bullets?.join(' ') || product.title);
-  const title = `${product.title}${snippet ? ` – ${snippet.titleSuffix}` : ''} | Toptan3Dcim`;
+  const description = conciseDescription(detail, 160 - minimumText.length) + minimumText;
+  const title = `${product.title} – ${product.slug === "cakmak-karisik-paket-48" ? "Teşhir Standı" : "Toptan 3D Baskı"} | Toptan3Dcim`;
   const url = `${ORIGIN}${productPath(product)}`;
   const cover=product.galleryImages?.[0]?.display||product.imageThumbUrl||product.imageUrl;
   const images = cover ? [new URL(cover, ORIGIN).href] : [];
@@ -101,7 +70,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const preview=process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1";
   const url = `${ORIGIN}${productPath(product)}`;
   const categoryUrl = `/products?cats=${encodeURIComponent(product.category)}`;
-  const automotiveGuide = product.category === 'arac-anahtarlik' || product.slug === 'bmw-anahtarlik';
+  const automotiveGuide = product.category === 'arac-anahtarlik' || product.category === 'logo-anahtarlik' || ['hareketli-fren-diski-anahtarlik','hareketli-vites-anahtarlik','motosiklet-hareketli-lastik-anahtarlik','bmw-anahtarlik'].includes(product.slug);
   const breadcrumbs = [{ name: 'Ana sayfa', item: ORIGIN }, { name: 'Ürünler', item: `${ORIGIN}/products` },
     ...(product.categoryTitle ? [{ name: product.categoryTitle, item: `${ORIGIN}${categoryUrl}` }] : []), { name: product.title, item: url }];
   const json = [{ '@context': 'https://schema.org', '@type': SHOW_PRICES ? 'Product' : 'WebPage', name: product.title, url,

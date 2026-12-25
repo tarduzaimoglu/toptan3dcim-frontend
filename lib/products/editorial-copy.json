@@ -1,0 +1,310 @@
+{
+  "benzin-bidonu-anahtarlik": [
+    "Klasik yakıt bidonunun minyatür formunu taşıyan 3D baskı anahtarlık.",
+    "Oto servisleri, kamp mağazaları ve araç aksesuarı satan işletmelerde temalı hediyelik olarak değerlendirilebilir. Gerçek yakıt kabı değildir."
+  ],
+  "buji-anahtarlik": [
+    "Beyaz ve gri detaylarıyla buji formunu yansıtan dekoratif 3D baskı anahtarlık.",
+    "Oto elektrik ve motor bakım servislerinin müşteri hediyeleri için sektörle doğrudan ilişkili bir modeldir. Gerçek yedek parça değildir."
+  ],
+  "duba-anahtarlik": [
+    "Turuncu-beyaz trafik dubası biçiminde minyatür anahtarlık.",
+    "Sürücü kursları, yol güvenliği ekipmanı satıcıları ve otomotiv mağazaları için temalı promosyon olarak kullanılabilir."
+  ],
+  "hava-filtresi-anahtarlik": [
+    "Motor hava filtresinden esinlenen dekoratif 3D baskı anahtarlık.",
+    "Periyodik bakım ve yedek parça temalı mağaza raflarına veya servis müşterilerine yönelik hediyelik siparişlerine uygun bir modeldir; filtreleme işlevi bulunmaz."
+  ],
+  "jant-anahtarlik": [
+    "Beş kollu jant formunda, siyah ve koyu gri tonlarda 3D baskı anahtarlık.",
+    "Jant ve lastik mağazaları araç tutkunlarına yönelik aksesuar raflarında sergileyebilir. Servis müşterisi hediyeliği olarak da değerlendirilebilir."
+  ],
+  "motosiklet-lastik-anahtarlik": [
+    "Lastik dişlerini taşıyan siyah halka formunda motosiklet anahtarlığı.",
+    "Motor aksesuar raflarında lastik ve jant temalı ürünlerle bir araya getirilebilir. Hareketli süspansiyonlu model ayrı bir üründür."
+  ],
+  "stop-tabelasi-anahtarlik": [
+    "Kırmızı ve beyaz STOP trafik tabelası biçiminde 3D baskı anahtarlık.",
+    "Sürücü kursu hediyeleri veya yol temalı aksesuar koleksiyonlarına uygun bir minyatürdür. Trafik işareti yerine kullanılmaz."
+  ],
+  "zarif-kadin-hayalet-biblo": [
+    "Kumaş kıvrımlarını andıran örtülü kadın figürü, beyaz dekoratif biblo.",
+    "Yaklaşık 22 cm olarak kataloglanan heykel, butik dekorasyon raflarında ve sade dekoratif düzenlemelerde sergilenebilir."
+  ],
+  "hareketli-fren-diski-anahtarlik": [
+    "Fren diski görünümünde hareketli, dekoratif 3D baskı anahtarlık.",
+    "Fren bakımı yapan servislerin hediyelik ürünleri veya otomotiv aksesuar rafları için mekanik temalı bir seçenek. Gerçek fren parçası değildir."
+  ],
+  "hareketli-vites-anahtarlik": [
+    "Kırmızı vites topuzu ve 1–5/R işaretli manuel vites formunda hareketli anahtarlık.",
+    "Araba meraklılarına yönelik küçük masaüstü veya çanta aksesuarı olarak da kullanılabilir. Oto servislerinin temalı müşteri hediyeliği seçenekleri arasında değerlendirilebilir."
+  ],
+  "motosiklet-hareketli-lastik-anahtarlik": [
+    "Siyah lastik, jant ve süspansiyon görünümünü birleştiren hareketli motosiklet anahtarlığı.",
+    "Motosiklet aksesuarı satan işletmeler için sabit lastik modeline alternatif bir tasarım. Araç parçası değil, dekoratif minyatürdür."
+  ],
+  "hareketli-axolotl-anahtarlik": [
+    "Axolotl figürünün karakteristik görünümünü hareketli gövdeyle buluşturan 3D baskı anahtarlık.",
+    "Su canlıları temalı hediyelik raflarda palyaço balığı modeliyle birlikte sunulabilir."
+  ],
+  "hareketli-ayi-anahtarlik": [
+    "Hareketli ayı figürü, kahverengi tonlarıyla hayvan temalı anahtarlık koleksiyonuna uygun bir aksesuardır.",
+    "Doğa veya orman hayvanları temalı mağaza sunumlarında küçük bir hediyelik olarak değerlendirilebilir."
+  ],
+  "hareketli-gergedan-anahtarlik": [
+    "Gergedanın boynuzlu silüetini minyatür hareketli figüre taşıyan anahtarlık.",
+    "Safari temalı aksesuar seçkilerinde zürafa ve su aygırı modelleriyle yan yana sunulabilir."
+  ],
+  "hareketli-hippo-anahtarlik": [
+    "Mor gövdeli, hareketli segmentli su aygırı (hippo) anahtarlığı.",
+    "Hayvan figürü koleksiyonlarında farklı renk ve silüet arayan hediyelik eşya mağazaları için bir modeldir."
+  ],
+  "hareketli-kaz-anahtarlik": [
+    "Hareketli kaz figürü biçiminde 3D baskı anahtarlık.",
+    "Kuş temalı aksesuar raflarına eklenebilir; yavru ördek anahtarlığı ile temalı bir ürün grubu oluşturur."
+  ],
+  "hareketli-koepek-anahtarlik": [
+    "Köpek figürü şeklinde hareketli 3D baskı anahtarlık.",
+    "Evcil hayvan temalı hediyelikler satan mağazalarda anahtar veya çanta aksesuarı olarak sunulabilir."
+  ],
+  "hareketli-kuecuek-domuz-anahtarlik": [
+    "Açık pembe gövdeli, siyah göz detaylı hareketli küçük domuz anahtarlığı.",
+    "Çiftlik hayvanları temalı hediyelik koleksiyonlarına renkli bir figür eklemek isteyen işletmeler için uygundur."
+  ],
+  "hareketli-palyaco-baligi-anahtarlik": [
+    "Turuncu gövde, beyaz çizgiler ve siyah yüzgeç detaylı hareketli palyaço balığı anahtarlığı.",
+    "Akvaryum ve deniz temalı hediyelik ürünler arasında dekoratif bir anahtar veya çanta aksesuarıdır."
+  ],
+  "hareketli-tavsan-anahtarlik": [
+    "Tavşan silüetini hareketli 3D baskı figüre dönüştüren anahtarlık.",
+    "Hayvan temalı butik aksesuar koleksiyonlarında ve bahar konseptli hediyelik raflarda değerlendirilebilir."
+  ],
+  "hareketli-tilki-anahtarlik": [
+    "Turuncu gövdeli, beyaz ve siyah detaylı hareketli tilki figürü biçiminde 3D baskı anahtarlık.",
+    "Orman hayvanları temalı ürün seçkisi hazırlayan butik mağazalar, ayı modeliyle birlikte bu figürü de değerlendirebilir."
+  ],
+  "hareketli-timsah-anahtarlik": [
+    "Hareketli timsah figürünün uzun gövde formunu taşıyan anahtarlık.",
+    "Sürüngen ve vahşi yaşam temalı hediyelik aksesuarlar arasında farklı bir silüet sunar."
+  ],
+  "hareketli-triceratops-anahtarlik": [
+    "Boynuzlu Triceratops dinozoru biçiminde hareketli 3D baskı anahtarlık.",
+    "Tarih öncesi hayvan temalı figür ve koleksiyon aksesuarı rafları için dekoratif bir minyatürdür."
+  ],
+  "hareketli-tirtil-anahtarlik": [
+    "Turkuaz gövde ve sarı-turuncu desenli segmentlerden oluşan hareketli tırtıl anahtarlığı.",
+    "Böcek ve doğa temalı hediyelik seçkilerinde renkli figür aksesuarı olarak değerlendirilebilir."
+  ],
+  "hareketli-yavru-ordek-anahtarlik": [
+    "Hareketli yavru ördek figürü biçiminde 3D baskı anahtarlık.",
+    "Kuş ve çiftlik hayvanları temalı hediyelik eşyalarda, kaz modeliyle birlikte küçük bir koleksiyon oluşturabilir."
+  ],
+  "hareketli-zurafa-anahtarlik": [
+    "Sarı gövde ve kahverengi benekleriyle zürafa görünümünü taşıyan hareketli anahtarlık.",
+    "Safari temalı aksesuar seçkileri için gergedan ve su aygırı modelleriyle birlikte değerlendirilebilir."
+  ],
+  "guel-anahtarlik-dueguen-nisan-and-kina-hediyelik-esya": [
+    "Gül tomurcuğu, yeşil sap ve halka detaylı 3D baskı hediyelik anahtarlık.",
+    "Düğün, nişan ve kına gibi toplu davetlerde misafirlere dağıtılacak hediyelikler için tercih edilebilir. Konsept rengi ve sunum biçimini teklif talebinde belirtin."
+  ],
+  "mavi-fiyonk-hediyelik-anahtarlik": [
+    "Açık mavi fiyonk, beyaz kontur ve kalp detaylı hediyelik anahtarlık.",
+    "Bebek mevlidi, doğum günü ve özel davetlerde kartlı sunuma uygun bir tasarımdır. Kart veya paketleme ihtiyacınızı teklif sırasında belirtin."
+  ],
+  "papatya-anahtarlik": [
+    "Beyaz yaprak ve sarı merkezli papatya biçiminde 3D baskı anahtarlık.",
+    "Bahar ve yaz aksesuar koleksiyonlarına uygun olan bu model, çiçek temalı hediyelik veya çanta süsü olarak sunulabilir."
+  ],
+  "pembe-fiyonk-anahtarlik-dugen-nisan-and-baby-shower-hediyelik": [
+    "Pembe fiyonk formunda, beyaz kontur ve kalp detaylı 3D baskı anahtarlık.",
+    "Davet hatıraları ve bebek kutlamalarında kartlı hediyelik sunumları için değerlendirilebilir. Siparişe özel sunum isteklerini teklifte belirtin."
+  ],
+  "audi-anahtarlik": [
+    "Audi'nin dört halkasından esinlenen, siyah petek zeminli beyaz detaylı anahtarlık.",
+    "Yatay gövdesi, dört halkalı amblem görünümünü öne çıkarır. Oto aksesuar raflarında marka temalı dekoratif ürün olarak değerlendirilebilir."
+  ],
+  "bmw-anahtarlik": [
+    "BMW ambleminden esinlenen siyah-beyaz, petek dokulu 3D baskı anahtarlık.",
+    "Yuvarlak gövdesiyle otomobil temalı ürünler arasında yer alır. BMW meraklılarına yönelik hediyelik aksesuar seçkileri için uygundur."
+  ],
+  "ford-anahtarlik": [
+    "Ford yazısından esinlenen oval gövdeli, beyaz kabartma yazı detaylı anahtarlık.",
+    "Siyah petek dokusu ve yatay yazı formu, Ford temalı oto aksesuar seçkilerine uygun bir görünüm verir."
+  ],
+  "honda-anahtarlik": [
+    "Honda ambleminden esinlenen siyah petek zeminli, beyaz dış çerçeveli anahtarlık.",
+    "Otomobil temalı dekoratif aksesuar raflarında Honda meraklılarına yönelik bir ürün olarak değerlendirilebilir."
+  ],
+  "hyundai-anahtarlik": [
+    "Hyundai amblemini andıran oval gövdeli, siyah-beyaz 3D baskı anahtarlık.",
+    "Petek dokulu zemini ve beyaz üst detayıyla marka temalı araç aksesuarı seçkilerine eklenebilir."
+  ],
+  "jeep-anahtarlik": [
+    "Jeep yazısından esinlenen kalın harfli, beyaz çerçeveli siyah anahtarlık.",
+    "Arazi aracı ve off-road temalı hediyelik aksesuar raflarında değerlendirilebilecek yatay bir yazı tasarımıdır."
+  ],
+  "mitsubishi-anahtarlik": [
+    "Mitsubishi ambleminden esinlenen beyaz üst detaylı, siyah petek zeminli anahtarlık.",
+    "Oto aksesuar mağazalarının marka temalı dekoratif ürün gruplarında değerlendirilebilecek bir minyatürdür."
+  ],
+  "nissan-anahtarlik": [
+    "Nissan yazısından esinlenen, dikdörtgen gövdeli beyaz kabartma detaylı anahtarlık.",
+    "Uzun yatay formu ve petek dokulu zemini ile marka temalı otomotiv hediyelikleri arasında değerlendirilebilir."
+  ],
+  "opel-anahtarlik": [
+    "Opel ambleminden esinlenen yuvarlak formda, şimşek detaylı siyah-beyaz anahtarlık.",
+    "Otomotiv aksesuarı satan mağazalarda Opel temalı dekoratif bir anahtar aksesuarı olarak sunulabilir."
+  ],
+  "subaru-anahtarlik": [
+    "Subaru ambleminden esinlenen siyah-beyaz, petek dokulu 3D baskı anahtarlık.",
+    "Beyaz yıldız ve yazı detaylarıyla Subaru meraklılarına yönelik oto aksesuar koleksiyonuna eklenebilir."
+  ],
+  "suzuki-anahtarlik": [
+    "Suzuki ambleminden esinlenen beyaz çerçeveli siyah petek dokulu anahtarlık.",
+    "Hem otomobil hem motosiklet temalı hediyelik aksesuar raflarında Suzuki meraklıları için değerlendirilebilir."
+  ],
+  "volkswagen-anahtarlik": [
+    "Volkswagen ambleminden esinlenen yuvarlak, siyah petek zeminli anahtarlık.",
+    "Beyaz logo detayıyla Volkswagen temalı oto aksesuar koleksiyonlarında kullanılabilecek dekoratif bir modeldir."
+  ],
+  "yamaha-anahtarlik": [
+    "Yamaha yazı ve ambleminden esinlenen kabartma yazılı, siyah-beyaz anahtarlık.",
+    "Motosiklet temalı hediyelikler satan işletmeler için marka görünümünden ilham alan bir aksesuar seçeneğidir."
+  ],
+  "sonsuz-kup-stres-giderici-masa-oyuncagi": [
+    "Katlanarak şekil değiştiren hareketli sonsuzluk küpü, 3D baskı masaüstü aksesuarı.",
+    "Elde çevrilip katlanabilen tasarım, geometrik hareketli figürler veya masaüstü hediyelikleri arasında sunulabilir. Tıbbi bir stres tedavisi ürünü değildir."
+  ],
+  "gotik-tasarim-sac-tokasi": [
+    "Gotik tasarım dilinde dekoratif saç tokası.",
+    "Alternatif moda ve bijuteri koleksiyonlarında temalı aksesuar olarak değerlendirilebilir. Saç yapısına uygunluğu ve tokaların ölçüleri sipariş öncesi netleştirilmelidir."
+  ],
+  "kedi-cubuk-sac-tokasi": [
+    "Kedi temalı çubuklu saç tokası.",
+    "Kedi sevenlere yönelik bijuteri ve hediyelik ürün seçkileri için bir modeldir. Toplu sipariş öncesi çubuk ölçüsü ve saçla uyumunu teyit edin."
+  ],
+  "kedili-tasarim-sac-tokasi": [
+    "Kedi figürünü saç aksesuarına taşıyan dekoratif toka.",
+    "Hayvan temalı bijuteri raflarında değerlendirilebilir. Toka ölçüsü ve tutuş biçimini sipariş öncesi doğrulayın."
+  ],
+  "kus-kemik-sac-tokasi": [
+    "Kuş kemiği formundan esinlenen dekoratif saç tokası.",
+    "Alternatif takı ve saç aksesuarı koleksiyonlarına uygun temalı bir tasarımdır. Kullanım şekli ve boyutlar teklif sırasında doğrulanmalıdır."
+  ],
+  "sac-orgu-sekillendirici": [
+    "Saç örgüsü şekillendirmeye yönelik saç aksesuarı.",
+    "Kuaför ve saç aksesuarı mağazalarının seçkisinde değerlendirilebilir. Örgü tipine uygunluk, ölçü ve kullanım biçimi numune üzerinden doğrulanmalıdır."
+  ],
+  "spiral-sac-tokasi": [
+    "Spiral formuyla öne çıkan dekoratif saç tokası.",
+    "Geometrik saç aksesuarları ve günlük bijuteri koleksiyonlarına eklenebilir. Spiral ölçüsünü ve tutuş biçimini sipariş öncesinde teyit edin."
+  ],
+  "tavsan-kulagi-sac-tokasi": [
+    "Tavşan kulağı görünümünde dekoratif saç tokası.",
+    "Hayvan temalı aksesuar koleksiyonları veya bahar konseptli hediyelik raflarda değerlendirilebilir. Ölçü ve toka mekanizması sipariş öncesinde doğrulanmalıdır."
+  ],
+  "cicek-cubuklu-toka": [
+    "Çiçek formlu, ince çubuklu 3D baskı saç tokası.",
+    "Topuz ve burgu gibi toplu saç modellerini çubuk yardımıyla sabitlemek için tasarlanmıştır. Katalog ölçüsü 15 × 7 × 2 cm; saçla uyumunu sipariş öncesi değerlendirin."
+  ],
+  "oruemcek-agi-sac-tokasi": [
+    "Örümcek ağı formunda, çubuklu mat PLA saç tokası.",
+    "Gotik ve alternatif stil seçkilerinde yarım toplama veya gevşek topuzla kullanılabilecek dekoratif bir modeldir. Katalog ölçüsü 11 × 11 × 4 cm."
+  ],
+  "boks-eldiveni-anahtarlik": [
+    "Kırmızı gövdeli, siyah ve sarı detaylı minyatür boks eldiveni anahtarlığı.",
+    "Boks salonları ve dövüş sporu mağazalarının üye veya etkinlik hediyeleri için spor temalı bir aksesuardır."
+  ],
+  "dumbbell-anahtarlik": [
+    "Siyah ağırlık blokları ve beyaz bağlantı detaylı dambıl biçiminde anahtarlık.",
+    "Fitness salonları ve spor ekipmanı mağazaları için antrenman temalı bir minyatürdür; gerçek ağırlık değildir."
+  ],
+  "hap-anahtarlik": [
+    "Beyaz ve mavi detaylı ilaç kapsülü görünümünde dekoratif anahtarlık.",
+    "Sağlık temalı hediyelik aksesuar koleksiyonlarında değerlendirilebilir. İlaç veya tıbbi ürün değildir; tüketilmez."
+  ],
+  "no-pain-no-gain-anahtarlik": [
+    "Turuncu ağırlık plakası formunda, No Pain No Gain yazılı anahtarlık.",
+    "Spor salonlarının üyelerine yönelik temalı hatıra ve antrenman aksesuarı seçkileri için küçük bir dekoratif modeldir."
+  ],
+  "protein-tozu-anahtarlik": [
+    "Siyah gövde ve sarı kapak detaylı protein tozu kutusu biçiminde anahtarlık.",
+    "Sporcu beslenmesi ürünleri satan mağazalarda shaker ve dambıl temalı hediyeliklerle birlikte değerlendirilebilir. Takviye gıda değildir."
+  ],
+  "shaker-anahtarlik": [
+    "Protein shaker şişesi görünümünde minyatür 3D baskı anahtarlık.",
+    "Fitness aksesuarı raflarında protein tozu kutusu ve dambıl modellerine eşlik edebilecek dekoratif bir temadır. İçecek kabı olarak kullanılmaz."
+  ],
+  "stanley-termos-anahtarlik": [
+    "Pipet, kulp ve kapak detaylı termos bardak biçiminde dekoratif 3D baskı anahtarlık.",
+    "Stanley tarzı termos görünümünden esinlenen minyatür, çanta aksesuarı veya temalı hediyelik olarak değerlendirilebilir. İçecek kabı değildir."
+  ],
+  "siringa-anahtarlik": [
+    "Siyah, beyaz ve sarı detaylı şırınga biçiminde dekoratif 3D baskı anahtarlık.",
+    "Spor salonu mizahı ve sağlık temalı hediyelik aksesuar seçkilerinde değerlendirilebilir. İlaç uygulamak için tasarlanmamıştır; tıbbi cihaz değildir."
+  ],
+  "boeguertlen-dondurma-anahtarlik": [
+    "Mor böğürtlen tonlu, ısırılmış üst detay ve yüz ifadesi taşıyan dondurma anahtarlığı.",
+    "Yazlık hediyelik aksesuarları ve tatlı temalı mağaza seçkilerine çikolata veya limon modelleriyle birlikte eklenebilir. Gıda değildir."
+  ],
+  "donut-anahtarlik": [
+    "Pembe, krem ve siyah detaylarla donut görünümünü taşıyan 3D baskı anahtarlık.",
+    "Tatlı temalı hediyelik raflarda, kafe konseptli aksesuar seçkilerinde ve çanta süsü olarak değerlendirilebilir. Yenilebilir ürün değildir."
+  ],
+  "limonlu-dondurma-anahtarlik": [
+    "Sarı limonlu dondurma görünümünde 3D baskı anahtarlık.",
+    "Turistik hediyelikler ve yazlık aksesuar koleksiyonlarında farklı dondurma temalarıyla birlikte sunulabilir. Dekoratif aksesuardır; gıda değildir."
+  ],
+  "oreo-anahtarlik": [
+    "Kremalı bisküvi görünümünden esinlenen siyah-beyaz 3D baskı anahtarlık.",
+    "Kafe konseptli hediyelik eşya ve tatlı temalı aksesuar raflarında kullanılabilir. Gerçek bisküvi değildir."
+  ],
+  "cikolatali-dondurma-anahtarlik": [
+    "Kahverengi dondurma gövdesi ve beyaz iç dolgu görünümüyle minyatür anahtarlık.",
+    "Isırılmış görünümü ve yüz detayıyla tatlı temalı butik hediyeliklere eklenebilir. Yenilebilir ürün değildir."
+  ],
+  "cilekli-dondurma-anahtarlik": [
+    "Pembe çilek tonlu, ısırılmış üst bölüm ve yüz detaylı dondurma anahtarlığı.",
+    "Yaz temalı bijuteri ve hediyelik raflarında çikolata, limon veya böğürtlen modelleriyle bir renk seçkisi oluşturur. Gıda değildir."
+  ],
+  "beyin-use-it-anahtarlik": [
+    "Beyin formu ve USE IT yazısıyla mizahi bir 3D baskı anahtarlık.",
+    "Eğitim temalı hediyelikler, ofis aksesuarları veya yaratıcı mağaza seçkileri için mesaj içeren dekoratif bir modeldir."
+  ],
+  "ghostface-anahtarlik": [
+    "Ghostface korku filmi karakterinden esinlenen beyaz maskeli ve siyah pelerinli figür anahtarlığı.",
+    "Korku sineması temalı koleksiyonlarda sergilenebilecek bir dekoratif minyatürdür."
+  ],
+  "piksel-balta-anahtarlik": [
+    "Blok hatlı piksel balta biçiminde mavi ve kahverengi detaylı 3D baskı anahtarlık.",
+    "Oyun temalı hediyelik raflarda piksel kazma ve kılıç modelleriyle birlikte sunulabilir. Dekoratif minyatürdür."
+  ],
+  "piksel-kazma-anahtarlik": [
+    "Piksel estetiğiyle kazma biçimini taşıyan mavi-kahverengi 3D baskı anahtarlık.",
+    "Blok oyunları temalı koleksiyonlarda balta ve kılıç aksesuarlarıyla beraber değerlendirilebilir."
+  ],
+  "piksel-kilic-anahtarlik": [
+    "Basamaklı piksel formunda mavi-kahverengi kılıç temalı anahtarlık.",
+    "Oyun kültürü aksesuarları ve dekoratif figür koleksiyonları için bir minyatürdür. Gerçek kılıç değildir."
+  ],
+  "sari-soru-isareti-kup-anahtarlik": [
+    "Sarı küp üzerinde kabartmalı beyaz soru işareti bulunan 3D baskı anahtarlık.",
+    "Klasik platform oyunlarından ilham alan hediyelik aksesuar ve oyun temalı mağaza seçkilerine uygundur."
+  ],
+  "star-wars-storm-trooper-anahtarlik": [
+    "Star Wars Stormtrooper karakterinden esinlenen beyaz zırhlı, siyah detaylı figür anahtarlığı.",
+    "Bilim kurgu ve sinema temalı koleksiyonlara eklenebilecek dekoratif bir minyatürdür."
+  ],
+  "tnt-kup-anahtarlik": [
+    "Blok oyunlarındaki TNT simgesinden esinlenen, kırmızı-beyaz küp biçiminde dekoratif anahtarlık.",
+    "Piksel oyun temalı hediyelikler arasında kullanılabilir. Yalnızca görsel minyatürdür; işlevsel patlayıcı değildir."
+  ],
+  "cay-bardagi-anahtarlik": [
+    "İnce belli çay bardağı, tabak ve kaşık detaylı turistik 3D baskı anahtarlık.",
+    "Çay kültürünü yansıtan küçük bir hediyelik olarak kafe, turistik mağaza ve hatıra eşyası raflarında değerlendirilebilir. Gerçek içecek kabı değildir."
+  ],
+  "cakmak-karisik-paket-48": [
+    "Çakmakların satış noktasında sergilenmesi için açık üstlü kraft karton teşhir standı.",
+    "Mevcut katalog başlığındaki 48'li paket ifadesine ilişkin ürün içeriği ve adet birimini sipariş öncesinde teyit edin."
+  ]
+}
