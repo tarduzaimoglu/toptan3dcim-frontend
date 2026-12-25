@@ -40,7 +40,7 @@ function conciseDescription(value: string, limit = 160): string {
   return (boundary > 0 ? partial.slice(0, boundary) : partial).replace(/[,;:–—]$/, '') + '…';
 }
 
-// Two proven buyer-intent product pages: the descriptions summarize their
+// Search Console product opportunities: the descriptions summarize their
 // existing visible details and use the live minimum quantity, not a hard-coded
 // sales promise. No price, stock, brand affiliation or delivery claim is added.
 const searchSnippets: Record<string, { detail: string; titleSuffix: string }> = {
@@ -50,6 +50,22 @@ const searchSnippets: Record<string, { detail: string; titleSuffix: string }> = 
   },
   'subaru-anahtarlik': {
     detail: 'Subaru ambleminden esinlenen siyah-beyaz, petek dokulu 3D baskı anahtarlık.',
+    titleSuffix: 'Toptan 3D Baskı',
+  },
+  'hareketli-tilki-anahtarlik': {
+    detail: 'Turuncu gövdeli, beyaz ve siyah detaylı hareketli tilki figürü biçiminde 3D baskı anahtarlık.',
+    titleSuffix: 'Toptan 3D Baskı',
+  },
+  'benzin-bidonu-anahtarlik': {
+    detail: 'Klasik yakıt bidonu biçiminde, otomotiv ve kamp temalı dekoratif 3D baskı anahtarlık.',
+    titleSuffix: 'Toptan 3D Baskı',
+  },
+  'bmw-anahtarlik': {
+    detail: 'BMW ambleminden esinlenen siyah-beyaz, petek dokulu dekoratif 3D baskı anahtarlık.',
+    titleSuffix: 'Toptan 3D Baskı',
+  },
+  'stanley-termos-anahtarlik': {
+    detail: 'Pipet, kulp ve kapak detaylı termos bardak biçiminde dekoratif 3D baskı anahtarlık.',
     titleSuffix: 'Toptan 3D Baskı',
   },
 };
@@ -85,6 +101,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const preview=process.env.VERCEL_ENV==="preview"||process.env.TOPTAN_PREVIEW==="1";
   const url = `${ORIGIN}${productPath(product)}`;
   const categoryUrl = `/products?cats=${encodeURIComponent(product.category)}`;
+  const automotiveGuide = product.category === 'arac-anahtarlik' || product.slug === 'bmw-anahtarlik';
   const breadcrumbs = [{ name: 'Ana sayfa', item: ORIGIN }, { name: 'Ürünler', item: `${ORIGIN}/products` },
     ...(product.categoryTitle ? [{ name: product.categoryTitle, item: `${ORIGIN}${categoryUrl}` }] : []), { name: product.title, item: url }];
   const json = [{ '@context': 'https://schema.org', '@type': SHOW_PRICES ? 'Product' : 'WebPage', name: product.title, url,
@@ -103,6 +120,6 @@ export default async function ProductPage({ params, searchParams }: Props) {
     </nav>
     <ProductDetail key={product.id} product={product} preview={preview} />
     </ProductPageCatalog></Suspense>
-    {parentCategoryKey(product.category)==="keychains"&&<p className="mt-7 border-t border-[#DFDAD1] pt-4 text-sm text-[#625D58]">Toptan sipariş hazırlığı için <Link href={guidePath(product.category==="arac-anahtarlik"?AUTOMOTIVE_GUIDE_SLUG:FIRST_GUIDE_SLUG)} className="font-semibold text-[#503A61] hover:underline">{product.category==="arac-anahtarlik"?"oto servis ve galeri anahtarlıkları rehberimizi inceleyin.":"anahtarlık sipariş rehberimizi inceleyin."}</Link></p>}
+    {parentCategoryKey(product.category)==="keychains"&&<p className="mt-7 border-t border-[#DFDAD1] pt-4 text-sm text-[#625D58]">Toptan sipariş hazırlığı için <Link href={guidePath(automotiveGuide?AUTOMOTIVE_GUIDE_SLUG:FIRST_GUIDE_SLUG)} className="font-semibold text-[#503A61] hover:underline">{automotiveGuide?"oto servis ve galeri anahtarlıkları rehberimizi inceleyin.":"anahtarlık sipariş rehberimizi inceleyin."}</Link></p>}
   </section>;
 }
