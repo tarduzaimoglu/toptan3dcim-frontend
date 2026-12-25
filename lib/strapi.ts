@@ -1,3 +1,4 @@
+import {approvedCmsPlateMoq} from '@/lib/products/plate-moq';
 import {localCatalogProducts, localCatalogCategories, mergeLocalCatalog} from "@/lib/products/local-catalog";
 type AnyObj = Record<string, any>;
 import catalogMedia from "@/lib/products/catalog-media.json";
@@ -248,7 +249,7 @@ function mapCatalogProduct(x: AnyObj): any {
         imageThumbUrl: optimizedMedia(imageUrls[0]||null,"card",imageThumbUrls[0]||null,Array.isArray(imgField)?imgField[0]:imgField),
         image: imageUrls[0] || "",
         wholesalePrice: x.wholesalePrice == null ? undefined : Number(x.wholesalePrice),
-        minQty: x?.minQty ?? x?.MinQty ?? x?.min_qty ?? 1,
+        minQty: approvedCmsPlateMoq(x.documentId,x.slug) ?? x?.minQty ?? x?.MinQty ?? x?.min_qty ?? 1,
         bullets: normalizeStringArray(x?.bullets ?? x?.Bullets),
         specs: normalizeStringArray(x?.specs ?? x?.Specs),
         variants: mappedVariants,

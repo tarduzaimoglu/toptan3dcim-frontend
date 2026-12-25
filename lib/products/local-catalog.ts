@@ -50,8 +50,8 @@ const entries: LocalProduct[] = [
     id: 'makerworld-372777', documentId: 'makerworld-372777',
     slug: 'hareketli-stres-yildizi', title: 'Hareketli Stres Yıldızı',
     category: 'viral-oyuncaklar', categoryTitle: 'Viral Oyuncaklar',
-    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 50,
-    createdAtISO: date, updatedAt: date, variants: [],
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: approvedPlateMoq('makerworld-372777')!,
+    createdAtISO: date, updatedAt: '2026-12-25T09:10:00.000Z', variants: [],
     description: [
       'İç içe geçen yıldız halkalarıyla hareketli bir masaüstü aksesuarı. Halkaların birbirinden bağımsız hareket etmesi, elinizde çevirebileceğiniz farklı bir geometrik form oluşturur.',
       'Görsel modelin 3D renderıdır. Renk tercihinizi ve istediğiniz adedi sipariş talebinizle birlikte iletebilirsiniz. Üretim detayları teklif aşamasında netleştirilir.',
