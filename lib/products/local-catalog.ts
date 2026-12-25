@@ -11,6 +11,7 @@ type LocalProduct = Omit<Product, 'category'> & {
 };
 const date = '2026-12-23T02:41:00.000Z';
 const addedDate = '2026-12-24T17:37:34.000Z';
+const newDate = '2026-12-25T08:30:00.000Z';
 function media(slug: string, alternateViews: string[] = []) {
   const galleryImages = [slug, ...alternateViews].map(name => {
     const base = '/catalog-media/makerworld/' + name;
@@ -123,6 +124,48 @@ const entries: LocalProduct[] = [
       ],
     },
     ...media('dumpling-clicker-v3', ['dumpling-clicker-v3-detail']),
+  },
+  {
+    id: 'makerworld-680898', documentId: 'makerworld-680898',
+    slug: 'motor-ariza-lambasi-anahtarlik', title: 'Motor Arıza Lambası Anahtarlık',
+    category: 'arac-anahtarlik', categoryTitle: 'Araç Anahtarlıkları',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
+    createdAtISO: newDate, updatedAt: newDate, variants: [],
+    description: [
+      'Motor arıza uyarısı simgesini anahtarlık formuna taşıyan tek renk 3D baskı tasarımı. Oto servisleri, galeriler ve otomobil meraklılarına yönelik toptan hediyelik seçeneği.',
+      'Anahtarlık olarak halkaya uygun küçük delikli model sunulur. Galeride karşılaştırma için aynı simgenin büyük, ayrı halka deliği bulunmayan modeli de yer alır. Renk ve adet teklifte netleştirilir. Ürün dekoratif aksesuardır; araç arıza tespiti veya ölçüm işlevi yoktur. Anahtarlık bağlantısının dayanımı ve üretim ayrıntıları numuneyle doğrulanır. Görseller modelin dijital renderıdır, gerçek baskı fotoğrafı değildir.',
+    ],
+    bullets: ['Motor uyarısı simgesi temalı tasarım', 'Anahtarlık halkası için delik', 'Tek renk 3D baskı'],
+    specs: ['Üretim yöntemi: 3D baskı', 'Kullanım: dekoratif anahtarlık', 'Baskı: tek renk, AMS gerektirmez'],
+    sourceAttribution: {
+      text: 'Tasarım: OrangeSs (Check engine keychain). Tasarımcı fiziksel baskıların ticari satışına izin verir. Görseller orijinal MakerWorld dijital önizleme geometrisinden bağımsız olarak hazırlandı; geometri değiştirilmedi.',
+      links: [
+        {label: 'Check engine keychain – OrangeSs', url: 'https://makerworld.com/en/models/680898'},
+        {label: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/'},
+      ],
+    },
+    ...media('check-engine-keychain-v1', ['check-engine-keychain-v1-detail']),
+  },
+  {
+    id: 'makerworld-3470075', documentId: 'makerworld-3470075',
+    slug: 'tek-elle-kitap-sayfasi-tutucu', title: 'Tek Elle Kitap Sayfası Tutucu',
+    category: 'islevsel', categoryTitle: 'İşlevsel Ürünler',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
+    createdAtISO: newDate, updatedAt: newDate, variants: [],
+    description: [
+      'Kitabı tek elle açık tutmaya yardımcı olan başparmak delikli, hafif 3D baskı sayfa tutucu. Kitapçılar, okuma kulüpleri ve hediyelik eşya mağazaları için toptan sipariş seçeneği.',
+      'Başparmağı orta açıklığa geçirip iki kanadı açık sayfalara yerleştirerek kullanılır. Tasarımcı iki farklı açıklık seçeneği sunar; uygunluk parmak ve kitap boyutuna göre değerlendirilir. Renk, açıklık seçimi ve üretim ayrıntıları teklif aşamasında netleştirilir. Görseller modelin dijital renderıdır, gerçek baskı fotoğrafı değildir.',
+    ],
+    bullets: ['Başparmak delikli sayfa sabitleme formu', 'Tek elle okumaya yardımcı taşınabilir tasarım', 'İki farklı açıklık seçeneği'],
+    specs: ['Üretim yöntemi: 3D baskı', 'Baskı: tek renk, AMS veya destek gerektirmez', 'Tasarım: iki farklı başparmak açıklığı'],
+    sourceAttribution: {
+      text: 'Tasarım: Tinker Link (Book page holder Free to sell). Tasarımcı değiştirilmemiş fiziksel baskıların ticari satışına ücretsiz izin verir. Görseller orijinal MakerWorld dijital önizleme geometrisinden bağımsız olarak hazırlandı; geometri değiştirilmedi.',
+      links: [
+        {label: 'Book page holder – Tinker Link', url: 'https://makerworld.com/en/models/3470075'},
+        {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
+      ],
+    },
+    ...media('book-page-holder-v1', ['book-page-holder-v1-detail']),
   },
 ];
 export function localCatalogProducts(): LocalProduct[] {

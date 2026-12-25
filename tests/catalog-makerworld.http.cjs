@@ -5,6 +5,8 @@ const entries = [
   ['fotografli-kamera-anahtarlik', 'Fotoğraflı Kamera Anahtarlık', '1037621', 'ambiorix.m', 'kisiye-ozel-anahtarliklar', 'kamera', ['camera-keychain-v3','camera-keychain-v3-two-tone','camera-keychain-v3-detail']],
   ['katlanabilir-telefon-standi-anahtarlik', 'Katlanabilir Telefon Standı Anahtarlık', '1103425', 'Tinker Link', 'temali-anahtarliklar', 'telefon standı', ['foldable-phone-stand-v3','foldable-phone-stand-v3-detail']],
   ['manti-clicker-anahtarlik', 'Mantı Clicker Anahtarlık', '2856613', 'Ada &amp; K', 'hareketli-anahtarliklar-fidgets', 'mantı clicker', ['dumpling-clicker-v3','dumpling-clicker-v3-detail']],
+  ['motor-ariza-lambasi-anahtarlik', 'Motor Arıza Lambası Anahtarlık', '680898', 'OrangeSs', 'arac-anahtarlik', 'motor arıza', ['check-engine-keychain-v1','check-engine-keychain-v1-detail']],
+  ['tek-elle-kitap-sayfasi-tutucu', 'Tek Elle Kitap Sayfası Tutucu', '3470075', 'Tinker Link', 'islevsel', 'kitap sayfası', ['book-page-holder-v1','book-page-holder-v1-detail']],
 ];
 async function get(path) {
   const res = await fetch(origin + path);
@@ -15,7 +17,10 @@ async function main() {
   const sitemap = await (await get('/sitemap.xml')).text();
   const canonicalProducts = [...sitemap.matchAll(/<loc>(https:\/\/toptan3dcim\.com\/urunler\/[^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.equal(new Set(canonicalProducts).size, canonicalProducts.length, 'Duplicate product sitemap entries');
-  assert.ok(canonicalProducts.length >= 84, 'All 81 existing plus 3 approved records must be present');
+  assert.equal(canonicalProducts.length, 86, 'All 84 existing plus 2 approved records must be present');
+  const allUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(allUrls.length, 115, 'Expected 115 sitemap URLs');
+  assert.equal(new Set(allUrls).size, allUrls.length, 'All sitemap URLs unique');
   for (const old of ['isme-ozel-anahtarlik','hareketli-stres-yildizi','cay-bardagi-anahtarlik','subaru-anahtarlik']) {
     assert.ok(canonicalProducts.includes(canonical+'/urunler/'+old), 'Existing record retained: '+old);
   }
@@ -49,6 +54,6 @@ async function main() {
   }
   const all = await (await get('/products')).text();
   for (const [slug] of entries) assert.ok(all.includes('/urunler/'+slug),'Included in public list '+slug);
-  console.log('PASS catalog product count '+canonicalProducts.length+'; previous products retained; 3 approved models only.');
+  console.log('PASS catalog product count '+canonicalProducts.length+'; previous products retained; 5 newly approved models retained.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
