@@ -165,7 +165,7 @@ const entries: LocalProduct[] = [
         {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
       ],
     },
-    ...media('book-page-holder-v1', ['book-page-holder-v1-detail']),
+    ...media('book-page-holder-v2', ['book-page-holder-v2-detail']),
   },
 ];
 export function localCatalogProducts(): LocalProduct[] {

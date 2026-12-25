@@ -6,7 +6,7 @@ const entries = [
   ['katlanabilir-telefon-standi-anahtarlik', 'Katlanabilir Telefon Standı Anahtarlık', '1103425', 'Tinker Link', 'temali-anahtarliklar', 'telefon standı', ['foldable-phone-stand-v3','foldable-phone-stand-v3-detail']],
   ['manti-clicker-anahtarlik', 'Mantı Clicker Anahtarlık', '2856613', 'Ada &amp; K', 'hareketli-anahtarliklar-fidgets', 'mantı clicker', ['dumpling-clicker-v3','dumpling-clicker-v3-detail']],
   ['motor-ariza-lambasi-anahtarlik', 'Motor Arıza Lambası Anahtarlık', '680898', 'OrangeSs', 'arac-anahtarlik', 'motor arıza', ['check-engine-keychain-v1','check-engine-keychain-v1-detail']],
-  ['tek-elle-kitap-sayfasi-tutucu', 'Tek Elle Kitap Sayfası Tutucu', '3470075', 'Tinker Link', 'islevsel', 'kitap sayfası', ['book-page-holder-v1','book-page-holder-v1-detail']],
+  ['tek-elle-kitap-sayfasi-tutucu', 'Tek Elle Kitap Sayfası Tutucu', '3470075', 'Tinker Link', 'islevsel', 'kitap sayfası', ['book-page-holder-v2','book-page-holder-v2-detail']],
 ];
 async function get(path) {
   const res = await fetch(origin + path);

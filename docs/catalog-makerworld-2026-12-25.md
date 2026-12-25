@@ -29,3 +29,9 @@ Source-only quote records follow the existing merge mechanism; prior 84 products
 - a5d0e04ad93601ad01639e219c9b4abe12829c4203845530ff00e41febeadc4a  public/catalog-media/makerworld/check-engine-keychain-v1-original.png
 - c5a55ab0e95606ee5623e17d4be2e49102d17b1e80c03e7cce0d9dd81ca314b1  public/catalog-media/makerworld/book-page-holder-v1-detail-original.png
 - a1b5f20fe86b76e2134532a01244b77afe4bf37b895dadf52c6af93b419501e0  public/catalog-media/makerworld/book-page-holder-v1-original.png
+
+### Book-holder gallery refinement (v2)
+The unchanged original preview mesh is re-rendered with stronger visible FDM surface characteristics: illustrative 0.28 mm deposited-layer rhythm, top-surface paths, contrast and directional lighting. No manufactured sample is claimed. The v1 URLs remain available but the gallery uses v2 files to avoid cached media. The Check Engine product and imagery remain unchanged.
+
+- 6848aa6145d42714a02eb22baf531edca9eaed59a2d3683cfe2a18be6d1da7a9  public/catalog-media/makerworld/book-page-holder-v2-detail-original.png
+- e12b21149cfecfe2ea7e1dd2a154ecdd5c9aa46845e9847cb68fbf2288093605  public/catalog-media/makerworld/book-page-holder-v2-original.png
