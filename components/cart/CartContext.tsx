@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useRef, useCallback } from "react";
 import { SHOW_MEMBERSHIP_UI } from '@/lib/config';
 import { isLocalCatalogId } from '@/lib/products/local-catalog-id';
+import { approvedPlateMoq } from '@/lib/products/plate-moq';
 import { accountRequest } from '@/lib/account-client';
 import type { Product } from "@/lib/products/types";
 import { discountPerUnitTRY, effectiveUnitPriceTRY } from "@/lib/pricing";
@@ -149,7 +150,8 @@ function normalizeStoredItems(input: unknown): CartItem[] {
     if (!productId || !rowId) continue; // ayrıştırılamayan satır sessizce düşürülür
 
     // Her ürünün kendi min sınırını normalize et
-    const minAllowed = typeof p.minQty === "number" ? p.minQty : CART_MIN_QTY;
+    const currentPlateMin = approvedPlateMoq(productId);
+    const minAllowed = currentPlateMin ?? (typeof p.minQty === "number" ? p.minQty : CART_MIN_QTY);
     const qty = dynamicClamp(Number(it.qty), minAllowed);
 
     const product = {
@@ -157,7 +159,7 @@ function normalizeStoredItems(input: unknown): CartItem[] {
       title,
       imageUrl: p.imageUrl,
       wholesalePrice: p.wholesalePrice,
-      minQty: p.minQty,
+      minQty: currentPlateMin ?? p.minQty,
     } as Product;
 
     normalized.push({ id: rowId, productId, variant, qty, product });
@@ -358,7 +360,8 @@ export function CartProvider({ children,preview=false }: { children: React.React
           catch (e) { if (generation === state.current.generation) setWarnings([e instanceof Error ? e.message : 'Ürün eklenemedi.']); }
         }); return;
       }
-      const minQtyRule = payload.minQty ?? CART_MIN_QTY;
+      const currentPlateMin = approvedPlateMoq(payload.id);
+      const minQtyRule = currentPlateMin ?? payload.minQty ?? CART_MIN_QTY;
       const incomingQty = dynamicClamp(payload.qty ?? minQtyRule, minQtyRule);
       const incomingBasePrice = isLocalCatalogId(payload.id) ? undefined : typeof payload.price === "number" ? payload.price : FALLBACK_UNIT_PRICE;
       const variant = payload.variant ?? null;
@@ -371,13 +374,13 @@ export function CartProvider({ children,preview=false }: { children: React.React
         if (idx >= 0) {
           const copy = [...prev];
           const existing = copy[idx];
-          const min = existing.product?.minQty ?? CART_MIN_QTY;
+          const min = currentPlateMin ?? existing.product?.minQty ?? CART_MIN_QTY;
           const nextQty = dynamicClamp((existing.qty || min) + incomingQty, min);
 
           copy[idx] = {
             ...existing,
             qty: nextQty,
-            product: { ...existing.product, wholesalePrice: incomingBasePrice, minQty: payload.minQty }
+            product: { ...existing.product, wholesalePrice: incomingBasePrice, minQty: currentPlateMin ?? payload.minQty }
           };
           return copy;
         }
@@ -387,7 +390,7 @@ export function CartProvider({ children,preview=false }: { children: React.React
           title: payload.title,
           imageUrl: payload.image,
           wholesalePrice: incomingBasePrice,
-          minQty: payload.minQty,
+          minQty: currentPlateMin ?? payload.minQty,
         } as Product;
 
         return [...prev, { id: rowId, productId: payload.id, variant, product, qty: incomingQty }];
