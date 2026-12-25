@@ -16,9 +16,19 @@ const entries = [
   ['klavye-tusu-tipi-clicker-anahtarlik','Klavye Tuşu Tipi Clicker Anahtarlık','3560797','Duck','hareketli-anahtarliklar-fidgets','klavye tuşu',['klavye-tusu-tipi-clicker-anahtarlik-final-3d-baski-v2','klavye-tusu-tipi-clicker-anahtarlik-3d-baski-detay-v2']],
 ];
 const plateMoq = { '680898': 49, '3470075': 20, '3530021': 3, '2401366': 47, '3232578': 24, '194146': 1, '108490': 7, '1138840': 17, '3560797': 45 };
-const creatorPhotos = {
-  '680898': [['check-engine-keychain-source-comparison','jpg','OrangeSs · Tasarımcı fotoğrafı. Küçük halka delikli model sol altta','Üç turuncu motor uyarısı simgesi']],
-  '3470075': [['book-page-holder-source-use','png','Tinker Link · Tasarımcının kullanım fotoğrafı','Açık bir kitabın iki sayfasını'],['book-page-holder-source-batch','jpg','Tinker Link · Tasarımcı fotoğrafı','Farklı renklerde ve başparmak açıklıklarında']],
+const actualPhotos = {
+ '1037621': [['fotografli-kamera-anahtarlik-fotograf','jpg'],['fotografli-kamera-anahtarlik-fotograf-detay','jpg']],
+ '1103425': [['katlanabilir-telefon-standi-anahtarlik-fotograf','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-kullanim','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-katli','jpg']],
+ '2856613': [['manti-clicker-anahtarlik-fotograf','jpg']],
+ '680898': [['motor-ariza-lambasi-anahtarlik-fotograf','jpg','check-engine-keychain-source-comparison']],
+ '3470075': [['book-page-holder-source-use','png'],['book-page-holder-source-batch','jpg']],
+ '3530021': [['viral-hamam-bocegi-figur-creator-front','jpg'],['viral-hamam-bocegi-figur-creator-side','jpg']],
+ '2401366': [['kapibara-figur-creator-group','jpg']],
+ '3232578': [['hareketli-iskelet-anahtarlik-creator-cover','jpg'],['hareketli-iskelet-anahtarlik-creator-hand','jpg']],
+ '194146': [['doner-anahtarlik-teshir-standi-fotograf','png'],['doner-anahtarlik-teshir-standi-fotograf-detay','png']],
+ '108490': [['yedi-kancali-duvar-anahtar-askiligi-fotograf','png'],['yedi-kancali-duvar-anahtar-askiligi-fotograf-detay','png']],
+ '1138840': [['kisiye-ozel-tr-plaka-anahtarlik-fotograf','png'],['kisiye-ozel-tr-plaka-anahtarlik-fotograf-detay','png']],
+ '3560797': [['klavye-tusu-tipi-clicker-creator-cover','jpg'],['klavye-tusu-tipi-clicker-creator-parts','jpg']],
 };
 async function get(path) {
   const res = await fetch(origin + path);
@@ -44,42 +54,41 @@ async function main() {
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+path+'"'), 'Self-canonical '+path);
     assert.ok(html.includes('https://makerworld.com/en/models/'+id), 'Creator source '+path);
     assert.ok(html.includes(author), 'Creator credit '+path);
-    assert.ok(html.includes('Model görseli · 3D render'), 'Render disclosure '+path);
+    assert.match(html,/(Tasarımcı|Tasarımcının|Tasarımcıya ait).*fotoğraf/i,'Creator photo disclosure '+path);
+    assert.ok(!html.includes('Model görseli · 3D render'), 'No stale render disclosure '+path);
     assert.ok(html.includes('WhatsApp ile teklif iste'), 'Quote flow '+path);
     const min = plateMoq[id] || 12;
     const input = html.match(/<input[^>]*id="product-quantity"[^>]*>/)?.[0] || '';
     assert.ok(input.includes('min="'+min+'"') && input.includes('value="'+min+'"'), 'Exact MOQ input '+path);
     assert.ok(html.includes(encodeURIComponent('Sipariş miktarı: '+min)), 'WhatsApp quote quantity '+path);
-    for(const [photo,ext,caption,alt] of creatorPhotos[id] || []) {
-      assert.ok(html.includes(photo+'-500.webp'), 'Supplementary thumbnail '+photo);
-      assert.ok(html.includes(caption), 'Accurate creator photo caption '+photo);
-      assert.ok(html.includes(alt), 'Accurate creator photo alt '+photo);
-      for(const [suffix,type] of [['-original.'+ext,ext==='jpg'?'image/jpeg':'image/png'],['-1280.webp','image/webp'],['-500.webp','image/webp']]) {
-        const response = await get('/catalog-media/makerworld/'+photo+suffix);
-        assert.equal(response.headers.get('content-type')?.split(';')[0],type);
-        assert.ok((await response.arrayBuffer()).byteLength>1000,'Photo valid '+photo+suffix);
+    const photos=actualPhotos[id]; assert.ok(photos?.length, 'Actual source photos mapped '+path);
+    const primary=photos[0][0];
+    assert.ok(html.includes('property="og:image" content="'+canonical+'/catalog-media/makerworld/'+primary+'-1280.webp"'), 'OG photo primary '+path);
+    assert.ok(html.includes('name="twitter:image" content="'+canonical+'/catalog-media/makerworld/'+primary+'-1280.webp"'), 'Share image photo primary '+path);
+    const imgTags=[...html.matchAll(/<img[^>]*>/g)].map(m=>m[0]);
+    assert.ok(imgTags.some(x=>x.includes(primary+'-1280.webp')&&/alt="[^"]+"/.test(x)),'Primary display source photo with alt '+path);
+    for(const [photo,ext,originalName=photo] of photos) {
+      assert.ok(html.includes(photo+'-500.webp'),'Photo thumb assigned '+photo);
+      assert.ok(imgTags.some(x=>x.includes(photo+'-500.webp')&&/alt="[^"]+"/.test(x)),'Photo thumbnail has actual alt '+photo);
+      assert.ok(html.includes(originalName+'-original.'+ext),'Explicit zoom path retained '+photo);
+      assert.ok(!imgTags.some(x=>x.includes(originalName+'-original.'+ext)),'Original not loaded in regular img tags '+photo);
+      for(const [file,type] of [[originalName+'-original.'+ext,ext==='jpg'?'image/jpeg':'image/png'],[photo+'-1280.webp','image/webp'],[photo+'-500.webp','image/webp']]){
+        const res=await get('/catalog-media/makerworld/'+file);assert.equal(res.headers.get('content-type')?.split(';')[0],type);assert.ok((await res.arrayBuffer()).byteLength>1000,'Actual source photo valid '+file);
       }
     }
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1]));
     assert.ok(schemas.some(s=>s['@type']==='WebPage'&&s.name===title), 'Quote-only WebPage '+path);
     assert.ok(schemas.some(s=>s['@type']==='BreadcrumbList'), 'Breadcrumb '+path);
     assert.ok(!schemas.some(s=>s['@type']==='Offer'||s.offers||s.aggregateRating), 'No invented price, stock or reviews '+path);
-    assert.ok(html.includes(images[0]+'-1280.webp'), 'Display image used '+path);
-    for (const name of images) {
-      for (const [suffix,type] of [['-original.png','image/png'],['-1280.webp','image/webp'],['-500.webp','image/webp']]) {
-        const media = await get('/catalog-media/makerworld/'+name+suffix);
-        assert.equal(media.headers.get('content-type')?.split(';')[0],type);
-        assert.ok((await media.arrayBuffer()).byteLength>1000,'Non-empty product media '+name+suffix);
-      }
-    }
     const categoryHtml = await (await get('/products?cats='+category+'&q='+encodeURIComponent(query))).text();
     assert.ok(categoryHtml.includes(path), 'Local record discoverable from catalogue category/search: '+path);
+    assert.ok(categoryHtml.includes(primary+'-500.webp'), 'Catalogue exact creator photo thumbnail '+path);
     const rel = await (await get('/api/products/related?slug='+slug+'&page=1')).json();
     assert.ok(Array.isArray(rel.products)&&rel.products.every(p=>p.slug!==slug),'Related excludes self '+path);
-    console.log('PASS PDP, canonical, quote, attribution, gallery/media, category/search, related: '+path);
+    console.log('PASS actual photo PDP, canonical, quote, attribution, OG/share, thumbnail/display/original, category/search, related: '+path);
   }
   const all = await (await get('/products')).text();
   for (const [slug] of entries) assert.ok(all.includes('/urunler/'+slug),'Included in public list '+slug);
-  console.log('PASS catalog product count '+canonicalProducts.length+'; previous products retained; 7 approved additions (12 recent audited MakerWorld pages).');
+  console.log('PASS catalog product count '+canonicalProducts.length+'; 12 actual creator-photo records, previous products retained.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
