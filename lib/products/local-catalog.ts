@@ -14,6 +14,7 @@ const date = '2026-12-23T02:41:00.000Z';
 const addedDate = '2026-12-24T17:37:34.000Z';
 const newDate = '2026-12-25T08:30:00.000Z';
 const sevenDate = '2026-12-25T09:19:00.000Z';
+const feedbackDate = '2026-12-25T16:23:01.093Z';
 type CreatorPhoto = { name: string; ext: 'png' | 'jpg'; alt: string; caption: string; originalName?: string };
 function media(slug: string, alternateViews: string[] = [], photos: CreatorPhoto[] = [], studioAlts: string[] = []) {
   const galleryImages: NonNullable<Product['galleryImages']> = [slug, ...alternateViews].map((name,i) => {
@@ -32,8 +33,8 @@ function media(slug: string, alternateViews: string[] = [], photos: CreatorPhoto
   };
 }
 
-// Creator-authorized printed-product photographs; keep original for explicit zoom and
-// optimized source-photo previews for all cards, gallery, OG and share metadata.
+// Captioned creator-authorized photos and clearly disclosed illustrative covers;
+// keep original for explicit zoom and optimized previews for cards/gallery/OG.
 function photoMedia(photos: CreatorPhoto[]) {
   const galleryImages: NonNullable<Product['galleryImages']> = photos.map(photo => {
     const base = '/catalog-media/makerworld/' + photo.name;
@@ -49,14 +50,21 @@ const entries: LocalProduct[] = [
     slug: 'isme-ozel-anahtarlik', title: 'İsme Özel Anahtarlık',
     category: 'kisiye-ozel-anahtarliklar', categoryTitle: 'Kişiye Özel Anahtarlıklar',
     subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
-    createdAtISO: date, updatedAt: date, variants: [],
+    createdAtISO: date, updatedAt: feedbackDate, variants: [],
     description: [
       'İstediğiniz isim veya kısa yazıya göre kişiselleştirilen 3D baskı anahtarlık, etkinlik hediyeleri ve mağazalarda toplu siparişler için farklı isimlerle hazırlanabilir.',
-      'Görsel kişiselleştirmeyi anlatan örnek tasarım renderıdır; üretilecek isme özel ürünün gerçek baskı fotoğrafı değildir. Sipariş talebinize istediğiniz isimleri, adedi ve renk tercihinizi ekleyebilirsiniz. Yazı uzunluğuna göre ölçü, üretim detayları ve renk seçenekleri teklif aşamasında netleştirilir.',
+      'Farklı isimlere ait tasarım görselleştirmeleri gerçek baskı fotoğrafı değildir. Sipariş talebinize istediğiniz isimleri, adedi ve renk tercihinizi ekleyebilirsiniz. Yazı uzunluğuna göre ölçü, üretim detayları ve renk seçenekleri teklif aşamasında netleştirilir.',
     ],
     bullets: ['Kişiselleştirilebilir isim veya kısa yazı', 'Toplu etkinlik ve hediyelik siparişlerine uygun tasarım'],
     specs: ['Üretim: 3D baskı', 'Kişiselleştirme: İsim veya kısa yazı'],
-    ...media('name-keychain-v1'),
+    sourceAttribution: {
+      text: 'Tasarım: Th3D.br (Custom Name Keychain Generator), CC0 1.0. Kapak görseli Toptan3Dcim için yapay zekâ destekli tasarım görselleştirmesidir.',
+      links: [{label:'Custom Name Keychain Generator - Th3D.br',url:'https://makerworld.com/en/models/2810863-custom-name-keychain-generator'},{label:'CC0 1.0',url:'https://creativecommons.org/publicdomain/zero/1.0/'}],
+    },
+    ...photoMedia([
+      {name:'name-keychain-feedback',ext:'png',alt:'Dokuz farklı isimli siyah tabanlı beyaz yazılı anahtarlık tasarımı',caption:'Yapay zekâ destekli tasarım görselleştirmesi; gerçek baskı fotoğrafı değildir.'},
+      {name:'name-keychain-v1',ext:'png',alt:'MERT yazılı tek anahtarlık tasarımı',caption:'Örnek kişiselleştirme tasarımı - 3D render.'},
+    ]),
   },
   {
     id: 'makerworld-372777', documentId: 'makerworld-372777',
@@ -134,21 +142,22 @@ const entries: LocalProduct[] = [
     slug: 'manti-clicker-anahtarlik', title: 'Mantı Clicker Anahtarlık',
     category: 'hareketli-anahtarliklar-fidgets', categoryTitle: 'Hareketli Anahtarlıklar',
     subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: 12,
-    createdAtISO: addedDate, updatedAt: addedDate, variants: [],
+    createdAtISO: addedDate, updatedAt: feedbackDate, variants: [],
     description: [
       'Sepetli mantı biçiminde, basıldığında mekanik tıklama sesi veren eğlenceli bir anahtarlık tasarımı. Ayrı basılan parçalar ve mekanik klavye anahtarıyla monte edilen bir aksesuar olarak tasarlanmıştır.',
-      'Mekanik switch ve montaj uyumu, yapışma, anahtarlık bağlantısı ve renkler numune ile doğrulanır. Fotoğraflar tasarımcıya ait izinli gerçek baskı örnekleridir.',
+      'Mekanik switch ve montaj uyumu, yapışma, anahtarlık bağlantısı ve renkler numune ile doğrulanır. Kapak görseli kaynak tasarım esaslı kullanım görselleştirmesidir; galeride tasarımcıya ait izinli gerçek baskı fotoğrafı bulunur.',
     ],
     bullets: ['Mantı temalı mekanik tıklama aksesuarı', 'Ayrı basılan parçaların montajı', 'Anahtarlık bağlantılı minyatür sepet'],
     specs: ['Üretim yöntemi: 3D baskı ve mekanik montaj', 'Mekanizma: mekanik klavye anahtarı'],
     sourceAttribution: {
-      text: 'Tasarım: Ada & K (Squishy Dumpling Fidget Clickers Free to sell). Tasarımcı değiştirilmemiş fiziksel baskıların ticari satışına izin verir; model dosyaları yeniden yayımlanmaz. Fotoğraflar tasarımcının izinli orijinal ürün fotoğraflarıdır.',
+      text: 'Tasarım: Ada & K (Squishy Dumpling Fidget Clickers Free to sell). Tasarımcı değiştirilmemiş fiziksel baskıların ticari satışına izin verir; model dosyaları yeniden yayımlanmaz. Galeride Ada & K’nın izinli orijinal ürün fotoğrafı korunmuştur. Kapak yapay zekâ destekli kullanım görselleştirmesidir.',
       links: [
         {label: 'Squishy Dumpling Fidget Clickers – Ada & K', url: 'https://makerworld.com/en/models/2856613#profileId-3535589'},
         {label: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/'},
       ],
     },
     ...photoMedia([
+      {name:'manti-clicker-feedback',ext:'png',alt:'Boncuklu anahtarlık bağlantısıyla açık ve kapalı sepetli mantı clicker örnekleri',caption:'Kaynak modele ve tasarımcı fotoğrafına dayalı yapay zekâ destekli kullanım görselleştirmesi; renk ve bağlantı örnektir. Gerçek baskı fotoğrafı değildir.'},
       {"name": "manti-clicker-anahtarlik-fotograf", "ext": "jpg", "alt": "Elde tutulan kapalı mantı clicker sepetinin boncuklu anahtarlık bağlantılı gerçek baskısı", "caption": "Ada & K · Tasarımcının anahtarlıklı sepet profiline ait kapalı model fotoğrafı; bağlantı örnektir."},
     ]),
   },
@@ -225,18 +234,19 @@ const entries: LocalProduct[] = [
     slug: 'doner-anahtarlik-teshir-standi', title: 'Döner Anahtarlık Teşhir Standı',
     category: 'standlar', categoryTitle: 'Standlar',
     subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: approvedPlateMoq('makerworld-194146')!,
-    createdAtISO: sevenDate, updatedAt: sevenDate, variants: [],
+    createdAtISO: sevenDate, updatedAt: feedbackDate, variants: [],
     description: [
       'Mağaza rafı, satış tezgâhı ve fuarlarda anahtarlıkları düzenli sergilemek için sekiz kollu döner teşhir standı.',
-      'Çentikli sekiz kola anahtarlık halkaları yerleştirilebilir. Dairesel taban, orta mil ve üst çark ayrı basılıp geçmeli birleştirilir; tasarımcı montajda yapıştırıcı gerekmediğini belirtir. Tek katlı temel model ve renk teklifte netleşir. Tasarımcıya ait gerçek fotoğraflardaki anahtarlıklar ve metal halkalar örnek teşhir elemanıdır, standın parçası değildir.',
+      'Çentikli sekiz kola anahtarlık halkaları yerleştirilebilir. Dairesel taban, orta mil ve üst çark ayrı basılıp geçmeli birleştirilir; tasarımcı montajda yapıştırıcı gerekmediğini belirtir. Tek katlı temel model ve renk teklifte netleşir. Kapak kullanım görselleştirmesidir; galeride tasarımcıya ait gerçek fotoğraflar da bulunur. Görsellerdeki anahtarlıklar ve metal halkalar örnek teşhir elemanıdır, standın parçası değildir.',
     ],
     bullets: ['Sekiz çentikli teşhir kolu', 'Döner, tek katlı tasarım', 'Ayrı basılan üç parçalı montaj'],
     specs: ['Üretim: FDM 3D baskı', 'Önizleme ölçüleri: yaklaşık 150 mm taban çapı, 180 mm üst kol açıklığı, 151 mm monte yükseklik', 'Baskı: tek renk, AMS gerektirmez', 'Montaj: geçmeli üç parça; gerçek uyum numuneyle doğrulanır'],
     sourceAttribution: {
-      text: 'Tasarım: Wickieprints (Keychain Display Rotating and Stackable). Model CC BY 4.0 kapsamındadır. Fotoğraflar tasarımcı Wickieprints’e ait izinli orijinal görsellerdir.',
+      text: 'Tasarım: Wickieprints (Keychain Display Rotating and Stackable). Model CC BY 4.0 kapsamındadır. Galeride tasarımcı Wickieprints’e ait izinli orijinal fotoğraflar korunmuştur. Kapak yapay zekâ destekli kullanım görselleştirmesidir.',
       links: [{label:'Keychain Display Rotating and Stackable – Wickieprints', url:'https://makerworld.com/en/models/194146-keychain-display-rotating-and-stackable'},{label:'CC BY 4.0',url:'https://creativecommons.org/licenses/by/4.0/'}],
     },
     ...photoMedia([
+      {name:'stand-feedback',ext:'png',alt:'Döner anahtarlık standının kancalarında çeşitli anahtarlıklarla dolu örnek kullanımı',caption:'Tasarımcı fotoğrafından hazırlanmış yapay zekâ destekli kullanım görselleştirmesi; stand dışındaki anahtarlıklar dahil değildir.'},
       {"name": "doner-anahtarlik-teshir-standi-fotograf", "ext": "png", "alt": "Tek katlı sekiz kollu gri döner anahtarlık standı üzerinde örnek anahtarlıklar", "caption": "Wickieprints · Tasarımcı fotoğrafı; teşhirdeki anahtarlıklar ve halkalar dahil değildir."},
       {"name": "doner-anahtarlik-teshir-standi-fotograf-detay", "ext": "png", "alt": "Tek katlı siyah döner anahtarlık standının masaüstü kullanım örneği", "caption": "Wickieprints · Tasarımcının stand kullanım fotoğrafı; aksesuarlar örnektir."},
     ]),

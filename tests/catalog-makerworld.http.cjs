@@ -17,13 +17,13 @@ const plateMoq = { '680898': 49, '3470075': 20, '3530021': 3, '2401366': 47, '32
 const actualPhotos = {
  '1037621': [['fotografli-kamera-anahtarlik-fotograf','jpg'],['fotografli-kamera-anahtarlik-fotograf-detay','jpg']],
  '1103425': [['katlanabilir-telefon-standi-anahtarlik-fotograf','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-kullanim','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-katli','jpg']],
- '2856613': [['manti-clicker-anahtarlik-fotograf','jpg']],
+ '2856613': [['manti-clicker-feedback','png'],['manti-clicker-anahtarlik-fotograf','jpg']],
  '680898': [['motor-ariza-lambasi-anahtarlik-fotograf','jpg','check-engine-keychain-source-comparison']],
  '3470075': [['book-page-holder-source-use','png'],['book-page-holder-source-batch','jpg']],
  '3530021': [['viral-hamam-bocegi-figur-creator-front','jpg'],['viral-hamam-bocegi-figur-creator-side','jpg']],
  '2401366': [['kapibara-figur-creator-group','jpg']],
  '3232578': [['hareketli-iskelet-anahtarlik-creator-cover','jpg'],['hareketli-iskelet-anahtarlik-creator-hand','jpg']],
- '194146': [['doner-anahtarlik-teshir-standi-fotograf','png'],['doner-anahtarlik-teshir-standi-fotograf-detay','png']],
+ '194146': [['stand-feedback','png'],['doner-anahtarlik-teshir-standi-fotograf','png'],['doner-anahtarlik-teshir-standi-fotograf-detay','png']],
  '108490': [['yedi-kancali-duvar-anahtar-askiligi-fotograf','png'],['yedi-kancali-duvar-anahtar-askiligi-fotograf-detay','png']],
  '1138840': [['kisiye-ozel-tr-plaka-anahtarlik-fotograf','png'],['kisiye-ozel-tr-plaka-anahtarlik-fotograf-detay','png']],
  '3560797': [['klavye-tusu-tipi-clicker-creator-cover','jpg'],['klavye-tusu-tipi-clicker-creator-parts','jpg']],
@@ -54,6 +54,7 @@ async function main() {
     assert.ok(html.includes(author), 'Creator credit '+path);
     assert.match(html,/(Tasarımcı|Tasarımcının|Tasarımcıya ait).*fotoğraf/i,'Creator photo disclosure '+path);
     assert.ok(!html.includes('Model görseli · 3D render'), 'No stale render disclosure '+path);
+    if (['2856613','194146'].includes(id)) assert.ok(html.includes('yapay zekâ destekli kullanım görselleştirmesi'), 'Illustrative cover disclosure '+path);
     assert.ok(html.includes('WhatsApp ile teklif iste'), 'Quote flow '+path);
     const min = plateMoq[id] || 12;
     const input = html.match(/<input[^>]*id="product-quantity"[^>]*>/)?.[0] || '';

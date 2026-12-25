@@ -36,6 +36,30 @@ const functional='\u0130\u015flevsel';
   for(const slug of hidden)assert.equal(await page.locator('a[href*="/urunler/'+slug+'"]').count(),0,label+' related figures excluded');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),label+' PDP horizontal overflow');
   console.log('PASS '+label+' functional filter action, correct products, card MOQ hidden, click to PDP exact MOQ, recommendations, overflow');
+  for(const [slug,stem,legacy] of [
+   ['isme-ozel-anahtarlik','name-keychain-feedback','name-keychain-v1'],
+   ['manti-clicker-anahtarlik','manti-clicker-feedback','manti-clicker-anahtarlik-fotograf'],
+   ['doner-anahtarlik-teshir-standi','stand-feedback','doner-anahtarlik-teshir-standi-fotograf']]){
+    await page.goto(origin+'/urunler/'+slug);
+    const zoom=page.getByRole('button',{name:'\u00dcr\u00fcn g\u00f6rselini b\u00fcy\u00fct'});
+    const cover=zoom.locator('img[src*="'+stem+'-1280.webp"]');
+    await cover.waitFor();
+    await cover.evaluate(img=>img.decode());
+    assert.ok(await cover.evaluate(img=>img.complete&&img.naturalWidth>=1000),'Rendered cover '+slug);
+    await zoom.click();
+    const zoomImage=page.getByRole('dialog').locator('img[src*="'+stem+'-original.png"]');
+    await zoomImage.waitFor();
+    await zoomImage.evaluate(img=>img.decode());
+    assert.ok(await zoomImage.evaluate(img=>img.naturalWidth>=1000),'Rendered original zoom '+slug);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button',{name:'2. g\u00f6rsel',exact:true}).click();
+    const second=zoom.locator('img[src*="'+legacy+'-1280.webp"]');
+    await second.waitFor(); await second.evaluate(img=>img.decode());
+    assert.ok(await second.evaluate(img=>img.naturalWidth>0),'Retained secondary original '+slug);
+    await page.getByRole('button',{name:'1. g\u00f6rsel',exact:true}).click();
+    if(process.env.CATALOG_TEST_SCREENSHOTS)await page.screenshot({path:process.env.CATALOG_TEST_SCREENSHOTS+'/'+label+'-'+slug+'.png',fullPage:false});
+   }
+   console.log('PASS '+label+' three new covers decoded, explicit zoom original and prior gallery preserved');
   await context.close();
  }
  }finally{await browser.close()}
