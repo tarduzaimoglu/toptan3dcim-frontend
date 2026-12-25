@@ -346,13 +346,18 @@ const entries: LocalProduct[] = [
     ]),
   },
 ];
-export function localCatalogProducts(): LocalProduct[] {
-  return SHOW_PRICES || SHOW_MEMBERSHIP_UI ? [] : entries;
+// Explicit, reversible merchandising pause. Records and source media are retained;
+// enforce the same exclusion even if these slugs are subsequently migrated to Strapi.
+const temporarilyHiddenProducts = new Set(['viral-hamam-bocegi-figur', 'kapibara-figur']);
+export function isCatalogProductVisible(slug?:string):boolean {
+  return !slug || !temporarilyHiddenProducts.has(slug);
 }
-export const localCatalogCategories = () => localCatalogProducts().length ? [
-  {key:'kisiye-ozel-anahtarliklar',label:'Kişiye Özel Anahtarlıklar'}
-] : [];
+export function localCatalogProducts(): LocalProduct[] {
+  return SHOW_PRICES || SHOW_MEMBERSHIP_UI ? [] : entries.filter(p=>isCatalogProductVisible(p.slug));
+}
+export const localCatalogCategories = () => [...new Map(localCatalogProducts().map(p=>[p.category,{key:p.category,label:p.categoryTitle||p.category}] as const)).values()];
 export function mergeLocalCatalog<T extends {slug?:string}>(cms:T[],local:T[]): T[] {
-  const known = new Set(cms.map(p=>p.slug).filter(Boolean));
-  return [...cms, ...local.filter(p=>!known.has(p.slug))];
+  const published = cms.filter(p=>isCatalogProductVisible(p.slug));
+  const known = new Set(published.map(p=>p.slug).filter(Boolean));
+  return [...published, ...local.filter(p=>isCatalogProductVisible(p.slug)&&!known.has(p.slug))];
 }

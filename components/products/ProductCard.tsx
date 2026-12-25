@@ -7,7 +7,6 @@ import { imagePresentation } from "@/lib/products/image-presentation";
 import CatalogLink from "./CatalogLink";
 import { productPath } from "@/lib/products/navigation";
 import type { Product } from "@/lib/products/types";
-import { CART_MIN_QTY } from "@/components/cart/CartContext";
 import { SHOW_PRICES, PRICE_HIDDEN_TEXT } from "@/lib/config";
 
 // --- RENK EŞLEŞTİRME YARDIMCILARI ---
@@ -98,12 +97,6 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
     return product.wholesalePriceText ?? (unitPrice !== undefined ? `${unitPrice} TL/adet` : PRICE_HIDDEN_TEXT);
   }, [product.wholesalePriceText, unitPrice]);
 
-  // 🛠️ DÜZELTME: Artık eski minQtyText yerine doğrudan Strapi'den gelen sayısal minQty değerini okuyoruz
-  const minQtyValue = useMemo(() => {
-    const mq = (product as any).minQty;
-    return mq !== undefined && mq !== null ? String(mq) : `${CART_MIN_QTY}`;
-  }, [product]);
-
   const tag = useMemo(() => {
     const t = categoryLabel(product.category,product.categoryTitle||"",product.slug);
     return typeof t === "string" && t.trim() ? t.trim() : "";
@@ -139,25 +132,7 @@ export function ProductCard({ product, isOpen, selectedColors = [] }: Props) {
           {tag && <p className="mt-1 text-[11px] font-medium leading-snug text-[#625D58]">{tag}</p>}
         </div>
 
-        <div>
-          {SHOW_PRICES ? (
-            <div className="mt-2 flex items-end justify-between gap-3">
-              <div className="text-[13px] font-semibold text-slate-900">{priceText}</div>
-              <div className="text-xs text-[#625D58]">
-                {/* 🛠️ DÜZELTME: Değişken minQtyValue olarak güncellendi */}
-                Min. sipariş: <span className="font-semibold text-[#242322]">{minQtyValue}</span>
-              </div>
-            </div>
-          ) : (
-            <div className="mt-1 flex flex-col gap-1">
-              <div className="text-xs text-[#625D58]">
-                Min. sipariş: <span className="font-semibold text-[#242322]">{minQtyValue}</span>
-              </div>
-            </div>
-          )}
-
-
-        </div>
+        {SHOW_PRICES && <div className="mt-2 text-[13px] font-semibold text-slate-900">{priceText}</div>}
       </div>
     </CatalogLink>
   );

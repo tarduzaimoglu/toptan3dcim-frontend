@@ -1,5 +1,5 @@
 import {approvedCmsPlateMoq} from '@/lib/products/plate-moq';
-import {localCatalogProducts, localCatalogCategories, mergeLocalCatalog} from "@/lib/products/local-catalog";
+import {localCatalogProducts, localCatalogCategories, mergeLocalCatalog, isCatalogProductVisible} from "@/lib/products/local-catalog";
 type AnyObj = Record<string, any>;
 import catalogMedia from "@/lib/products/catalog-media.json";
 const mediaBySource:Record<string,{card:string;preview:string;stamp:string}>=catalogMedia;
@@ -273,6 +273,7 @@ export async function getCatalogProducts(): Promise<any[]> {
 }
 
 export async function getProductBySlug(slug: string) {
+  if (!isCatalogProductVisible(slug)) return null;
   const { items } = await queryProducts(`filters[slug][$eq]=${encodeURIComponent(slug)}&pagination[pageSize]=1`);
   if (items[0]) return mapCatalogProduct(items[0]);
   const local = localCatalogProducts().find(p=>p.slug===slug);
@@ -281,13 +282,13 @@ export async function getProductBySlug(slug: string) {
   const alias = unwrapCollection(aliases)[0];
   if (!alias) return null;
   const target = await queryProducts(`filters[documentId][$eq]=${encodeURIComponent(alias.targetDocumentId)}&pagination[pageSize]=1`);
-  return target.items[0] ? mapCatalogProduct(target.items[0]) : null;
+  return target.items[0] && isCatalogProductVisible(target.items[0].slug) ? mapCatalogProduct(target.items[0]) : null;
 }
 
 export async function getProductByLegacyId(id: string) {
   if (!/^\d+$/.test(id)) return null;
   const { items } = await queryProducts(`filters[id][$eq]=${id}&pagination[pageSize]=1`);
-  return items[0] ? mapCatalogProduct(items[0]) : null;
+  return items[0] && isCatalogProductVisible(items[0].slug) ? mapCatalogProduct(items[0]) : null;
 }
 
 export async function getRelatedProducts(product: any) {

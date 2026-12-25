@@ -7,8 +7,6 @@ const entries = [
   ['manti-clicker-anahtarlik', 'Mantı Clicker Anahtarlık', '2856613', 'Ada &amp; K', 'hareketli-anahtarliklar-fidgets', 'mantı clicker', ['dumpling-clicker-v3','dumpling-clicker-v3-detail']],
   ['motor-ariza-lambasi-anahtarlik', 'Motor Arıza Lambası Anahtarlık', '680898', 'OrangeSs', 'arac-anahtarlik', 'motor arıza', ['check-engine-keychain-v1','check-engine-keychain-v1-detail']],
   ['tek-elle-kitap-sayfasi-tutucu', 'Tek Elle Kitap Sayfası Tutucu', '3470075', 'Tinker Link', 'islevsel', 'kitap sayfası', ['book-page-holder-v2','book-page-holder-v2-detail']],
-  ['viral-hamam-bocegi-figur','Viral Hamam Böceği Figürü','3530021','MHX Studio','viral-oyuncaklar','hamam böceği',['viral-hamam-bocegi-figur-3d-baski-v2','viral-hamam-bocegi-figur-3d-baski-detay-v2']],
-  ['kapibara-figur','Kapibara Figürü','2401366','ZIXO3D','biblo-ev-dekorasyon','kapibara',['kapibara-figur-3d-baski-v2','kapibara-figur-3d-baski-detay-v2']],
   ['hareketli-iskelet-anahtarlik','Hareketli İskelet Anahtarlık','3232578','LukesWorkshopBuilds','hareketli-anahtarliklar-fidgets','iskelet',['hareketli-iskelet-anahtarlik-3d-baski-v2','hareketli-iskelet-anahtarlik-3d-baski-detay-v2']],
   ['doner-anahtarlik-teshir-standi','Döner Anahtarlık Teşhir Standı','194146','Wickieprints','standlar','teşhir standı',['doner-anahtarlik-teshir-standi-v3','doner-anahtarlik-teshir-standi-detay']],
   ['yedi-kancali-duvar-anahtar-askiligi','7 Kancalı Duvar Anahtar Askılığı','108490','beppedanna','islevsel','duvar anahtar askılığı',['yedi-kancali-duvar-anahtar-askiligi-v2','yedi-kancali-duvar-anahtar-askiligi-detay-v2']],
@@ -39,9 +37,9 @@ async function main() {
   const sitemap = await (await get('/sitemap.xml')).text();
   const canonicalProducts = [...sitemap.matchAll(/<loc>(https:\/\/toptan3dcim\.com\/urunler\/[^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.equal(new Set(canonicalProducts).size, canonicalProducts.length, 'Duplicate product sitemap entries');
-  assert.equal(canonicalProducts.length, 93, 'All 86 existing plus 7 approved records must be present');
+  assert.equal(canonicalProducts.length, 91, 'Two temporarily hidden figures are excluded; all other records remain');
   const allUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(allUrls.length, 122, 'Expected 122 sitemap URLs');
+  assert.equal(allUrls.length, 120, 'Expected 120 sitemap URLs');
   assert.equal(new Set(allUrls).size, allUrls.length, 'All sitemap URLs unique');
   for (const old of ['isme-ozel-anahtarlik','hareketli-stres-yildizi','cay-bardagi-anahtarlik','subaru-anahtarlik']) {
     assert.ok(canonicalProducts.includes(canonical+'/urunler/'+old), 'Existing record retained: '+old);
@@ -89,6 +87,6 @@ async function main() {
   }
   const all = await (await get('/products')).text();
   for (const [slug] of entries) assert.ok(all.includes('/urunler/'+slug),'Included in public list '+slug);
-  console.log('PASS catalog product count '+canonicalProducts.length+'; 12 actual creator-photo records, previous products retained.');
+  console.log('PASS catalog product count '+canonicalProducts.length+'; 10 visible creator-photo records, unrelated products retained.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

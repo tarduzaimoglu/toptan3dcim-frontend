@@ -12,7 +12,7 @@ const locals = {
  'isme-ozel-anahtarlik':12,'hareketli-stres-yildizi':9,'fotografli-kamera-anahtarlik':12,
  'katlanabilir-telefon-standi-anahtarlik':12,'manti-clicker-anahtarlik':12,
  'motor-ariza-lambasi-anahtarlik':49,'tek-elle-kitap-sayfasi-tutucu':20,
- 'viral-hamam-bocegi-figur':3,'kapibara-figur':47,'hareketli-iskelet-anahtarlik':24,
+ 'hareketli-iskelet-anahtarlik':24,
  'doner-anahtarlik-teshir-standi':1,'yedi-kancali-duvar-anahtar-askiligi':7,
  'kisiye-ozel-tr-plaka-anahtarlik':17,'klavye-tusu-tipi-clicker-anahtarlik':45,
 };
@@ -23,9 +23,9 @@ async function main(){
  const expected=new Map(raw.data.map(p=>[p.slug,{min:Number(p.minQty??1),title:p.title,id:String(p.id),doc:p.documentId}]));
  for(const [slug,v] of Object.entries(changes)){if(slug==='hareketli-stres-yildizi')continue;const p=expected.get(slug);assert.equal(p.id,v.id);assert.equal(p.doc,v.doc);assert.equal(p.min,12,'CMS unchanged; explicit quote overlay'); p.min=v.min;}
  for(const [slug,min] of Object.entries(locals))expected.set(slug,{min,...(changes[slug]||{})});
- assert.equal(expected.size,93);
+ assert.equal(expected.size,91);
  const sitemap=await (await get(origin+'/sitemap.xml')).text();const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(locs.length,122);assert.equal(new Set(locs).size,122);
+ assert.equal(locs.length,120);assert.equal(new Set(locs).size,120);
  const names=[...expected.keys()];
  async function inspect(slug){const item=expected.get(slug);const html=await (await get(origin+'/urunler/'+slug)).text();const input=html.match(/<input[^>]*id="product-quantity"[^>]*>/)?.[0]||'';assert.ok(input.includes('min="'+item.min+'"')&&input.includes('value="'+item.min+'"'),'Exact PDP quantity '+slug+' expected '+item.min);assert.ok(html.includes(encodeURIComponent('Sipariş miktarı: '+item.min)),'Exact WhatsApp default '+slug);assert.ok(locs.includes('https://toptan3dcim.com/urunler/'+slug),'Sitemap '+slug);}
  for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(inspect));
@@ -33,11 +33,11 @@ async function main(){
   const title=expected.get(slug).title||'Hareketli Stres Yıldızı';
   const q=encodeURIComponent(title);
   const list=await (await get(origin+'/products?q='+q)).text();assert.ok(list.includes('/urunler/'+slug),'Catalogue card '+slug);
-  assert.ok(list.includes('Min. sipariş:')&&list.includes('>'+v.min+'</span>'),'Catalogue new MOQ '+slug);
+  assert.ok(!list.includes('Min. sipariş:'),'MOQ intentionally absent from catalogue cards '+slug);
   const rel=await (await get(origin+'/api/products/related?slug=tek-elle-kitap-sayfasi-tutucu&cats=&q='+q+'&sort=minqty_asc&page=1')).json();
   const p=rel.products.find(p=>p.slug===slug);assert.ok(p,'Related API scoped result '+slug);assert.equal(p.minQty,v.min,'Related MOQ '+slug);
-  console.log('PASS exact new MOQ '+slug+' '+v.min+' PDP/card/related/WhatsApp');
+  console.log('PASS exact new MOQ '+slug+' '+v.min+' PDP/related/WhatsApp; card MOQ hidden');
  }
- console.log('PASS all 93 product quote inputs and WhatsApp defaults, five legacy targeted overrides; 81 unchanged existing, seven approved additions, CMS baseline retained; 122 unique sitemap URLs.');
+ console.log('PASS all 91 visible product quote inputs and WhatsApp defaults; five targeted MOQ overrides, two figures temporarily hidden, CMS baseline retained; 120 unique sitemap URLs.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

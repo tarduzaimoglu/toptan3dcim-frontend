@@ -7,7 +7,8 @@ const groups: {key:string;label:string;leaves:Record<string,string>}[]=[
  {key:"accessories",label:"Tokalar",leaves:{"bijuteri":"Saç aksesuarı"}},
  {key:"toys",label:"Oyuncaklar",leaves:{"viral-oyuncaklar":"Oyuncak"}},
  {key:"decor",label:"Dekorasyon",leaves:{"biblo-ev-dekorasyon":"Dekorasyon"}},
- {key:"stands",label:"Standlar",leaves:{"standlar":"Stand","islevsel":"İşlevsel"}},
+ {key:"stands",label:"Standlar",leaves:{"standlar":"Stand"}},
+ {key:"functional",label:"İşlevsel",leaves:{"islevsel":"İşlevsel"}},
  {key:"pets",label:"Evcil Hayvan",leaves:{"evcil-hayvan-ueruenleri":"Evcil hayvan"}},
 ];
 export function categoryLabel(key:string,fallback:string,slug?:string){
