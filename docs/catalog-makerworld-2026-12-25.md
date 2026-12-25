@@ -35,3 +35,25 @@ The unchanged original preview mesh is re-rendered with stronger visible FDM sur
 
 - 6848aa6145d42714a02eb22baf531edca9eaed59a2d3683cfe2a18be6d1da7a9  public/catalog-media/makerworld/book-page-holder-v2-detail-original.png
 - e12b21149cfecfe2ea7e1dd2a154ecdd5c9aa46845e9847cb68fbf2288093605  public/catalog-media/makerworld/book-page-holder-v2-original.png
+
+## Quote minimum based on a full P1S plate — 25 Dec 2026
+Tardu requested the minimum order to be the largest verified way to arrange the product on the stock Bambu Lab P1S 256 × 256 mm plate. The two local records previously used placeholder min 12. Public GLB projected triangle unions (no production file download) were scaled to millimetres. Internal holes were filled for packing clearance only; true product geometry and rendering remain unchanged. 0.03 mm conservative outline buffer plus at most 0.025 mm polygon simplification, 3 mm edge margin and 3 mm minimum part separation, 3 mm buffer around left-front stock exclusion (18 × 28 mm) and 3.5 mm around stock start prime path (x18→240 y1, right turnaround y11, x239.5→18 y1.5). Flat same-layer print, no AMS, no brim or individual per-part skirt assumed. The installed P1S 0.4 nozzle profile and start G-code were inspected, and stock profile reference: https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/machine/Bambu%20Lab%20P1S%200.4%20nozzle.json .
+
+| Model / source plate | True preview footprint (mm) | Verified feasible pieces | Closest buffered separation (mm) | Row pitch (mm) / columns |
+|---|---|---:|---:|---|
+| 680898 plate 2 (small, dedicated eyelet) | 37.63 × 26.84 × 2.50 | 49 | 3.046 | 29.95/22.30 alternating, columns 40.75, stagger 13.58 |
+| 3470075 plate 1 (small thumb opening) | 97.91 × 33.87 × 10.00 | 20 | 3.038 | 22.40, columns 101.00, stagger 50.50 |
+| 3470075 plate 2 (large thumb opening) | 97.92 × 33.86 × 10.00 | 20 | 3.078 | 23.15, columns 101.05, stagger 58.95 |
+
+Search used row/lattice candidates in multiple orientations and alternating rotations, stagger/spacing/registration, exact polygon containment and pairwise 3 mm clearance for every selected instance. 49/20/20 is a verified feasible maximum found under the tested conventions, not a proof of global optimum or a physical/slicer print run. For production load the original licensed production design at source and inspect the actual slicer footprint/prime path, actual material/profile, bed adhesion, and sample verification; the analytical map does not distribute model files or direct G-code. See [plate map](p1s-moq-2026-12-25.png) and [placement lower-left reference coordinates](p1s-moq-2026-12-25-positions.csv). No prices or delivery times were changed. Shared exact min rules also clamp stale saved anonymous cart rows for these two source IDs only.
+
+## Authorized supplementary designer photos
+Tardu confirmed that both designers explicitly allow their original photos to be used (25 Dec 2026, 11:54 TRT). The established independent studio covers and prior renders remain as before. The original photo bytes are preserved for explicit zoom; standard display is WebP (up to 1280px) and card/thumbnail WebP (up to 500px) with resize and EXIF orientation only. Photo descriptions/alt/captions distinguish creator photos from digital model renders and do not claim Toptan3Dcim physical samples or exact color availability. No rejected generated lifestyle images are included.
+- OrangeSs source comparison photo: https://makerworld.bblmw.com/makerworld/model/USe1c5524708a9c6/design/2024-10-04_6164033b0a2cb8.jpg ; exact small eyelet SKU is lower-left; the other two are comparison variants. The original larger ringless hand/vehicle image is omitted to avoid misrepresentation.
+- Tinker Link source use photo: https://makerworld.bblmw.com/makerworld/model/US79f42b59cbe31e/design/b81fe7ea41ba3fa8.png ; thumb through centre and wings touch opposing open book pages.
+- Tinker Link source batch photo: https://makerworld.bblmw.com/makerworld/model/US79f42b59cbe31e/design/b2e9b9cbb44a9aef.jpeg ; original examples of colors/variants, not confirmed stock.
+
+Original photo SHA-256 hashes:
+- 0361cafae454d680968603fe6566011e1e16469f92cd89a3dbf9ac8932d8add8  public/catalog-media/makerworld/check-engine-keychain-source-comparison-original.jpg
+- 589dad695d9387d7fc19ab7b6b7731faf85de188830a70542beb9bed517ce938  public/catalog-media/makerworld/book-page-holder-source-use-original.png
+- 44357732b360725b01b76215a5d4e6f8829a80eb4255f8b70dec015a5eacff96  public/catalog-media/makerworld/book-page-holder-source-batch-original.jpg

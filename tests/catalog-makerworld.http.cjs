@@ -8,6 +8,11 @@ const entries = [
   ['motor-ariza-lambasi-anahtarlik', 'Motor Arıza Lambası Anahtarlık', '680898', 'OrangeSs', 'arac-anahtarlik', 'motor arıza', ['check-engine-keychain-v1','check-engine-keychain-v1-detail']],
   ['tek-elle-kitap-sayfasi-tutucu', 'Tek Elle Kitap Sayfası Tutucu', '3470075', 'Tinker Link', 'islevsel', 'kitap sayfası', ['book-page-holder-v2','book-page-holder-v2-detail']],
 ];
+const plateMoq = { '680898': 49, '3470075': 20 };
+const creatorPhotos = {
+  '680898': [['check-engine-keychain-source-comparison','jpg','OrangeSs · Tasarımcı fotoğrafı. Küçük halka delikli model sol altta','Üç turuncu motor uyarısı simgesi']],
+  '3470075': [['book-page-holder-source-use','png','Tinker Link · Tasarımcının kullanım fotoğrafı','Açık bir kitabın iki sayfasını'],['book-page-holder-source-batch','jpg','Tinker Link · Tasarımcı fotoğrafı','Farklı renklerde ve başparmak açıklıklarında']],
+};
 async function get(path) {
   const res = await fetch(origin + path);
   assert.equal(res.status, 200, path);
@@ -34,6 +39,20 @@ async function main() {
     assert.ok(html.includes(author), 'Creator credit '+path);
     assert.ok(html.includes('Model görseli · 3D render'), 'Render disclosure '+path);
     assert.ok(html.includes('WhatsApp ile teklif iste'), 'Quote flow '+path);
+    const min = plateMoq[id] || 12;
+    const input = html.match(/<input[^>]*id="product-quantity"[^>]*>/)?.[0] || '';
+    assert.ok(input.includes('min="'+min+'"') && input.includes('value="'+min+'"'), 'Exact MOQ input '+path);
+    assert.ok(html.includes(encodeURIComponent('Sipariş miktarı: '+min)), 'WhatsApp quote quantity '+path);
+    for(const [photo,ext,caption,alt] of creatorPhotos[id] || []) {
+      assert.ok(html.includes(photo+'-500.webp'), 'Supplementary thumbnail '+photo);
+      assert.ok(html.includes(caption), 'Accurate creator photo caption '+photo);
+      assert.ok(html.includes(alt), 'Accurate creator photo alt '+photo);
+      for(const [suffix,type] of [['-original.'+ext,ext==='jpg'?'image/jpeg':'image/png'],['-1280.webp','image/webp'],['-500.webp','image/webp']]) {
+        const response = await get('/catalog-media/makerworld/'+photo+suffix);
+        assert.equal(response.headers.get('content-type')?.split(';')[0],type);
+        assert.ok((await response.arrayBuffer()).byteLength>1000,'Photo valid '+photo+suffix);
+      }
+    }
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1]));
     assert.ok(schemas.some(s=>s['@type']==='WebPage'&&s.name===title), 'Quote-only WebPage '+path);
     assert.ok(schemas.some(s=>s['@type']==='BreadcrumbList'), 'Breadcrumb '+path);

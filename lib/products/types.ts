@@ -41,7 +41,7 @@ export type Product = {
   featured?: boolean;
   createdAtISO: string;
   imageUrl?: string;
-  galleryImages?: { original: string; display: string; thumb: string }[];
+  galleryImages?: { original: string; display: string; thumb: string; alt?: string; caption?: string }[];
   imageUrls?: string[]; // Expand panel için gerekli
   imageThumbUrl?: string; // Kart/liste görünümleri için küçük varyant (bant genişliği optimizasyonu)
   variants?: ProductVariant[]; // YENİ: Renk seçeneklerimiz buraya gelecek

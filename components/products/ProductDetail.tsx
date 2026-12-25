@@ -37,6 +37,9 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
   const [active, setActive] = useState(variant?.VariantImage?.url || images[0]);
   const sources = new Map((product.galleryImages || []).map(i => [i.original, i]));
   for (const v of product.variants || []) if (v.VariantImage?.url && !sources.has(v.VariantImage.url)) sources.set(v.VariantImage.url, { original: v.VariantImage.url, display: v.VariantImage.displayUrl ?? "", thumb: v.VariantImage.thumbUrl ?? "" });
+  const activeSource = active ? sources.get(active) : undefined;
+  const activeAlt = activeSource?.alt || product.title;
+  const activeCaption = activeSource?.caption;
   const [zoom, setZoom] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const zoomButton = useRef<HTMLButtonElement>(null);
@@ -79,12 +82,12 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
     <div className="grid items-start gap-4 lg:grid-cols-[1.05fr_.95fr] lg:gap-6">
       <section aria-label="Ürün görselleri" className="min-w-0 rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-3 sm:p-5 lg:p-6">
         <button ref={zoomButton} onClick={() => setZoom(true)} aria-label="Ürün görselini büyüt" disabled={!active} className="relative block aspect-[4/3] max-h-[540px] w-full overflow-hidden rounded-xl border border-[#DFDAD1] bg-white cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503A61]">
-          <ProductImage src={active ? sources.get(active)?.display : undefined} alt={product.title} priority padding="p-3 sm:p-5" sizes="(max-width: 1024px) 100vw, 50vw" />
+          <ProductImage src={active ? sources.get(active)?.display : undefined} alt={activeAlt} priority padding="p-3 sm:p-5" sizes="(max-width: 1024px) 100vw, 50vw" />
           {active && <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-[#DFDAD1] bg-white/95 px-3 py-2 text-xs font-semibold text-[#625D58]"><ZoomIn size={16} aria-hidden/> Büyüt</span>}
         </button>
-        {isLocalCatalogId(product.id)&&<p className="mt-2 text-xs text-[#625D58]">{product.slug==='isme-ozel-anahtarlik'?'Örnek kişiselleştirme tasarımı · 3D render':'Model görseli · 3D render'}</p>}
+        {isLocalCatalogId(product.id)&&<p className="mt-2 text-xs text-[#625D58]">{activeCaption || (product.slug==='isme-ozel-anahtarlik'?'Örnek kişiselleştirme tasarımı · 3D render':'Model görseli · 3D render')}</p>}
         {images.length > 1 && <div className="no-scrollbar mt-3 flex gap-2.5 overflow-x-auto px-0.5 py-1">{images.map((src, i) => <button key={src} aria-label={`${i + 1}. görsel`} aria-pressed={active === src} onClick={() => { setActive(src); const i = product.variants?.findIndex(v => v.VariantImage?.url === src) ?? -1; if (i >= 0) { setVariantIndex(i); setAdded(false); } }} className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-white sm:h-20 sm:w-20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#503A61] ${active === src ? 'border-[#503A61] ring-1 ring-[#503A61]' : 'border-slate-200'}`}>
-          <ProductImage src={sources.get(src)?.thumb} alt={`${product.title}, görsel ${i + 1}`} sizes="80px" />
+          <ProductImage src={sources.get(src)?.thumb} alt={sources.get(src)?.alt || `${product.title}, görsel ${i + 1}`} sizes="80px" />
         </button>)}</div>}
       </section>
       <section className="min-w-0 rounded-2xl border border-[#DFDAD1] bg-[#FCFAF7] p-5 sm:p-6 lg:p-8">
@@ -123,7 +126,7 @@ export default function ProductDetail({ product, preview=false }: { product: Pro
     {product.sourceAttribution&&<aside className="mt-5 text-xs leading-relaxed text-[#625D58]"><p>{product.sourceAttribution.text}</p><p className="mt-1 flex flex-wrap gap-x-3 gap-y-1">{product.sourceAttribution.links.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#503A61]">{link.label}</a>)}</p></aside>}
     <dialog ref={dialog} onCancel={() => setZoom(false)} onClick={e => { if (e.target === e.currentTarget) setZoom(false); }} className="fixed inset-0 m-auto h-[90vh] w-[95vw] max-w-6xl rounded-2xl bg-white p-5 backdrop:bg-slate-950/80">
       <button autoFocus onClick={() => setZoom(false)} className="absolute right-4 top-3 z-10 rounded-full bg-white px-4 py-2 shadow" aria-label="Büyütülmüş görseli kapat">Kapat ×</button>
-      <div className="relative h-full w-full">{zoom && <ZoomImage key={active} original={active} preview={active?sources.get(active)?.display:undefined} alt={product.title} />}</div>
+      <div className="relative h-full w-full">{zoom && <ZoomImage key={active} original={active} preview={active?sources.get(active)?.display:undefined} alt={activeAlt} />}{zoom && activeCaption && <p className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-lg bg-white/95 px-3 py-2 text-center text-xs text-[#625D58] shadow">{activeCaption}</p>}</div>
     </dialog>
   </>;
 }
