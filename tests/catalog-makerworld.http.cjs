@@ -17,7 +17,7 @@ const plateMoq = { '680898': 49, '3470075': 20, '3530021': 3, '2401366': 47, '32
 const actualPhotos = {
  '1037621': [['fotografli-kamera-anahtarlik-fotograf','jpg'],['fotografli-kamera-anahtarlik-fotograf-detay','jpg']],
  '1103425': [['katlanabilir-telefon-standi-anahtarlik-fotograf','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-kullanim','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-katli','jpg']],
- '2856613': [['manti-clicker-feedback','png'],['manti-clicker-anahtarlik-fotograf','jpg']],
+ '2856613': [['manti-clicker-feedback-v2','png'],['manti-clicker-anahtarlik-fotograf','jpg']],
  '680898': [['motor-ariza-lambasi-anahtarlik-fotograf','jpg','check-engine-keychain-source-comparison']],
  '3470075': [['book-page-holder-source-use','png'],['book-page-holder-source-batch','jpg']],
  '3530021': [['viral-hamam-bocegi-figur-creator-front','jpg'],['viral-hamam-bocegi-figur-creator-side','jpg']],

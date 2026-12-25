@@ -31,7 +31,7 @@ const get = async(path,status=200)=>{const response=await fetch(origin+path,{hea
  }
  assert.ok(!catalogue.includes('Min. sipari\u015f:'),'Card MOQ intentionally absent');
 
- const galleryCovers={'isme-ozel-anahtarlik':['name-keychain-feedback','Th3D.br','name-keychain-v1-original.png'],'manti-clicker-anahtarlik':['manti-clicker-feedback','Ada &amp; K','manti-clicker-anahtarlik-fotograf-original.jpg'],'doner-anahtarlik-teshir-standi':['stand-feedback','Wickieprints','doner-anahtarlik-teshir-standi-fotograf-original.png']};
+ const galleryCovers={'isme-ozel-anahtarlik':['name-keychain-feedback','Th3D.br','name-keychain-v1-original.png'],'manti-clicker-anahtarlik':['manti-clicker-feedback-v2','Ada &amp; K','manti-clicker-anahtarlik-fotograf-original.jpg'],'doner-anahtarlik-teshir-standi':['stand-feedback','Wickieprints','doner-anahtarlik-teshir-standi-fotograf-original.png']};
  for(const [slug,[stem,credit,legacy]] of Object.entries(galleryCovers)){
   const pdp=await get('/urunler/'+slug);
   assert.ok(pdp.includes('property="og:image" content="https://toptan3dcim.com/catalog-media/makerworld/'+stem+'-1280.webp"'),'New cover as share image '+slug);

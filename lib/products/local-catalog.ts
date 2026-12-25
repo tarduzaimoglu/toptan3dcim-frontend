@@ -157,7 +157,7 @@ const entries: LocalProduct[] = [
       ],
     },
     ...photoMedia([
-      {name:'manti-clicker-feedback',ext:'png',alt:'Boncuklu anahtarlık bağlantısıyla açık ve kapalı sepetli mantı clicker örnekleri',caption:'Kaynak modele ve tasarımcı fotoğrafına dayalı yapay zekâ destekli kullanım görselleştirmesi; renk ve bağlantı örnektir. Gerçek baskı fotoğrafı değildir.'},
+      {name:'manti-clicker-feedback-v2',ext:'png',alt:'Boncuklu anahtarlık bağlantısıyla açık ve kapalı sepet, siyah göz ve ağızlı pembe mantı clicker örneği',caption:'Kaynak modele ve tasarımcı fotoğrafına dayalı yapay zekâ destekli kullanım görselleştirmesi; renk ve bağlantı örnektir. Gerçek baskı fotoğrafı değildir.'},
       {"name": "manti-clicker-anahtarlik-fotograf", "ext": "jpg", "alt": "Elde tutulan kapalı mantı clicker sepetinin boncuklu anahtarlık bağlantılı gerçek baskısı", "caption": "Ada & K · Tasarımcının anahtarlıklı sepet profiline ait kapalı model fotoğrafı; bağlantı örnektir."},
     ]),
   },

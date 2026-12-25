@@ -38,7 +38,7 @@ const functional='\u0130\u015flevsel';
   console.log('PASS '+label+' functional filter action, correct products, card MOQ hidden, click to PDP exact MOQ, recommendations, overflow');
   for(const [slug,stem,legacy] of [
    ['isme-ozel-anahtarlik','name-keychain-feedback','name-keychain-v1'],
-   ['manti-clicker-anahtarlik','manti-clicker-feedback','manti-clicker-anahtarlik-fotograf'],
+   ['manti-clicker-anahtarlik','manti-clicker-feedback-v2','manti-clicker-anahtarlik-fotograf'],
    ['doner-anahtarlik-teshir-standi','stand-feedback','doner-anahtarlik-teshir-standi-fotograf']]){
     await page.goto(origin+'/urunler/'+slug);
     const zoom=page.getByRole('button',{name:'\u00dcr\u00fcn g\u00f6rselini b\u00fcy\u00fct'});
