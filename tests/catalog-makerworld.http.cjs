@@ -39,7 +39,8 @@ async function main() {
   assert.equal(new Set(canonicalProducts).size, canonicalProducts.length, 'Duplicate product sitemap entries');
   assert.equal(canonicalProducts.length, 91, 'Two temporarily hidden figures are excluded; all other records remain');
   const allUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(allUrls.length, 120, 'Expected 120 sitemap URLs');
+  assert.equal(allUrls.length, 121, 'Expected 121 sitemap URLs');
+  assert.ok(allUrls.includes(canonical+'/rehber/anahtarlik-teshir-standi-secimi'),'New stand guide in sitemap');
   assert.equal(new Set(allUrls).size, allUrls.length, 'All sitemap URLs unique');
   for (const old of ['isme-ozel-anahtarlik','hareketli-stres-yildizi','cay-bardagi-anahtarlik','subaru-anahtarlik']) {
     assert.ok(canonicalProducts.includes(canonical+'/urunler/'+old), 'Existing record retained: '+old);

@@ -25,7 +25,7 @@ async function main(){
  for(const [slug,min] of Object.entries(locals))expected.set(slug,{min,...(changes[slug]||{})});
  assert.equal(expected.size,91);
  const sitemap=await (await get(origin+'/sitemap.xml')).text();const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(locs.length,120);assert.equal(new Set(locs).size,120);
+ assert.equal(locs.length,121);assert.equal(new Set(locs).size,121);
  const names=[...expected.keys()];
  async function inspect(slug){const item=expected.get(slug);const html=await (await get(origin+'/urunler/'+slug)).text();const input=html.match(/<input[^>]*id="product-quantity"[^>]*>/)?.[0]||'';assert.ok(input.includes('min="'+item.min+'"')&&input.includes('value="'+item.min+'"'),'Exact PDP quantity '+slug+' expected '+item.min);assert.ok(html.includes(encodeURIComponent('Sipariş miktarı: '+item.min)),'Exact WhatsApp default '+slug);assert.ok(locs.includes('https://toptan3dcim.com/urunler/'+slug),'Sitemap '+slug);}
  for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(inspect));
@@ -38,6 +38,6 @@ async function main(){
   const p=rel.products.find(p=>p.slug===slug);assert.ok(p,'Related API scoped result '+slug);assert.equal(p.minQty,v.min,'Related MOQ '+slug);
   console.log('PASS exact new MOQ '+slug+' '+v.min+' PDP/related/WhatsApp; card MOQ hidden');
  }
- console.log('PASS all 91 visible product quote inputs and WhatsApp defaults; five targeted MOQ overrides, two figures temporarily hidden, CMS baseline retained; 120 unique sitemap URLs.');
+ console.log('PASS all 91 visible product quote inputs and WhatsApp defaults; five targeted MOQ overrides, two figures temporarily hidden, CMS baseline retained; 121 unique sitemap URLs.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

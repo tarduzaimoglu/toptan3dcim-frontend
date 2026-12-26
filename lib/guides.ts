@@ -8,6 +8,7 @@ export type Guide={
 };
 export const FIRST_GUIDE_SLUG="toptan-3d-baski-anahtarlik-siparisi";
 export const AUTOMOTIVE_GUIDE_SLUG="oto-servis-galeri-anahtarlik";
+export const DISPLAY_GUIDE_SLUG="anahtarlik-teshir-standi-secimi";
 const initial:Guide={
  slug:FIRST_GUIDE_SLUG,title:"Toptan 3D Baskı Anahtarlık Siparişi Nasıl Planlanır?",
  summary:"Ürün çeşidi, renk, minimum sipariş miktarı ve özel tasarım ihtiyaçlarını netleştirerek toptan anahtarlık talebinizi hazırlayın.",
@@ -34,7 +35,23 @@ const automotive:Guide={
   {heading:"Sipariş listenizi oluşturun",paragraphs:["Bir servis, örneğin aylık araç teslimlerinde dağıtacağı model için bir toplam adet planlayabilir; mağaza ise jant ve buji modellerinin adetlerini ayrı yazabilir. Katalog ürünlerinde minimum sipariş miktarı ürün detayında yer alır. Özel projelerde üretim kapsamı ve miktar ayrı değerlendirilir.","Seçtiğiniz katalog ürünlerini sepete ekleyerek WhatsApp üzerinden sipariş talebi hazırlayabilir; kendi logonuzla üretim için özel ürün formundan ayrı bir talep iletebilirsiniz. Fiyat, üretim ve teslim koşulları talebiniz incelendikten sonra netleşir."],bullets:["Kullanım amacı: araç teslimi, servis hediyesi veya mağaza satışı","Model ve varsa renk seçeneği","Her model için adet ve gerekiyorsa hedef tarih","Özel tasarım için logo dosyası veya görsel referans"],links:[{label:"Toptan sipariş hazırlama rehberi",href:"/rehber/toptan-3d-baski-anahtarlik-siparisi"},{label:"Ürün kataloğu",href:"/"},{label:"İletişim",href:"/contact"}]},
  ]
 };
-const localGuides=[initial,automotive];
+const display:Guide={
+ slug:DISPLAY_GUIDE_SLUG,title:"Anahtarlık Teşhir Standı Nasıl Seçilir?",
+ summary:"Mağaza tezgâhında anahtarlık çeşitlerini düzenli sergilemek için stand ölçüsünü, ürünlerin halka biçimini ve teşhir alanını birlikte değerlendirin.",
+ cover:"/catalog-media/makerworld/doner-anahtarlik-teshir-standi-fotograf-1280.webp",
+ coverAlt:"Wickieprints tarafından fotoğraflanan, örnek anahtarlıklarla dolu sekiz kollu döner teşhir standı",
+ publishedAt:"2026-12-26",updatedAt:"2026-12-26",
+ metaTitle:"Anahtarlık Teşhir Standı Seçimi | Toptan3Dcim",
+ metaDescription:"Mağaza ve fuar tezgâhı için döner anahtarlık standı seçerken ürün boyutunu, teşhir alanını, montajı ve adet ihtiyacını nasıl planlayacağınızı öğrenin.",
+ sections:[
+  {heading:"Tezgâhta kaç farklı model göstereceksiniz?",paragraphs:["Bir hediyelik eşya mağazasında aynı temaya ait anahtarlıkları birlikte göstermek, müşterinin aradığını bulmasını kolaylaştırır. Teşhir standının her koluna ayıracağınız ürünleri belirleyin; örneğin araç temalı anahtarlıkları bir kolda, hareketli modelleri başka bir kolda gruplandırabilirsiniz. Model yelpazeniz genişledikçe ürünleri üst üste yığmak yerine birden fazla teşhir alanı planlayın.","Tek bir kancaya kaç anahtarlık sığacağı ürünün kalınlığına, metal halkanın çapına ve ürünlerin birbirine temasına bağlıdır. Bu nedenle standın kol sayısı, sergilenecek ürün adetinin garantisi değildir."],links:[{label:"Araç temalı anahtarlıklar",href:"/products?cats=arac-anahtarlik"},{label:"Hareketli anahtarlıklar",href:"/products?cats=hareketli-anahtarliklar-fidgets"}]},
+  {heading:"Döner stand için tezgâhta yer ayırın",paragraphs:["Döner stand, müşterinin ürünleri farklı yönlerden incelemesine olanak verir. Standın taban çapını ölçmek tek başına yeterli olmaz: kancalardan sarkan anahtarlıkların oluşturduğu alanı ve standın çevrilirken komşu ürünlere değip değmediğini de değerlendirin. Uzun veya hacimli modeller alt kenara ya da tezgâha çarpmamalı.","Katalogdaki döner anahtarlık teşhir standı sekiz çentikli kola sahiptir. Dijital modelin taban çapı yaklaşık 150 mm, üst kol açıklığı 180 mm, montajlı yüksekliği 151 mm'dir. Bu ölçüler standın kendisine aittir. Ürünler asıldığında gerekli serbest alan, seçtiğiniz anahtarlıklara göre değişir."],links:[{label:"Döner Anahtarlık Teşhir Standı",href:"/urunler/doner-anahtarlik-teshir-standi"}]},
+  {heading:"Duvar askılığı ne zaman daha uygun?",paragraphs:["Tezgâhta alanınız yoksa duvara sabitlenen bir anahtar askılığı; iş yerinde, girişte veya satış alanının arkasında anahtarlıkları tek sırada düzenlemenize yardımcı olabilir. Döner teşhir standından farklı bir yerleşim sunar. Montaj yüzeyini, sabitleme elemanlarını ve asılacak anahtarlıkların ağırlığını siparişten önce değerlendirin. Katalogdaki yedi kancalı askılıkta iki montaj açıklığı bulunur; bağlantı elemanları yüzeye göre belirlenir."],links:[{label:"7 Kancalı Duvar Anahtar Askılığı",href:"/urunler/yedi-kancali-duvar-anahtar-askiligi"}]},
+  {heading:"Tekliften önce ölçü ve adet listesini hazırlayın",paragraphs:["Teşhirde kullanacağınız anahtarlıkların bağlantı halkası ve yaklaşık boyutları, stand seçiminizi etkiler. Stand adedini ayrı, sergileyeceğiniz anahtarlıkları model ve renk bazında ayrı yazın. Standın örnek fotoğrafındaki anahtarlıklar ve halkalar stand siparişine dahil değildir. Özel ölçü, renk, tabela veya farklı yerleşim isterseniz bunları talebinize ekleyin; teknik uygulanabilirlik ve sipariş koşulları değerlendirme sırasında belirlenir.","Katalogdaki ürünlerin minimum adetlerini kendi ürün sayfalarından kontrol ederek sepet üzerinden WhatsApp teklif talebi hazırlayabilirsiniz. Eğer önce anahtarlık çeşitlerini belirleyecekseniz genel sipariş rehberi de yardımcı olabilir."],links:[{label:"Toptan anahtarlık sipariş rehberi",href:"/rehber/toptan-3d-baski-anahtarlik-siparisi"},{label:"Firmanıza özel ürün talebi",href:"/custom-products"}]},
+  {heading:"Ürün ve görsel kaynağı",paragraphs:["Stand ölçüleri katalogdaki dijital model önizlemesinden alınmıştır; fiziksel yük ve montaj testi sonucu değildir. Kapak fotoğrafı, galerisinde izinli gerçek baskı örnekleri bulunan Wickieprints tasarımını göstermektedir."],links:[{label:"Wickieprints – Keychain Display Rotating and Stackable (CC BY 4.0)",href:"https://makerworld.com/en/models/194146-keychain-display-rotating-and-stackable"},{label:"beppedanna – Key Holder (CC0)",href:"https://makerworld.com/en/models/108490-key-holder"},{label:"CC BY 4.0 lisansı",href:"https://creativecommons.org/licenses/by/4.0/"},{label:"CC0 1.0",href:"https://creativecommons.org/publicdomain/zero/1.0/"}]},
+ ]
+};
+const localGuides=[initial,automotive,display];
 const normalize=(x:any):Guide=>({
  slug:String(x.Slug||x.slug||""),title:String(x.Title||x.title||""),summary:String(x.Summary||x.summary||""),
  cover:getMediaThumbUrl(x.CoverImage||x.coverImage)||getMediaUrl(x.CoverImage||x.coverImage)||undefined,
