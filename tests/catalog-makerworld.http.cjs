@@ -12,8 +12,9 @@ const entries = [
   ['yedi-kancali-duvar-anahtar-askiligi','7 Kancalı Duvar Anahtar Askılığı','108490','beppedanna','islevsel','duvar anahtar askılığı',['yedi-kancali-duvar-anahtar-askiligi-v2','yedi-kancali-duvar-anahtar-askiligi-detay-v2']],
   ['kisiye-ozel-tr-plaka-anahtarlik','Kişiye Özel TR Plaka Anahtarlık','1138840','Plus3dLab','kisiye-ozel-anahtarliklar','tr plaka',['kisiye-ozel-tr-plaka-anahtarlik','kisiye-ozel-tr-plaka-anahtarlik-detay']],
   ['klavye-tusu-tipi-clicker-anahtarlik','Klavye Tuşu Tipi Clicker Anahtarlık','3560797','Duck','hareketli-anahtarliklar-fidgets','klavye tuşu',['klavye-tusu-tipi-clicker-anahtarlik-final-3d-baski-v2','klavye-tusu-tipi-clicker-anahtarlik-3d-baski-detay-v2']],
+  ['kablo-duzenleyici-klips','Kablo Düzenleyici Klips','2325102','DaniTheDK','islevsel','kablo düzenleyici',['kablo-duzenleyici-klips-detay','kablo-duzenleyici-klips-kullanim']],
 ];
-const plateMoq = { '680898': 49, '3470075': 20, '3530021': 3, '2401366': 47, '3232578': 24, '194146': 1, '108490': 7, '1138840': 17, '3560797': 45 };
+const plateMoq = { '680898': 49, '3470075': 20, '3530021': 3, '2401366': 47, '3232578': 24, '194146': 1, '108490': 7, '1138840': 17, '3560797': 45, '2325102': 48 };
 const actualPhotos = {
  '1037621': [['fotografli-kamera-anahtarlik-fotograf','jpg'],['fotografli-kamera-anahtarlik-fotograf-detay','jpg']],
  '1103425': [['katlanabilir-telefon-standi-anahtarlik-fotograf','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-kullanim','jpg'],['katlanabilir-telefon-standi-anahtarlik-fotograf-katli','jpg']],
@@ -27,6 +28,7 @@ const actualPhotos = {
  '108490': [['yedi-kancali-duvar-anahtar-askiligi-fotograf','png'],['yedi-kancali-duvar-anahtar-askiligi-fotograf-detay','png']],
  '1138840': [['kisiye-ozel-tr-plaka-anahtarlik-fotograf','png'],['kisiye-ozel-tr-plaka-anahtarlik-fotograf-detay','png']],
  '3560797': [['klavye-tusu-tipi-clicker-creator-cover','jpg'],['klavye-tusu-tipi-clicker-creator-parts','jpg']],
+ '2325102': [['kablo-duzenleyici-klips-detay','jpg'],['kablo-duzenleyici-klips-kullanim','jpg']],
 };
 async function get(path) {
   const res = await fetch(origin + path);
@@ -37,9 +39,9 @@ async function main() {
   const sitemap = await (await get('/sitemap.xml')).text();
   const canonicalProducts = [...sitemap.matchAll(/<loc>(https:\/\/toptan3dcim\.com\/urunler\/[^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.equal(new Set(canonicalProducts).size, canonicalProducts.length, 'Duplicate product sitemap entries');
-  assert.equal(canonicalProducts.length, 91, 'Two temporarily hidden figures are excluded; all other records remain');
+  assert.equal(canonicalProducts.length, 92, 'Two temporarily hidden figures are excluded; all other records remain');
   const allUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(allUrls.length, 121, 'Expected 121 sitemap URLs');
+  assert.equal(allUrls.length, 122, 'Expected 122 sitemap URLs');
   assert.ok(allUrls.includes(canonical+'/rehber/anahtarlik-teshir-standi-secimi'),'New stand guide in sitemap');
   assert.equal(new Set(allUrls).size, allUrls.length, 'All sitemap URLs unique');
   for (const old of ['isme-ozel-anahtarlik','hareketli-stres-yildizi','cay-bardagi-anahtarlik','subaru-anahtarlik']) {
@@ -89,6 +91,6 @@ async function main() {
   }
   const all = await (await get('/products')).text();
   for (const [slug] of entries) assert.ok(all.includes('/urunler/'+slug),'Included in public list '+slug);
-  console.log('PASS catalog product count '+canonicalProducts.length+'; 10 visible creator-photo records, unrelated products retained.');
+  console.log('PASS catalog product count '+canonicalProducts.length+'; 11 visible creator-photo records, unrelated products retained.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

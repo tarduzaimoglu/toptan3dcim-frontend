@@ -14,6 +14,7 @@ const localPlateMoq: Readonly<Record<string, number>> = {
   'makerworld-194146': 1,
   'makerworld-108490': 7,
   'makerworld-1138840': 17,
+  'makerworld-2325102': 48,
 };
 const cmsPlateMoq = [
   {id: '367', documentId: 'bvb6z8v04tuw5gtwda1cr787', slug: 'volkswagen-anahtarlik', min: 14},

@@ -355,6 +355,28 @@ const entries: LocalProduct[] = [
       {"name": "klavye-tusu-tipi-clicker-creator-parts", "ext": "jpg", "alt": "Tasarımcının ayrı basılmış clicker gövde kapak ve mekanik switch örneği", "caption": "Duck · Tasarımcı fotoğrafı; mekanik switch örnektir, gerçek uyum ve tedarik teklifte doğrulanır."},
     ]),
   },
+
+  {
+    id: 'makerworld-2325102', documentId: 'makerworld-2325102',
+    slug: 'kablo-duzenleyici-klips', title: 'Kablo Düzenleyici Klips',
+    category: 'islevsel', categoryTitle: 'İşlevsel Ürünler',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: approvedPlateMoq('makerworld-2325102')!,
+    createdAtISO: '2026-12-26T09:31:00.000Z', updatedAt: '2026-12-26T09:31:00.000Z', variants: [],
+    description: [
+      'Katlanmış şarj ve veri kablolarını toplu tutmaya yönelik çift açıklıklı, tek parça 3D baskı kablo düzenleyici klips.',
+      'S biçimli tasarım, çekmecede, çantada veya masa üzerinde kullanılmayan kabloları toplamak için değerlendirilebilir. Katlanan kablo demetinin kalınlığına göre uyum değişir; kabloyu zorlamadan uygunluğu numuneyle kontrol etmek gerekir. Ürün bir adet klipstir; görsellerdeki kablolar ve renkler kullanım örneğidir. Renk ve üretim ayrıntıları teklifte netleşir.',
+    ],
+    bullets: ['Çift açıklıklı S biçimli klips', 'Tek parça, ayrı montaj gerektirmeyen model', 'Katlanmış kabloları düzenlemek için'],
+    specs: ['Üretim: FDM 3D baskı', 'Dijital önizleme ölçüsü: yaklaşık 50 × 20 × 10 mm', 'Kaynak profil: tek renk PLA, AMS gerekmez; tasarımcı desteksiz baskı belirtir'],
+    sourceAttribution: {
+      text: 'Tasarım: DaniTheDK (Cable holder organizer clip), CC BY 4.0. Tasarımcı fotoğraflarının parlaklığı ve beyaz dengesi düzenlenmiş; detay fotoğrafının yalnız boş kenarları kırpılmıştır. Ürün formu ve fotoğraflardaki kullanım örnekleri değiştirilmemiştir.',
+      links: [{label:'Cable holder organizer clip – DaniTheDK',url:'https://makerworld.com/en/models/2325102-cable-holder-organizer-clip#profileId-2539787'},{label:'CC BY 4.0',url:'https://creativecommons.org/licenses/by/4.0/'}],
+    },
+    ...photoMedia([
+      {name:'kablo-duzenleyici-klips-detay',ext:'jpg',alt:'Siyah, gri ve beyaz S biçimli 3D baskı kablo düzenleyici klipsler',caption:'DaniTheDK · Tasarımcı kaynak fotoğrafı; parlaklık, beyaz dengesi ve kadraj düzenlendi.'},
+      {name:'kablo-duzenleyici-klips-kullanim',ext:'jpg',alt:'Katlanmış üç farklı şarj ve veri kablosunu tutan siyah, gri ve beyaz klipsler',caption:'DaniTheDK · Tasarımcının aydınlatılmış kullanım fotoğrafı; kablolar dahil değildir.'},
+    ]),
+  },
 ];
 // Explicit, reversible merchandising pause. Records and source media are retained;
 // enforce the same exclusion even if these slugs are subsequently migrated to Strapi.

@@ -15,6 +15,7 @@ const locals = {
  'hareketli-iskelet-anahtarlik':24,
  'doner-anahtarlik-teshir-standi':1,'yedi-kancali-duvar-anahtar-askiligi':7,
  'kisiye-ozel-tr-plaka-anahtarlik':17,'klavye-tusu-tipi-clicker-anahtarlik':45,
+ 'kablo-duzenleyici-klips':48,
 };
 async function get(url) { const r=await fetch(url); assert.equal(r.status,200,url); return r; }
 async function main(){
@@ -23,9 +24,9 @@ async function main(){
  const expected=new Map(raw.data.map(p=>[p.slug,{min:Number(p.minQty??1),title:p.title,id:String(p.id),doc:p.documentId}]));
  for(const [slug,v] of Object.entries(changes)){if(slug==='hareketli-stres-yildizi')continue;const p=expected.get(slug);assert.equal(p.id,v.id);assert.equal(p.doc,v.doc);assert.equal(p.min,12,'CMS unchanged; explicit quote overlay'); p.min=v.min;}
  for(const [slug,min] of Object.entries(locals))expected.set(slug,{min,...(changes[slug]||{})});
- assert.equal(expected.size,91);
+ assert.equal(expected.size,92);
  const sitemap=await (await get(origin+'/sitemap.xml')).text();const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(locs.length,121);assert.equal(new Set(locs).size,121);
+ assert.equal(locs.length,122);assert.equal(new Set(locs).size,122);
  const names=[...expected.keys()];
  async function inspect(slug){const item=expected.get(slug);const html=await (await get(origin+'/urunler/'+slug)).text();const input=html.match(/<input[^>]*id="product-quantity"[^>]*>/)?.[0]||'';assert.ok(input.includes('min="'+item.min+'"')&&input.includes('value="'+item.min+'"'),'Exact PDP quantity '+slug+' expected '+item.min);assert.ok(html.includes(encodeURIComponent('Sipariş miktarı: '+item.min)),'Exact WhatsApp default '+slug);assert.ok(locs.includes('https://toptan3dcim.com/urunler/'+slug),'Sitemap '+slug);}
  for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(inspect));
@@ -38,6 +39,6 @@ async function main(){
   const p=rel.products.find(p=>p.slug===slug);assert.ok(p,'Related API scoped result '+slug);assert.equal(p.minQty,v.min,'Related MOQ '+slug);
   console.log('PASS exact new MOQ '+slug+' '+v.min+' PDP/related/WhatsApp; card MOQ hidden');
  }
- console.log('PASS all 91 visible product quote inputs and WhatsApp defaults; five targeted MOQ overrides, two figures temporarily hidden, CMS baseline retained; 121 unique sitemap URLs.');
+ console.log('PASS all 92 visible product quote inputs and WhatsApp defaults; five targeted MOQ overrides, two figures temporarily hidden, CMS baseline retained; 122 unique sitemap URLs.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

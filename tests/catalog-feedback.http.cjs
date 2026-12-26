@@ -51,7 +51,7 @@ const get = async(path,status=200)=>{const response=await fetch(origin+path,{hea
  const locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  if(!process.env.CATALOG_TEST_PREVIEW){
   assert.equal(locs.length,120);assert.equal(new Set(locs).size,120);
-  assert.equal(locs.filter(x=>x.includes('/urunler/')).length,91);
+  assert.equal(locs.filter(x=>x.includes('/urunler/')).length,92);
   for(const slug of hidden)assert.ok(!locs.includes('https://toptan3dcim.com/urunler/'+slug),'Hidden figure omitted from sitemap');
   assert.ok(locs.includes('https://toptan3dcim.com/products?cats=islevsel'));
  }
