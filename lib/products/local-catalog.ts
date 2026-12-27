@@ -377,6 +377,30 @@ const entries: LocalProduct[] = [
       {name:'kablo-duzenleyici-klips-kullanim',ext:'jpg',alt:'Katlanmış üç farklı şarj ve veri kablosunu tutan siyah, gri ve beyaz klipsler',caption:'DaniTheDK · Tasarımcının aydınlatılmış kullanım fotoğrafı; kablolar dahil değildir.'},
     ]),
   },
+
+  {
+    id: 'makerworld-3399157', documentId: 'makerworld-3399157',
+    slug: 'minimalist-dag-kitap-ayraci', title: 'Minimalist Dağ Kitap Ayracı',
+    category: 'islevsel', categoryTitle: 'İşlevsel Ürünler',
+    subtitle: '', wholesalePriceText: '', minQtyText: '', minQty: approvedPlateMoq('makerworld-3399157')!,
+    createdAtISO: '2026-12-27T12:34:00.000Z', updatedAt: '2026-12-27T12:34:00.000Z', variants: [],
+    description: [
+      'Dağ desenli minimalist 3D baskı kitap ayracı. Kitapçılar, kırtasiyeler ve okuma kulüpleri için toptan kitap ayracı siparişlerine uygun kompakt tasarım.',
+      '55 × 18 mm boyutunda, üst yüzeyinde hafif kabartmalı dağ çizgisi bulunan tek parça ayraçtır. İnce formuyla okuduğunuz sayfayı işaretlemek için tasarlanmıştır. Tek renk PLA ile üretilir; renk tercihinizi ve talep ettiğiniz adedi teklif isteğinizde belirtebilirsiniz. Görseller tasarımcının yeşil renkli ürün örneğini gösterir, kitap dahil değildir.',
+    ],
+    bullets: ['Minimalist kabartmalı dağ deseni', 'Tek parça, kompakt kitap ayracı', 'Kitapçı, kırtasiye ve okuma kulüpleri için toptan sipariş'],
+    specs: ['Model ölçüsü: 55 × 18 × 1,8 mm', 'Üretim: FDM 3D baskı', 'Malzeme: PLA', 'Baskı: tek renk, desteksiz, montaj gerektirmez'],
+    sourceAttribution: {
+      text: 'Tasarım ve kaynak görseller: Digidihey (@digidigidigidi), Minimalist Mountain Bookmark. Tasarımın ticari kullanımı CC BY-SA 4.0 ile izinlidir. Görseller tasarımcının ürün sayfasından alınmış, yalnız web için yeniden boyutlandırılmıştır.',
+      links: [{label:'Minimalist Mountain Bookmark – Digidihey',url:'https://makerworld.com/en/models/3399157-minimalist-mountain-bookmark-commercial-license'},{label:'CC BY-SA 4.0',url:'https://creativecommons.org/licenses/by-sa/4.0/'}],
+    },
+    ...photoMedia([
+      {name:'minimalist-dag-kitap-ayraci',ext:'png',alt:'Ahşap masa üzerinde yeşil dağ desenli 3D baskı kitap ayracı',caption:'Digidihey · Tasarımcı kaynak fotoğrafı; yeşil PLA örneği.'},
+      {name:'minimalist-dag-kitap-ayraci-el-olcek',ext:'png',alt:'Avuç içinde yeşil minimalist dağ kitap ayracı',caption:'Digidihey · Tasarımcı kaynak fotoğrafı; boyut örneği.'},
+      {name:'minimalist-dag-kitap-ayraci-yuzey',ext:'png',alt:'Yeşil kitap ayracının dağ kabartması ve katman dokusu',caption:'Digidihey · Tasarımcı kaynak fotoğrafı; yüzey detayı.'},
+      {name:'minimalist-dag-kitap-ayraci-acili',ext:'png',alt:'Kitap yanında yeşil dağ desenli kitap ayracının açılı görünümü',caption:'Digidihey · Tasarımcı kaynak görseli; kitap dahil değildir.'},
+    ]),
+  },
 ];
 // Explicit, reversible merchandising pause. Records and source media are retained;
 // enforce the same exclusion even if these slugs are subsequently migrated to Strapi.
