@@ -9,6 +9,26 @@ import CatalogServiceBanners from "@/components/products/CatalogServiceBanners";
 import ProductsClient from "./ProductsClient";
 import { getCatalogProducts, getCatalogCategories, getProductByLegacyId } from "@/lib/strapi";
 
+// Category-specific snippets describe existing catalogue contents and quote flow.
+const categoryDescriptions: Record<string,string> = {
+  "temali-anahtarliklar": "Hediyelik eşya ve promosyon için çeşitli temalarda 3D baskı anahtarlıkları inceleyin. Model, renk ve adet seçerek toplu teklif isteyin.",
+  "hayvan-anahtarlik": "Hayvan figürlü 3D baskı anahtarlık çeşitlerini mağaza ve hediyelik siparişleri için inceleyin. Her modelin minimum adedini öğrenin.",
+  "arac-anahtarlik": "Oto servis, galeri ve aksesuar mağazaları için jant, buji ve araç temalı toptan anahtarlıkları inceleyin. Model ve adet bazında teklif isteyin.",
+  "logo-anahtarlik": "Mağaza ve promosyon siparişleri için logo temalı anahtarlıkları inceleyin. Seçtiğiniz modeller ve adetler için toptan teklif alın.",
+  "kisiye-ozel-anahtarliklar": "İsme özel ve fotoğraf yerleştirilebilen 3D baskı anahtarlıklar için isim, tasarım, renk ve adet tercihlerinizi iletin.",
+  "hareketli-anahtarliklar-fidgets": "Hareketli ve fidget tasarımlı 3D baskı anahtarlıkları inceleyin. Mağazanız için ürün çeşitlerini ve sipariş adetlerini karşılaştırın.",
+  "sevimli-tatlilar": "Tatlı temalı 3D baskı anahtarlık modellerini ve renk seçeneklerini inceleyin. Hediyelik mağazanız için toptan teklif isteyin.",
+  "gym-anahtarlik": "Spor temalı 3D baskı anahtarlık modellerini inceleyin. Spor salonu hediyeleri ve mağaza siparişleri için adet bazında teklif alın.",
+  "dugun-and-nisan": "Düğün ve nişan için 3D baskı hediyelik ürünleri inceleyin. Etkinliğinize uygun model, renk ve sipariş adedini belirleyin.",
+  "turistik-hediyelikler": "Turistik hediyelik eşya mağazaları için 3D baskı ürün çeşitlerini keşfedin. İlgilendiğiniz modeller için toplu teklif isteyin.",
+  "bijuteri": "Saç aksesuarı ve toka modellerini inceleyin. Mağaza siparişleri için mevcut renk seçeneklerini ve minimum adetleri karşılaştırın.",
+  "viral-oyuncaklar": "Hareketli geometrik 3D baskı aksesuarları ve oyuncak modellerini inceleyin. Ürün özelliklerini ve minimum sipariş adetlerini karşılaştırın.",
+  "biblo-ev-dekorasyon": "Biblo ve ev dekorasyonu için 3D baskı dekoratif ürünleri inceleyin. Mağaza veya toplu hediyelik siparişleri için teklif isteyin.",
+  "standlar": "Mağaza ve tezgâh düzeni için döner anahtarlık teşhir standı dahil 3D baskı standları inceleyin. Ölçü ve adet ihtiyacınıza göre teklif alın.",
+  "islevsel": "Kablo düzenleyici klips, duvar anahtar askılığı ve kitap tutucu gibi işlevsel 3D baskı ürünlerini inceleyin. Toptan sipariş için teklif isteyin.",
+  "evcil-hayvan-ueruenleri": "Evcil hayvan temalı ve ilgili 3D baskı ürünlerini inceleyin. Ürün detaylarını, renkleri ve minimum sipariş adetlerini kontrol edin."
+};
+
 export const revalidate = 3600;
 export async function generateMetadata({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}):Promise<Metadata>{
  const q=await searchParams;
@@ -27,7 +47,7 @@ export async function generateMetadata({searchParams}:{searchParams:Promise<Reco
  const canonical="https://toptan3dcim.com"+(category?"/products":"/")+(params.size?"?"+params.toString():"");
  const heading=category?catalogCategoryHeading(category.key,category.label)+" – 3D Baskı":"Toptan 3D Baskı Ürün Kataloğu";
  const title=heading+(page>1?" - Sayfa "+page:"")+" | Toptan3Dcim";
- const description=category?category.label+" ürünlerini renk ve minimum sipariş miktarına göre inceleyin. Toptan 3D baskı ürünleri için teklif isteyin.":"Toptan 3D baskı anahtarlık, oyuncak, dekorasyon ve aksesuarları kategori, renk ve minimum sipariş miktarına göre inceleyin.";
+ const description=category?(categoryDescriptions[category.key] || category.label+" ürünlerini renk ve minimum sipariş miktarına göre inceleyin. Toptan 3D baskı ürünleri için teklif isteyin."):"Toptan 3D baskı anahtarlık, oyuncak, dekorasyon ve aksesuarları kategori, renk ve minimum sipariş miktarına göre inceleyin.";
  return {title,description,alternates:{canonical},openGraph:{title,description,url:canonical,type:"website"},...(preview||!isIndexable?{robots:{index:false,follow:!preview}}:{})};
 }
 

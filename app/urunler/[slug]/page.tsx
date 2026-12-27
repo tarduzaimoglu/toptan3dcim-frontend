@@ -84,7 +84,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     <Suspense><ProductPageCatalog product={product} catalogue={catalogue}>
     <nav aria-label="Kategori yolu" className="flex min-w-0 items-center gap-2 pb-2 text-xs text-[#625D58]">
       <Suspense fallback={<Link href="/products" className="shrink-0 py-3 font-semibold text-[#503A61]">← Ürün kataloğu</Link>}><BackToCatalog /></Suspense>
-      {product.categoryTitle&&<><span aria-hidden>/</span><span className="shrink-0">{categoryLabel(product.category,product.categoryTitle,product.slug)}</span></>}
+      {product.categoryTitle&&<><span aria-hidden>/</span><Link href={categoryUrl} prefetch={false} className="shrink-0 hover:underline" aria-label={product.categoryTitle+" kategorisini incele"}>{categoryLabel(product.category,product.categoryTitle,product.slug)}</Link></>}
       <span aria-hidden>/</span><span aria-current="page" className="min-w-0 truncate" title={product.title}>{product.title}</span>
     </nav>
     <ProductDetail key={product.id} product={product} preview={preview} />
