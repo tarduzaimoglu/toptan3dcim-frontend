@@ -15,7 +15,7 @@ const categoryDescriptions: Record<string,string> = {
   "hayvan-anahtarlik": "Hayvan figürlü 3D baskı anahtarlık çeşitlerini mağaza ve hediyelik siparişleri için inceleyin. Her modelin minimum adedini öğrenin.",
   "arac-anahtarlik": "Oto servis, galeri ve aksesuar mağazaları için jant, buji ve araç temalı toptan anahtarlıkları inceleyin. Model ve adet bazında teklif isteyin.",
   "logo-anahtarlik": "Mağaza ve promosyon siparişleri için logo temalı anahtarlıkları inceleyin. Seçtiğiniz modeller ve adetler için toptan teklif alın.",
-  "kisiye-ozel-anahtarliklar": "İsme özel ve fotoğraf yerleştirilebilen 3D baskı anahtarlıklar için isim, tasarım, renk ve adet tercihlerinizi iletin.",
+  "kisiye-ozel-anahtarliklar": "İsme özel, fotoğraflı ve kişiselleştirilebilir plaka anahtarlıklarını inceleyin. Tasarım, renk ve adet tercihlerinize göre toptan teklif isteyin.",
   "hareketli-anahtarliklar-fidgets": "Hareketli ve fidget tasarımlı 3D baskı anahtarlıkları inceleyin. Mağazanız için ürün çeşitlerini ve sipariş adetlerini karşılaştırın.",
   "sevimli-tatlilar": "Tatlı temalı 3D baskı anahtarlık modellerini ve renk seçeneklerini inceleyin. Hediyelik mağazanız için toptan teklif isteyin.",
   "gym-anahtarlik": "Spor temalı 3D baskı anahtarlık modellerini inceleyin. Spor salonu hediyeleri ve mağaza siparişleri için adet bazında teklif alın.",

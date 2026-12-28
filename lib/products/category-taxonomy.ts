@@ -77,7 +77,7 @@ const categoryHeadings:Record<string,string>={
  "hayvan-anahtarlik":"Toptan Hayvan Figürlü Anahtarlıklar",
  "arac-anahtarlik":"Toptan Araç Anahtarlıkları",
  "logo-anahtarlik":"Toptan Logolu Anahtarlıklar",
- "kisiye-ozel-anahtarliklar":"Toptan İsme Özel Anahtarlıklar",
+ "kisiye-ozel-anahtarliklar":"Toptan Kişiye Özel Anahtarlıklar",
  "hareketli-anahtarliklar-fidgets":"Toptan Hareketli Anahtarlıklar",
  "sevimli-tatlilar":"Toptan Tatlı Temalı Anahtarlıklar",
  "gym-anahtarlik":"Toptan Spor Temalı Anahtarlıklar",
