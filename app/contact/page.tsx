@@ -57,35 +57,51 @@ export default function ContactPage() {
             
             <form className="space-y-5" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-5">
-                <input 
-                  name="name" 
-                  type="text" 
-                  required 
-                  placeholder="Adınız Soyadınız" 
-                  className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
-                />
-                <input 
-                  name="email" 
-                  type="email" 
-                  required 
-                  placeholder="E-posta Adresiniz" 
+                <div>
+                  <label htmlFor="contact-name" className="mb-2 block text-sm font-bold text-slate-700">Adınız Soyadınız</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Adınız Soyadınız"
+                    className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="mb-2 block text-sm font-bold text-slate-700">E-posta Adresiniz</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="E-posta Adresiniz"
+                    className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="contact-subject" className="mb-2 block text-sm font-bold text-slate-700">Konu</label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Konu"
                   className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
                 />
               </div>
-              <input 
-                name="subject" 
-                type="text" 
-                required 
-                placeholder="Konu" 
-                className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all"
-              />
-              <textarea 
-                name="message" 
-                required 
-                placeholder="Projenizden kısaca bahsedin..." 
-                rows={4} 
-                className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all resize-y"
-              />
+              <div>
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-bold text-slate-700">Mesajınız</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  placeholder="Projenizden kısaca bahsedin..."
+                  rows={4}
+                  className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#503A61] outline-none transition-all resize-y"
+                />
+              </div>
               
               {/* Bildirim Mesajları (Başarılı / Hatalı) */}
               {status === "success" && (
