@@ -51,7 +51,78 @@ const display:Guide={
   {heading:"Ürün ve görsel kaynağı",paragraphs:["Stand ölçüleri katalogdaki dijital model önizlemesinden alınmıştır; fiziksel yük ve montaj testi sonucu değildir. Kapak fotoğrafı, galerisinde izinli gerçek baskı örnekleri bulunan Wickieprints tasarımını göstermektedir."],links:[{label:"Wickieprints – Keychain Display Rotating and Stackable (CC BY 4.0)",href:"https://makerworld.com/en/models/194146-keychain-display-rotating-and-stackable"},{label:"beppedanna – Key Holder (CC0)",href:"https://makerworld.com/en/models/108490-key-holder"},{label:"CC BY 4.0 lisansı",href:"https://creativecommons.org/licenses/by/4.0/"},{label:"CC0 1.0",href:"https://creativecommons.org/publicdomain/zero/1.0/"}]},
  ]
 };
-const localGuides=[initial,automotive,display];
+export const BOOK_GUIDE_SLUG="toptan-kitap-ayraci-ve-sayfa-tutucu";
+const book:Guide={
+  "slug": "toptan-kitap-ayraci-ve-sayfa-tutucu",
+  "title": "Toptan Kitap Ayracı ve Sayfa Tutucu Seçimi",
+  "summary": "Kitapçılar, kırtasiyeler ve okuma kulüpleri için kitap ayracı ile sayfa tutucunun kullanım farkını, ürün seçimini ve sipariş hazırlığını öğrenin.",
+  "cover": "/catalog-media/makerworld/minimalist-dag-kitap-ayraci-1280.webp",
+  "coverAlt": "Digidihey tasarımına ait yeşil, dağ desenli kitap ayracı fotoğrafı",
+  "publishedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "metaTitle": "Toptan Kitap Ayracı ve Sayfa Tutucu | Toptan3Dcim",
+  "metaDescription": "Kitapçı, kırtasiye ve okuma kulüpleri için toptan kitap ayracı ile sayfa tutucu seçimi. Kullanım farkları, ürün özellikleri ve teklif hazırlığı.",
+  "sections": [
+    {
+      "heading": "Okuma alışkanlığına göre seçim yapın",
+      "paragraphs": [
+        "Kitap ayracı okunmuş sayfanın yerini işaretler; kitap kapatıldığında içeride kalabilir. Sayfa tutucu ise okurken açık sayfaları tek elle kontrol etmeye yardımcı olur. Mağazada aynı rafta sunulabilseler de kullanım amaçları farklıdır.",
+        "Bir kitap kulübü etkinliğinde herkesin kullanabileceği ince ayraç tercih edilebilir. Açık kitabı elde tutarak okuyan müşteriler için başparmak açıklığı olan bir sayfa tutucu ayrıca değerlendirilebilir."
+      ]
+    },
+    {
+      "heading": "Modelin boyutunu ve kullanımını inceleyin",
+      "paragraphs": [
+        "Katalogdaki minimalist dağ kitap ayracı 55 × 18 × 1,8 mm dijital model ölçülerine sahiptir. Tek parça PLA formunda dağ kabartması bulunur. Kitaplar farklı kâğıt kalınlıklarında olabileceği için numuneyle kapalı kitabın rahatlığını kontrol edin.",
+        "Tek elle sayfa tutucu iki farklı başparmak açıklığıyla tasarlanmıştır. Parmak ölçüsü, kitabın kalınlığı ve açık kalma eğilimi uyumu etkiler. Hangi açıklığın uygun olduğunu gerçek kitapla denemek en sağlıklı yol."
+      ],
+      "links": [
+        {
+          "label": "Minimalist Dağ Kitap Ayracı",
+          "href": "/urunler/minimalist-dag-kitap-ayraci"
+        },
+        {
+          "label": "Tek Elle Kitap Sayfası Tutucu",
+          "href": "/urunler/tek-elle-kitap-sayfasi-tutucu"
+        }
+      ]
+    },
+    {
+      "heading": "Toptan siparişin kapsamını belirleyin",
+      "paragraphs": [
+        "Her model ve renk için istediğiniz adedi ayrı yazın. Ürün detaylarındaki güncel minimum sipariş miktarını kontrol edin. Kitap ayracının üzerine mağaza veya kulüp kimliği eklemek istiyorsanız ayrı bir özel tasarım talebi oluşturabilirsiniz; örnek görsel veya kullanmaya yetkili olduğunuz logo ile kullanım amacını paylaşın.",
+        "Katalogdaki ürünleri sepete ekleyerek WhatsApp teklif talebinizi oluşturabilirsiniz. Renk, üretim kapsamı, fiyat ve hedef teslim tarihi değerlendirme sonucunda netleşir."
+      ],
+      "links": [
+        {
+          "label": "İşlevsel ürünler",
+          "href": "/products?cats=islevsel"
+        },
+        {
+          "label": "Firmanıza özel ürün talebi",
+          "href": "/custom-products"
+        }
+      ]
+    },
+    {
+      "heading": "Görsel ve ürün kaynağı",
+      "paragraphs": [
+        "Kapak, Digidihey tasarımcısının izinli yeşil baskı örneğidir; Toptan3Dcim tarafından üretilen bir numune değildir. Ürün bağlantılarındaki teknik bilgiler, kaynak model ve katalog kayıtlarına dayanır."
+      ],
+      "links": [
+        {
+          "label": "Digidihey – Minimalist Mountain Bookmark (CC BY-SA 4.0)",
+          "href": "https://makerworld.com/en/models/3399157-minimalist-mountain-bookmark-commercial-license"
+        },
+        {
+          "label": "CC BY-SA 4.0",
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  ]
+};
+const localGuides=[initial,automotive,display,book];
 const normalize=(x:any):Guide=>({
  slug:String(x.Slug||x.slug||""),title:String(x.Title||x.title||""),summary:String(x.Summary||x.summary||""),
  cover:getMediaThumbUrl(x.CoverImage||x.coverImage)||getMediaUrl(x.CoverImage||x.coverImage)||undefined,

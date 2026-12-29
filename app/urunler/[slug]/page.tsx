@@ -7,7 +7,7 @@ import { productPath } from '@/lib/products/navigation';
 import ProductDetail from '@/components/products/ProductDetail';
 import BackToCatalog from '@/components/products/BackToCatalog';
 import ProductPageCatalog from '@/components/products/ProductPageCatalog';
-import { AUTOMOTIVE_GUIDE_SLUG,DISPLAY_GUIDE_SLUG,FIRST_GUIDE_SLUG,guidePath } from "@/lib/guides";
+import { AUTOMOTIVE_GUIDE_SLUG,DISPLAY_GUIDE_SLUG,FIRST_GUIDE_SLUG,BOOK_GUIDE_SLUG,guidePath } from "@/lib/guides";
 import { parentCategoryKey,categoryLabel } from "@/lib/products/category-taxonomy";
 import { SHOW_PRICES } from '@/lib/config';
 import { reviewedProduct } from '@/lib/products/editorial-content';
@@ -90,6 +90,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     <ProductDetail key={product.id} product={product} preview={preview} />
     </ProductPageCatalog></Suspense>
     {["doner-anahtarlik-teshir-standi","yedi-kancali-duvar-anahtar-askiligi"].includes(product.slug)&&<p className="mt-7 border-t border-[#DFDAD1] pt-4 text-sm text-[#625D58]">Mağaza ve tezgâh yerleşimi için <Link href={guidePath(DISPLAY_GUIDE_SLUG)} className="font-semibold text-[#503A61] hover:underline">anahtarlık teşhir standı seçim rehberimizi inceleyin.</Link></p>}
+    {["minimalist-dag-kitap-ayraci","tek-elle-kitap-sayfasi-tutucu"].includes(product.slug)&&<p className="mt-7 border-t border-[#DFDAD1] pt-4 text-sm text-[#625D58]">Kitapçı ve okuma kulüpleri için <Link href={guidePath(BOOK_GUIDE_SLUG)} className="font-semibold text-[#503A61] hover:underline">kitap ayracı ve sayfa tutucu seçim rehberimizi inceleyin.</Link></p>}
     {parentCategoryKey(product.category)==="keychains"&&<p className="mt-7 border-t border-[#DFDAD1] pt-4 text-sm text-[#625D58]">Toptan sipariş hazırlığı için <Link href={guidePath(automotiveGuide?AUTOMOTIVE_GUIDE_SLUG:FIRST_GUIDE_SLUG)} className="font-semibold text-[#503A61] hover:underline">{automotiveGuide?"oto servis ve galeri anahtarlıkları rehberimizi inceleyin.":"anahtarlık sipariş rehberimizi inceleyin."}</Link></p>}
   </section>;
 }
