@@ -25,7 +25,7 @@ const categoryDescriptions: Record<string,string> = {
   "viral-oyuncaklar": "Hareketli geometrik 3D baskı aksesuarları ve oyuncak modellerini inceleyin. Ürün özelliklerini ve minimum sipariş adetlerini karşılaştırın.",
   "biblo-ev-dekorasyon": "Biblo ve ev dekorasyonu için 3D baskı dekoratif ürünleri inceleyin. Mağaza veya toplu hediyelik siparişleri için teklif isteyin.",
   "standlar": "Mağaza ve tezgâh düzeni için döner anahtarlık teşhir standı dahil 3D baskı standları inceleyin. Ölçü ve adet ihtiyacınıza göre teklif alın.",
-  "islevsel": "Kablo düzenleyici klips, duvar anahtar askılığı ve kitap tutucu gibi işlevsel 3D baskı ürünlerini inceleyin. Toptan sipariş için teklif isteyin.",
+  "islevsel": "Kitap ayracı, sayfa tutucu, kablo düzenleyici klips ve duvar anahtar askılığı gibi işlevsel 3D baskı ürünlerini inceleyin. Toptan teklif isteyin.",
   "evcil-hayvan-ueruenleri": "Evcil hayvan temalı ve ilgili 3D baskı ürünlerini inceleyin. Ürün detaylarını, renkleri ve minimum sipariş adetlerini kontrol edin."
 };
 

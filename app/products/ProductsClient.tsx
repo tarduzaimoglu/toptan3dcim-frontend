@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { CART_MIN_QTY } from "@/components/cart/CartContext";
 import ProductFilter from "@/components/products/CatalogFirstFilter";
@@ -17,6 +18,12 @@ type Product = any;
 type Category = { key: string; label: string };
 
 const PAGE_SIZE = 20;
+const categoryGuides: Record<string,{label:string;href:string}> = {
+  "islevsel": {label:"Toptan kitap ayracı ve sayfa tutucu seçim rehberi",href:"/rehber/toptan-kitap-ayraci-ve-sayfa-tutucu"},
+  "standlar": {label:"Anahtarlık teşhir standı seçim rehberi",href:"/rehber/anahtarlik-teshir-standi-secimi"},
+  "arac-anahtarlik": {label:"Oto servis ve galeri promosyon anahtarlığı rehberi",href:"/rehber/oto-servis-galeri-anahtarlik"},
+  "kisiye-ozel-anahtarliklar": {label:"Toptan anahtarlık sipariş hazırlığı rehberi",href:"/rehber/toptan-3d-baski-anahtarlik-siparisi"},
+};
 const searchText=(value:string)=>value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 
 export default function ProductsClient({ products, categories }: { products: Product[]; categories: Category[]; }) {
@@ -152,6 +159,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
   }, [searchQuery, selectedCategories, selectedColors, sortOption, products]);
 
   const singleCategory=selectedCategories.length===1?selectedCategories[0]:undefined;
+  const relatedGuide=singleCategory?categoryGuides[singleCategory]:undefined;
   const categoryHeading=singleCategory&&products.some(p=>categoryMatches(p,singleCategory))?catalogCategoryHeading(singleCategory,categories.find(c=>c.key===singleCategory)?.label):undefined;
   const pageCount = Math.max(1, Math.ceil(filteredAll.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -306,6 +314,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
             {filteredAll.length>0&&<p className="text-xs text-[#625D58]">{paged.length} / {filteredAll.length} ürün gösteriliyor</p>}
             {currentPage<pageCount&&<a href={pathname+"?"+nextPageQuery.toString()} role="button" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();loadMore();}} onKeyDown={e=>{if(e.key===" "){e.preventDefault();loadMore();}}} className="inline-flex min-h-11 items-center rounded-lg border border-[#DFDAD1] bg-white px-5 text-sm font-semibold text-[#503A61] hover:bg-[#E9E2ED]">Daha fazla ürün göster</a>}
           </div>
+          {relatedGuide&&filteredAll.length>0&&<aside aria-label="Kategori rehberi" className="border-t border-[#DFDAD1] py-4 text-sm text-[#625D58]"><span className="font-medium">Seçim ve sipariş için: </span><Link href={relatedGuide.href} className="font-semibold text-[#503A61] underline underline-offset-4">{relatedGuide.label}</Link></aside>}
         </div>
       </div>
 
