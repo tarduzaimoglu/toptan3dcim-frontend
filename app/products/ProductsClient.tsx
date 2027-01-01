@@ -314,7 +314,7 @@ export default function ProductsClient({ products, categories }: { products: Pro
             {filteredAll.length>0&&<p className="text-xs text-[#625D58]">{paged.length} / {filteredAll.length} ürün gösteriliyor</p>}
             {currentPage<pageCount&&<a href={pathname+"?"+nextPageQuery.toString()} role="button" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();loadMore();}} onKeyDown={e=>{if(e.key===" "){e.preventDefault();loadMore();}}} className="inline-flex min-h-11 items-center rounded-lg border border-[#DFDAD1] bg-white px-5 text-sm font-semibold text-[#503A61] hover:bg-[#E9E2ED]">Daha fazla ürün göster</a>}
           </div>
-          {relatedGuide&&filteredAll.length>0&&<aside aria-label="Kategori rehberi" className="border-t border-[#DFDAD1] py-4 text-sm text-[#625D58]"><span className="font-medium">Seçim ve sipariş için: </span><Link href={relatedGuide.href} className="font-semibold text-[#503A61] underline underline-offset-4">{relatedGuide.label}</Link></aside>}
+          {relatedGuide&&filteredAll.length>0&&<aside aria-label="Kategori rehberi" className="border-t border-[#DFDAD1] py-4 text-sm text-[#625D58]"><span className="font-medium">Seçim ve sipariş için: </span><Link href={relatedGuide.href} className="font-semibold text-[#503A61] underline underline-offset-4">{relatedGuide.label}</Link>{singleCategory==="islevsel"&&<><span className="mx-2">·</span><Link href="/rehber/toptan-kablo-duzenleyici-ve-anahtar-askiligi" className="font-semibold text-[#503A61] underline underline-offset-4">Kablo düzenleyici ve anahtar askılığı seçim rehberi</Link></>}</aside>}
         </div>
       </div>
 

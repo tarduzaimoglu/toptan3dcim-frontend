@@ -122,7 +122,83 @@ const book:Guide={
     }
   ]
 };
-const localGuides=[initial,automotive,display,book];
+export const ORGANIZER_GUIDE_SLUG="toptan-kablo-duzenleyici-ve-anahtar-askiligi";
+const organizer:Guide={
+  "slug": "toptan-kablo-duzenleyici-ve-anahtar-askiligi",
+  "title": "Kablo Düzenleyici ve Anahtar Askılığı Seçimi",
+  "summary": "Ofis, mağaza ve kurumsal hediyeler için kablo klipsi ve duvar tipi anahtar askılığının kullanımını, montajını ve sipariş miktarını planlayın.",
+  "cover": "/catalog-media/makerworld/kablo-duzenleyici-klips-kullanim-1280.webp",
+  "coverAlt": "DaniTheDK tasarımcısına ait, katlanmış üç kabloyu tutan siyah, gri ve beyaz kablo klipslerinin kullanım fotoğrafı",
+  "publishedAt": "2027-01-01",
+  "updatedAt": "2027-01-01",
+  "metaTitle": "Kablo Düzenleyici ve Anahtar Askılığı Seçimi | Toptan3Dcim",
+  "metaDescription": "Ofis, mağaza ve kurumsal hediyeler için kablo klipsi ve duvar tipi anahtar askılığı seçiminde kullanım, montaj ve sipariş adedini değerlendirin.",
+  "sections": [
+    {
+      "heading": "Kablo klipsi alırken",
+      "paragraphs": [
+        "Kabloları bir arada saklamak için klips seçerken tek kablonun çapı yerine katlanmış kablo demetinin kalınlığını ölçün. Katalogdaki S biçimli, iki açıklıklı tek parça klips; çekmece, çanta ve masa üzerinde kullanılmayan kabloları toplamak için tasarlanmıştır. Farklı demet kalınlıklarında uyumu numuneyle kontrol edin. Kablonun konnektörünü veya yalıtımını zorlayan bir yerleştirmeden kaçının."
+      ],
+      "links": [
+        {
+          "label": "Kablo Düzenleyici Klips",
+          "href": "/urunler/kablo-duzenleyici-klips"
+        }
+      ]
+    },
+    {
+      "heading": "Anahtar askılığında konum ve montaj",
+      "paragraphs": [
+        "Ofis ve mağazalarda duvara yerleştirilen askılık, anahtarlıkların belirlenmiş bir noktada tutulmasına yardımcı olur. Katalogdaki askılık bir gövde üzerinde yedi ayrı kanca sunar. Duvar yüzeyini, bağlantı elemanını ve kullanım yükünü önceden değerlendirin.",
+        "Ürüne anahtarlar dahil değildir; görsellerde örnek kullanım gösterilir. Montaj elemanlarının temini ve uygunluğu teklif sırasında netleştirilir."
+      ],
+      "links": [
+        {
+          "label": "7 Kancalı Duvar Anahtar Askılığı",
+          "href": "/urunler/yedi-kancali-duvar-anahtar-askiligi"
+        }
+      ]
+    },
+    {
+      "heading": "Toptan miktarı belirlemek",
+      "paragraphs": [
+        "Klips sayısını kablo gruplarına, askılık sayısını kullanım noktalarına göre hesaplayın. Bir kişi için bir klips yeterli olmayabilir; ortak alanlarda ise tek askılık birden fazla kullanıcıya hizmet edebilir. Katalogda klips için minimum sipariş 48, askılık için 7 adettir. Güncel miktarı ilgili ürün sayfasından kontrol edin.",
+        "Kuruma özel renk veya tasarım talebiniz varsa kullanım noktasını, gerekli adetleri ve varsa referansınızı özel ürün talebinde paylaşın. Model uyumu, seçenekler ve üretim ayrıntıları teklif ile netleşir."
+      ],
+      "links": [
+        {
+          "label": "İşlevsel ürünler",
+          "href": "/products?cats=islevsel"
+        },
+        {
+          "label": "Özel ürün talebi",
+          "href": "/custom-products"
+        }
+      ]
+    },
+    {
+      "heading": "Kapak ve ürün kaynakları",
+      "paragraphs": [
+        "Kapak, DaniTheDK tasarımcısına ait kaynak kullanım fotoğrafıdır. Katalogda parlaklığı ve beyaz dengesi düzenlenmiş olarak kullanılır; Toptan3Dcim tarafından üretilmiş numune değildir. Kablolar örnek kullanım içindir."
+      ],
+      "links": [
+        {
+          "label": "DaniTheDK — Cable holder organizer clip (CC BY 4.0)",
+          "href": "https://makerworld.com/en/models/2325102-cable-holder-organizer-clip#profileId-2539787"
+        },
+        {
+          "label": "CC BY 4.0 lisansı",
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "beppedanna — Key Holder (CC0 1.0)",
+          "href": "https://makerworld.com/en/models/108490-key-holder"
+        }
+      ]
+    }
+  ]
+};
+const localGuides=[initial,automotive,display,book,organizer];
 const normalize=(x:any):Guide=>({
  slug:String(x.Slug||x.slug||""),title:String(x.Title||x.title||""),summary:String(x.Summary||x.summary||""),
  cover:getMediaThumbUrl(x.CoverImage||x.coverImage)||getMediaUrl(x.CoverImage||x.coverImage)||undefined,
