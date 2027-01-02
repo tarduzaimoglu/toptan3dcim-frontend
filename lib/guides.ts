@@ -198,7 +198,97 @@ const organizer:Guide={
     }
   ]
 };
-const localGuides=[initial,automotive,display,book,organizer];
+export const PERSONAL_GUIDE_SLUG="toptan-kisiye-ozel-anahtarlik-siparisi";
+const personal:Guide={
+  "slug": "toptan-kisiye-ozel-anahtarlik-siparisi",
+  "title": "Kişiye Özel Anahtarlık Siparişi Nasıl Hazırlanır?",
+  "summary": "İsimli, fotoğraflı ve plaka anahtarlıklar için doğru kişiselleştirme bilgilerini hazırlayın; etkinlik veya mağaza siparişinde model, renk ve adedi belirleyin.",
+  "cover": "/catalog-media/makerworld/fotografli-kamera-anahtarlik-fotograf-1280.webp",
+  "coverAlt": "ambiorix.m tasarımcısının fotoğraf yuvasına sahip mini kamera anahtarlığı baskı örneği",
+  "publishedAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "metaTitle": "Kişiye Özel Anahtarlık Sipariş Rehberi | Toptan3Dcim",
+  "metaDescription": "İsimli, fotoğraflı ve plaka anahtarlıklar için toptan sipariş hazırlığı: kişiselleştirme bilgileri, okunabilirlik, örnek onayı ve minimum adetler.",
+  "sections": [
+    {
+      "heading": "Hangi kişiselleştirme türü ihtiyacınıza uygun?",
+      "paragraphs": [
+        "Etkinlik hediyesi hazırlarken her katılımcıya farklı bir isim vermek, aynı fotoğrafı çoğaltmaktan farklı bir sipariş süreci gerektirir. Mağazalar için de müşteri tercihini önceden toplamak gerekebilir. Model seçimini hangi bilginin değişeceğine göre yapın: isim, fotoğraf veya plaka yazısı.",
+        "İsme özel modelde kısa yazı ve renk tercihi; kamera biçimli modelde fotoğraf; plaka biçimli modelde şehir kodu, harf ve rakamlar ile varsa alt yazı temel bilgilerdir."
+      ],
+      "links": [
+        {
+          "label": "Kişiye özel anahtarlıklar",
+          "href": "/products?cats=kisiye-ozel-anahtarliklar"
+        }
+      ]
+    },
+    {
+      "heading": "İsim ve yazı listesini düzenleyin",
+      "paragraphs": [
+        "İsme özel anahtarlıkta her bir yazının doğru harflerle kaydedilmesi gerekir. Özellikle İ, I, ı ve diğer Türkçe karakterleri kontrol edin. Bir listenin tamamında aynı yazı tipi ve renk isteniyorsa bunu ayrıca belirtin. Uzun isimler kısa isimlerle aynı görünümü vermeyebilir; ölçü ve okunabilirlik numune veya tasarım görseli üzerinden değerlendirilebilir.",
+        "Her satırda yazılacak metin, adet ve renk tercihini belirtin. Aynı ismin birden fazla kez basılması isteniyorsa adedi o satırda gösterin. Böylece kişiselleştirilen ürünlerin toplamı ile sipariş miktarını karşılaştırabilirsiniz."
+      ],
+      "links": [
+        {
+          "label": "İsme Özel Anahtarlık",
+          "href": "/urunler/isme-ozel-anahtarlik"
+        }
+      ]
+    },
+    {
+      "heading": "Fotoğrafın kadrajını ve plaka bilgisini kontrol edin",
+      "paragraphs": [
+        "Kamera biçimli anahtarlığın fotoğraf alanı katalogda 23,5 × 23,5 mm olarak belirtilir. Fotoğraf kare alana sığacağından yüzü veya önemli ayrıntıyı ortalamak işinizi kolaylaştırır. Fotoğrafı kimin yerleştireceğini, renk tercihini ve gövde uyumunu teklif aşamasında netleştirin.",
+        "Plaka anahtarlık, yaklaşık 70 × 22 × 2,4 mm dijital model ölçülerine sahip dekoratif bir aksesuardır; resmî plaka yerine kullanılamaz. Şehir kodu, harfler, rakamlar ve isteğe bağlı alt yazıyı sipariş listenize aynen kaydedin. Örnek fotoğraftaki üç renkli baskı düzeni dışında tek renk seçeneği de teklifte değerlendirilebilir."
+      ],
+      "links": [
+        {
+          "label": "Fotoğraflı Kamera Anahtarlık",
+          "href": "/urunler/fotografli-kamera-anahtarlik"
+        },
+        {
+          "label": "Kişiye Özel TR Plaka Anahtarlık",
+          "href": "/urunler/kisiye-ozel-tr-plaka-anahtarlik"
+        }
+      ]
+    },
+    {
+      "heading": "Minimum adet ve teklif hazırlığı",
+      "paragraphs": [
+        "Katalogda isimli ve fotoğraflı anahtarlık için minimum sipariş miktarı 12, plaka anahtarlık için 17 adettir. Ürün sayfasındaki güncel miktarı kontrol edin; kişiselleştirme, renk, numune ve teslimat koşulları teklif değerlendirmesinde netleştirilir. Her farklı model için adedi ayrı yazın.",
+        "Kişiye özel metinlerin ve kullanmaya yetkili olduğunuz görsellerin siparişe uygun biçimde hazırlanmasını sağlayın. Katalog ürününü sepete ekleyerek WhatsApp üzerinden teklif talebi oluşturabilir, kendi logo veya özgün tasarımınız için ayrı özel ürün formunu kullanabilirsiniz."
+      ],
+      "links": [
+        {
+          "label": "Toptan anahtarlık sipariş hazırlığı",
+          "href": "/rehber/toptan-3d-baski-anahtarlik-siparisi"
+        },
+        {
+          "label": "Firmanıza özel ürün talebi",
+          "href": "/custom-products"
+        }
+      ]
+    },
+    {
+      "heading": "Kapak ve ürün kaynakları",
+      "paragraphs": [
+        "Kapak fotoğrafı ambiorix.m tasarımcısına ait gerçek baskı örneğidir; Toptan3Dcim tarafından basılmış bir numune değildir. Fotoğraf yuvası ve diğer teknik özellikler ilgili katalog kayıtları ve kaynak model bilgisine dayanır."
+      ],
+      "links": [
+        {
+          "label": "ambiorix.m – Camera + Photo (CC BY 4.0)",
+          "href": "https://makerworld.com/en/models/1037621"
+        },
+        {
+          "label": "CC BY 4.0 lisansı",
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    }
+  ]
+};
+const localGuides=[initial,automotive,display,book,organizer,personal];
 const normalize=(x:any):Guide=>({
  slug:String(x.Slug||x.slug||""),title:String(x.Title||x.title||""),summary:String(x.Summary||x.summary||""),
  cover:getMediaThumbUrl(x.CoverImage||x.coverImage)||getMediaUrl(x.CoverImage||x.coverImage)||undefined,

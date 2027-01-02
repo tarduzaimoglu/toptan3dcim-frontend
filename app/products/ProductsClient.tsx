@@ -22,7 +22,7 @@ const categoryGuides: Record<string,{label:string;href:string}> = {
   "islevsel": {label:"Toptan kitap ayracı ve sayfa tutucu seçim rehberi",href:"/rehber/toptan-kitap-ayraci-ve-sayfa-tutucu"},
   "standlar": {label:"Anahtarlık teşhir standı seçim rehberi",href:"/rehber/anahtarlik-teshir-standi-secimi"},
   "arac-anahtarlik": {label:"Oto servis ve galeri promosyon anahtarlığı rehberi",href:"/rehber/oto-servis-galeri-anahtarlik"},
-  "kisiye-ozel-anahtarliklar": {label:"Toptan anahtarlık sipariş hazırlığı rehberi",href:"/rehber/toptan-3d-baski-anahtarlik-siparisi"},
+  "kisiye-ozel-anahtarliklar": {label:"Kişiye özel anahtarlık sipariş rehberi",href:"/rehber/toptan-kisiye-ozel-anahtarlik-siparisi"},
 };
 const searchText=(value:string)=>value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 
